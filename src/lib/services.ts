@@ -26,7 +26,7 @@ export const services: ServiceData[] = [
     shortDesc: "Premium interlocking pavers for patios, driveways, and walkways.",
     metaTitle: "Paver Installation Bay Area | Visionable Landscaping",
     h1: "Paver Patios & Driveways in the Bay Area",
-    metaDescription: "Professional paver installation in the Bay Area. Patios, driveways, walkways with premium interlocking pavers. 5.0-star rated. Free design consultation. (510) 755-5616.",
+    metaDescription: "Paver installation in the Bay Area: patios, driveways and walkways built with interlocking pavers. 5.0-star rated. Free design consultation. (510) 755-5616.",
     heroText: "Paver patios, walkways and driveways designed with the rest of the yard, set on a compacted base and built by our own crew.",
     content: [
       "Most of the paving we build is part of a larger backyard: the patio you eat on, the path to the side gate, the landing outside the slider. We lay it out together with the planting, lighting and drainage around it, so the paving reads as part of the yard rather than a slab dropped into it. Patios, walkways, driveways and pool decks all start the same way, with the base.",
@@ -84,7 +84,7 @@ export const services: ServiceData[] = [
     shortDesc: "Custom 3D landscape designs tailored to your property and lifestyle.",
     metaTitle: "Landscape Design Bay Area | Visionable Landscaping",
     h1: "Landscape Design in the Bay Area",
-    metaDescription: "Custom landscape design in the Bay Area. 3D renderings, drought-tolerant plans & complete design-build services. 5.0-star rated. Free design consultation. (510) 755-5616.",
+    metaDescription: "Custom landscape design in the Bay Area: 3D renderings, drought-tolerant planting and complete design-build. 5.0-star rated. Free consultation. (510) 755-5616.",
     heroText: "We design the whole yard around how you will use it, then our own crew builds what we drew. 3D renderings in the paid design phase let you see it before anything is built.",
     content: [
       "Design is where the expensive mistakes get caught. The free site visit covers how the sun moves across the yard, where water goes after rain, what is worth keeping and how you want to use the space. In the paid design phase we turn that into a plan and 3D renderings you can adjust, and only then price the build as a fixed contract.",
@@ -257,7 +257,7 @@ export const services: ServiceData[] = [
     shortDesc: "Structural and decorative walls for slopes, terraces, and garden beds.",
     metaTitle: "Retaining Wall Installation Bay Area | Visionable Landscaping",
     h1: "Retaining Wall Design & Build in the Bay Area",
-    metaDescription: "Professional retaining wall installation in the Bay Area. Structural & decorative walls for slopes and terraces. CSLB licensed. Free design consultation. (510) 755-5616.",
+    metaDescription: "Retaining wall design and construction in the Bay Area for slopes and terraces. CSLB #1101860 licensed crew. Free design consultation. (510) 755-5616.",
     heroText: "Solve slope challenges and create usable outdoor space with professionally engineered retaining walls from Visionable Landscaping.",
     content: [
       "Retaining walls are essential for Bay Area properties with slopes, grade changes, or erosion challenges. Visionable Landscaping designs and builds retaining walls that are both structurally sound and visually appealing. Whether you need a small garden wall or a major hillside retention system, we engineer every wall for long-term stability and proper drainage.",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 interface CTABannerProps {
@@ -25,9 +26,13 @@ export default function CTABanner({
     >
       {bgImage && (
         <>
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${bgImage})` }}
+          <Image
+            src={bgImage}
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+            aria-hidden="true"
           />
           <div className="absolute inset-0 bg-green-900/60" />
         </>

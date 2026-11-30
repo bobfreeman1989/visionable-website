@@ -22,20 +22,13 @@ const localBusinessSchema = {
   name: "Visionable Landscaping",
   description:
     "Premium landscape design-build services across the Bay Area. Hardscaping, artificial turf, outdoor lighting, pergolas, fencing, irrigation, drainage, and complete yard transformations.",
-  keywords: [
-    "landscaping San Jose CA",
-    "landscaping Saratoga CA",
-    "landscaping Los Gatos CA",
-    "landscaping Cupertino CA",
-    "landscaping Palo Alto CA",
-    "landscaping Los Altos CA",
-    "paver installation Bay Area",
-    "artificial turf installation Bay Area",
-    "pergola installation Bay Area",
-    "fence and gate installation Bay Area",
-    "irrigation and drainage Bay Area",
-    "outdoor living design build Bay Area",
-  ],
+  founder: {
+    "@type": "Person",
+    "@id": `${BASE_URL}/about#kun-huang`,
+    name: "Kun Huang (Bob)",
+    jobTitle: "Founder and C-27 Qualifying Individual",
+    url: `${BASE_URL}/about`,
+  },
   url: BASE_URL,
   telephone: "+1-510-755-5616",
   email: "info@visionablelandscaping.com",
@@ -183,8 +176,6 @@ export default function RootLayout({
             });
           `}}
         />
-        <link rel="preload" href="/hero-mobile.webp" as="image" type="image/webp" media="(max-width: 768px)" fetchPriority="high" />
-        <link rel="preload" href="/hero.webp" as="image" type="image/webp" media="(min-width: 769px)" fetchPriority="high" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}

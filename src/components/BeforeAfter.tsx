@@ -60,22 +60,6 @@ export default function BeforeAfter({ tags }: BeforeAfterProps = {}) {
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>();
   const pair = shown[activeIdx];
 
-  useEffect(() => {
-    // Warm the other cases once the browser is idle, so they don't compete
-    // with the hero image now that this section sits right under it.
-    const warm = () =>
-      shown.slice(1).forEach((p) => {
-        [p.beforeSrc, p.afterSrc].forEach((src) => {
-          const img = new window.Image();
-          img.src = src;
-        });
-      });
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000));
-    idle(warm);
-    // Recompute only when the tag filter changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tags?.join(",")]);
-
   if (!pair) return null;
 
   return (
@@ -202,7 +186,6 @@ function Comparison({ pair }: { pair: Pair }) {
           fill
           className={`object-cover ${pair.afterPosition ?? "object-center"}`}
           sizes="(max-width: 1024px) 100vw, 1024px"
-          unoptimized
           draggable={false}
         />
 
@@ -217,7 +200,6 @@ function Comparison({ pair }: { pair: Pair }) {
             fill
             className="object-cover object-center"
             sizes="(max-width: 1024px) 100vw, 1024px"
-              unoptimized
             draggable={false}
           />
         </div>

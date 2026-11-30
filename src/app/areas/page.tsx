@@ -39,6 +39,15 @@ const areasItemListSchema = {
   })),
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+    { "@type": "ListItem", position: 2, name: "Areas", item: `${BASE_URL}/areas` },
+  ],
+};
+
 export default function AreasIndexPage() {
   const allSlugs = areas.map((a) => a.slug);
   const heroPhoto = photosForArea("saratoga", allSlugs, 1)[0];
@@ -49,6 +58,10 @@ export default function AreasIndexPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(areasItemListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Nav />
       <main id="main-content" className="pt-16">

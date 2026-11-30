@@ -17,7 +17,7 @@ const BASE_URL = "https://visionablelandscaping.com";
 export const metadata: Metadata = {
   title: "Backyard & Landscaping Portfolio | Bay Area | Visionable",
   description:
-    "Real Bay Area landscaping projects by Visionable — paver patios, artificial turf, pergolas, outdoor kitchens, retaining walls and full backyard remodels in San Jose, Sunnyvale, Fremont and across the Bay Area.",
+    "Real Bay Area outdoor living projects built by Visionable: paver patios, pergolas, outdoor kitchens, retaining walls, turf and complete yard remodels.",
   openGraph: {
     title: "Backyard & Landscaping Portfolio | Bay Area | Visionable",
     description:
@@ -143,6 +143,38 @@ export default function PortfolioPage() {
             { label: "Built by", value: "Our own crew" },
           ]}
         />
+
+        {/* Editorial context: gives both homeowners and crawlers clear narrative
+            grounding for the gallery below. */}
+        <section className="py-12 md:py-14 bg-surface border-b border-stone-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] items-start">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
+                  Design-build archive
+                </p>
+                <h2 className="text-3xl md:text-4xl text-stone-900 leading-[1.15]">
+                  How these yards came together
+                </h2>
+              </div>
+              <div className="space-y-4 text-stone-600 leading-relaxed max-w-2xl">
+                <p>
+                  Every project in this portfolio started the same way: a free site walk in the
+                  South Bay or Peninsula, followed by a 3D design phase so the homeowner could see
+                  the patios, grade changes, shade structures and evening lighting before a single
+                  shovel hit the ground.
+                </p>
+                <p>
+                  Because our own crew builds the work under California C-27 license #1101860 —
+                  and holds Techo-Pro paving and NDS drainage certifications — the base prep,
+                  drainage slopes and finish stonework match what was drawn. Browse completed
+                  hardscaping, outdoor living rooms and low-maintenance planting builds below,
+                  then compare full before-and-after transformations from Los Altos and San Jose.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {CATEGORIES.map((category, ci) => {
           const items = portfolioProjects.filter((p) => p.category === category.name);

@@ -16,7 +16,7 @@ const BASE_URL = "https://visionablelandscaping.com";
 export const metadata: Metadata = {
   title: "Contact Visionable Landscaping | Fremont, CA | (510) 755-5616",
   description:
-    "Book a free landscaping consultation across the Bay Area. Call (510) 755-5616, email info@visionablelandscaping.com, or send us your project details. We reply within 24 hours.",
+    "Book a free Bay Area landscape design consultation. Call (510) 755-5616, email info@visionablelandscaping.com, or share your project details online.",
   openGraph: {
     title: "Contact Visionable Landscaping | Fremont, CA",
     description:
