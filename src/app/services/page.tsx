@@ -42,6 +42,15 @@ const servicesItemListSchema = {
   })),
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+    { "@type": "ListItem", position: 2, name: "Services", item: `${BASE_URL}/services` },
+  ],
+};
+
 /**
  * The three most-requested services get full photographic treatment; the rest
  * are a denser row list. A flat grid of ten identical cards is the template
@@ -61,6 +70,10 @@ export default function ServicesIndexPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesItemListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Nav />
       <main id="main-content" className="pt-16">

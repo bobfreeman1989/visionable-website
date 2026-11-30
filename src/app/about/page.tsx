@@ -67,11 +67,24 @@ const milestones = [
   { year: "2026", label: "Techo-Bloc Techo-Pro and NDS certified", Icon: Award },
 ];
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://visionablelandscaping.com" },
+    { "@type": "ListItem", position: 2, name: "About", item: "https://visionablelandscaping.com/about" },
+  ],
+};
+
 export default function AboutPage() {
   const gallery = [...photos.slice(0, 3), ...extraPhotos.slice(0, 2)];
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <Nav />
       <main id="main-content" className="pt-16">
         <PageHero

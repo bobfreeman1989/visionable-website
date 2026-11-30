@@ -39,10 +39,9 @@ export default function RelatedCards({
 
         <div className={`grid gap-5 ${cols}`}>
           {cards.map((c) => (
-            <Link
+            <article
               key={c.href}
-              href={c.href}
-              className="group bg-white border border-stone-200 rounded-2xl overflow-hidden transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+              className="relative group bg-white border border-stone-200 rounded-2xl overflow-hidden transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
             >
               <div className="relative aspect-[16/10]">
                 <Image
@@ -60,14 +59,16 @@ export default function RelatedCards({
                   </p>
                 )}
                 <h3 className="text-xl text-stone-900 mb-2 group-hover:text-primary transition-colors">
-                  {c.title}
+                  <Link href={c.href} className="after:absolute after:inset-0 focus:outline-none">
+                    {c.title}
+                  </Link>
                 </h3>
                 <p className="text-sm text-stone-600 leading-relaxed mb-4">{c.blurb}</p>
-                <span className="text-primary font-semibold text-sm inline-flex items-center gap-1.5">
+                <span aria-hidden="true" className="text-primary font-semibold text-sm inline-flex items-center gap-1.5">
                   Learn more <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                 </span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       </div>

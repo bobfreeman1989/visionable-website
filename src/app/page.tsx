@@ -1,14 +1,16 @@
+import dynamic from "next/dynamic";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
-import Portfolio from "@/components/Portfolio";
-import BeforeAfter from "@/components/BeforeAfter";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 import { faqPageSchema } from "@/content/faq";
+
+const BeforeAfter = dynamic(() => import("@/components/BeforeAfter"));
+const Portfolio = dynamic(() => import("@/components/Portfolio"));
 
 export default function Home() {
   return (

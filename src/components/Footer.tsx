@@ -81,9 +81,9 @@ export default function Footer() {
         {/* Services / Areas link matrix */}
         <div className="grid sm:grid-cols-2 gap-10 py-10">
           <div>
-            <h4 className="text-white font-semibold mb-4">
+            <p className="text-white font-semibold mb-4">
               <Link href="/services" className="hover:text-white/80 transition-colors">Services</Link>
-            </h4>
+            </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {serviceLinks.map((s) => (
                 <li key={s.slug}>
@@ -93,9 +93,9 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-white font-semibold mb-4">
+            <p className="text-white font-semibold mb-4">
               <Link href="/areas" className="hover:text-white/80 transition-colors">Areas We Serve</Link>
-            </h4>
+            </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {areaLinks.map((a) => (
                 <li key={a.slug}>

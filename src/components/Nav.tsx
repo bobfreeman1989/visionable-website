@@ -3,20 +3,10 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import PhoneLink from "@/components/PhoneLink";
+import { areas } from "@/lib/areas";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
-const areaLinks = [
-  { name: "San Jose", slug: "san-jose" },
-  { name: "Saratoga", slug: "saratoga" },
-  { name: "Los Gatos", slug: "los-gatos" },
-  { name: "Cupertino", slug: "cupertino" },
-  { name: "Sunnyvale", slug: "sunnyvale" },
-  { name: "Mountain View", slug: "mountain-view" },
-  { name: "Los Altos", slug: "los-altos" },
-  { name: "Palo Alto", slug: "palo-alto" },
-  { name: "San Carlos", slug: "san-carlos" },
-  { name: "Fremont", slug: "fremont" },
-];
+const areaLinks = areas.map(({ name, slug }) => ({ name, slug }));
 
 const serviceLinks = [
   { name: "Paver Installation", slug: "paver-installation" },
@@ -79,27 +69,25 @@ export default function Nav() {
               >
                 Services <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
               </button>
-              {servicesOpen && (
-                <div className="absolute top-full left-0 pt-2 w-56">
-                  <div className="bg-background border border-stone-200 rounded-xl shadow-lg py-2">
+              <div className={`absolute top-full left-0 pt-2 w-56 ${servicesOpen ? "block" : "hidden"} group-hover:block`}>
+                <div className="bg-background border border-stone-200 rounded-xl shadow-lg py-2">
+                  <Link
+                    href="/services"
+                    className="block px-4 py-2 text-sm font-semibold text-stone-700 hover:text-primary hover:bg-surface transition-colors border-b border-stone-100"
+                  >
+                    All Services
+                  </Link>
+                  {serviceLinks.map((s) => (
                     <Link
-                      href="/services"
-                      className="block px-4 py-2 text-sm font-semibold text-stone-700 hover:text-primary hover:bg-surface transition-colors border-b border-stone-100"
+                      key={s.slug}
+                      href={`/services/${s.slug}`}
+                      className="block px-4 py-2 text-sm text-stone-600 hover:text-primary hover:bg-surface transition-colors"
                     >
-                      All Services
+                      {s.name}
                     </Link>
-                    {serviceLinks.map((s) => (
-                      <Link
-                        key={s.slug}
-                        href={`/services/${s.slug}`}
-                        className="block px-4 py-2 text-sm text-stone-600 hover:text-primary hover:bg-surface transition-colors"
-                      >
-                        {s.name}
-                      </Link>
-                    ))}
-                  </div>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Areas Dropdown */}
@@ -120,27 +108,25 @@ export default function Nav() {
               >
                 Areas <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
               </button>
-              {areasOpen && (
-                <div className="absolute top-full left-0 pt-2 w-48">
-                  <div className="bg-background border border-stone-200 rounded-xl shadow-lg py-2">
+              <div className={`absolute top-full left-0 pt-2 w-48 ${areasOpen ? "block" : "hidden"} group-hover:block`}>
+                <div className="bg-background border border-stone-200 rounded-xl shadow-lg py-2">
+                  <Link
+                    href="/areas"
+                    className="block px-4 py-2 text-sm font-semibold text-stone-700 hover:text-primary hover:bg-stone-50 transition-colors border-b border-stone-100"
+                  >
+                    All Areas
+                  </Link>
+                  {areaLinks.map((a) => (
                     <Link
-                      href="/areas"
-                      className="block px-4 py-2 text-sm font-semibold text-stone-700 hover:text-primary hover:bg-stone-50 transition-colors border-b border-stone-100"
+                      key={a.slug}
+                      href={`/areas/${a.slug}`}
+                      className="block px-4 py-2 text-sm text-stone-600 hover:text-primary hover:bg-stone-50 transition-colors"
                     >
-                      All Areas
+                      {a.name}
                     </Link>
-                    {areaLinks.map((a) => (
-                      <Link
-                        key={a.slug}
-                        href={`/areas/${a.slug}`}
-                        className="block px-4 py-2 text-sm text-stone-600 hover:text-primary hover:bg-stone-50 transition-colors"
-                      >
-                        {a.name}
-                      </Link>
-                    ))}
-                  </div>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
 
             {links.slice(1).map((l) => (

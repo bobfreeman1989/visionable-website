@@ -17,8 +17,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const post = getBlogPost(params.slug);
   if (!post) return {};
   const url = `https://visionablelandscaping.com/blog/${params.slug}`;
+  const seoTitle = post.title.length > 48 ? post.title : `${post.title} | Visionable`;
   return {
-    title: `${post.title} | Visionable Blog`,
+    title: seoTitle,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -71,7 +72,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
   const url = `https://visionablelandscaping.com/blog/${post.slug}`;
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
     image: post.coverImage ? `https://visionablelandscaping.com${post.coverImage}` : "https://visionablelandscaping.com/og-image.jpg",
@@ -224,9 +225,9 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
                 {/* Table of Contents */}
                 {post.headings.length > 0 && (
                   <div className="bg-white rounded-2xl p-6 border border-stone-100 shadow-sm">
-                    <h4 className="font-bold text-stone-900 mb-4 text-sm uppercase tracking-wider">
+                    <p className="font-bold text-stone-900 mb-4 text-sm uppercase tracking-wider">
                       Table of Contents
-                    </h4>
+                    </p>
                     <nav className="space-y-2">
                       {post.headings.map((h) => (
                         <a
@@ -246,9 +247,9 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
                 {/* Related Posts */}
                 {related.length > 0 && (
                   <div className="bg-white rounded-2xl p-6 border border-stone-100 shadow-sm">
-                    <h4 className="font-bold text-stone-900 mb-4 text-sm uppercase tracking-wider">
+                    <p className="font-bold text-stone-900 mb-4 text-sm uppercase tracking-wider">
                       Related Posts
-                    </h4>
+                    </p>
                     <div className="space-y-4">
                       {related.map((r) => (
                         <Link
@@ -267,9 +268,9 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
                               />
                             </div>
                           )}
-                          <h5 className="text-sm font-semibold text-stone-900 group-hover:text-primary transition-colors line-clamp-2">
+                          <p className="text-sm font-semibold text-stone-900 group-hover:text-primary transition-colors line-clamp-2">
                             {r.title}
-                          </h5>
+                          </p>
                           <p className="text-xs text-stone-600 mt-1">{formatDate(r.date)}</p>
                         </Link>
                       ))}
