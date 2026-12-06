@@ -21,12 +21,14 @@ export default function Home() {
       />
       <Nav />
       <main id="main-content">
+        {/* Proof before pitch: the yard changing, then neighbours saying it in
+            their own words, then what we build and how. */}
         <Hero />
         <BeforeAfter />
+        <Testimonials />
         <Services />
         <Portfolio />
         <Process />
-        <Testimonials />
         <FAQ />
         <ContactCTA />
       </main>
