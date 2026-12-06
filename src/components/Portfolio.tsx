@@ -83,6 +83,7 @@ export default function Portfolio() {
                           src={p.src}
                           alt={`${p.alt}, ${p.location}, CA`}
                           fill
+                          quality={78}
                           className="object-cover group-hover:scale-105 transition-transform duration-700"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
@@ -206,6 +207,7 @@ function Lightbox({
             src={project.src}
             alt={`${project.alt}, ${project.location}, CA`}
             fill
+            quality={85}
             loading="eager"
             onLoad={() => setSharp(true)}
             // Contain, not cover: the visitor opened this to see the whole photo,

@@ -127,9 +127,9 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
               </select>
             </div>
             <div>
-              <label htmlFor="contact-budget" className="block text-sm font-medium text-stone-700 mb-1">Budget Range</label>
+              <label htmlFor="contact-budget" className="block text-sm font-medium text-stone-700 mb-1">Budget Range <span className="text-stone-600 font-normal">(optional)</span></label>
               <select id="contact-budget" name="contact-budget" defaultValue="" onChange={(e) => setBudgetChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${budgetChosen ? "text-stone-900" : "text-stone-500"}`}>
-                <option value="">Optional</option>
+                <option value="">Select a range</option>
                 {contactBudgetOptions.map((option) => (
                   <option key={option} value={option}>{option}</option>
                 ))}
@@ -146,7 +146,7 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
             </select>
           </div>
           <div>
-            <label htmlFor="contact-message" className="block text-sm font-medium text-stone-700 mb-1">Tell us about your project</label>
+            <label htmlFor="contact-message" className="block text-sm font-medium text-stone-700 mb-1">Tell us about your project <span className="text-stone-600 font-normal">(optional)</span></label>
             <textarea
               id="contact-message"
               name="contact-message"
@@ -176,7 +176,7 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
               </span>
             ) : (
               <>
-                Share Your Vision
+                Request Free Design Visit
                 <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
               </>
             )}

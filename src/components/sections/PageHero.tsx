@@ -44,6 +44,7 @@ export default function PageHero({
           alt={image.alt}
           fill
           priority={priority}
+          quality={82}
           sizes="100vw"
           className="object-cover"
         />

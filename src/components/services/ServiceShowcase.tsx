@@ -97,8 +97,9 @@ function ServiceStage({ alts }: { alts: string[] }) {
             alt=""
             aria-hidden="true"
             fill
+            quality={82}
             className={`object-cover ${i === prev ? "" : "opacity-0"}`}
-            sizes="60vw"
+            sizes="(max-width: 1024px) 100vw, 720px"
           />
         ))}
         <m.div
@@ -108,7 +109,7 @@ function ServiceStage({ alts }: { alts: string[] }) {
           animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
           transition={{ duration: 0.7, ease }}
         >
-          <Image src={current.photo} alt={alts[active]} fill className="object-cover" sizes="60vw" />
+          <Image src={current.photo} alt={alts[active]} fill quality={82} className="object-cover" sizes="(max-width: 1024px) 100vw, 720px" />
         </m.div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/0 pointer-events-none" />
 

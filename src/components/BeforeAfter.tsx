@@ -184,6 +184,7 @@ function Comparison({ pair }: { pair: Pair }) {
           src={pair.afterSrc}
           alt={`${pair.label} after Visionable landscaping work`}
           fill
+          quality={82}
           className={`object-cover ${pair.afterPosition ?? "object-center"}`}
           sizes="(max-width: 1024px) 100vw, 1024px"
           draggable={false}
@@ -198,6 +199,7 @@ function Comparison({ pair }: { pair: Pair }) {
             src={pair.beforeSrc}
             alt=""
             fill
+            quality={82}
             className="object-cover object-center"
             sizes="(max-width: 1024px) 100vw, 1024px"
             draggable={false}
