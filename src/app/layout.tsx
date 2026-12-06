@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -7,8 +6,10 @@ import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import FirstTouch from "@/components/FirstTouch";
 
-const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-body" });
-const dmSerif = DM_Serif_Display({ weight: "400", subsets: ["latin"], variable: "--font-heading" });
+// Fonts are self-hosted in public/fonts and declared in globals.css under
+// fixed family names. next/font hashed its class names, and a Vercel build
+// once shipped HTML whose hashes matched no CSS, so the whole site fell back
+// to Times. Plain @font-face has nothing to get out of step.
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -160,6 +161,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="preload" href="/fonts/source-sans-3-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/dm-serif-display-latin-v1.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <script
@@ -187,7 +190,7 @@ export default function RootLayout({
         {/* Page-specific markup (FAQPage, Service, BreadcrumbList) lives on the
             page that renders the matching content, not in the root layout. */}
       </head>
-      <body className={`${sourceSans.variable} ${dmSerif.variable} antialiased`}>
+      <body className="antialiased">
         <a href="#main-content" className="skip-to-content">Skip to content</a>
         {children}
         <FirstTouch />
