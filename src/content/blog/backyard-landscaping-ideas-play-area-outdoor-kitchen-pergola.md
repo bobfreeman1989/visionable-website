@@ -131,9 +131,7 @@ Yes, when budget and scope allow. A finished side yard can improve access, night
 
 ## Start your own project
 
-Planning a family-friendly backyard remodel in the Bay Area, Fremont, San Jose, or nearby communities? Visionable Landscaping can help you design and build an outdoor space that looks beautiful and works for daily life.
-
-[Book a free design consultation](/contact#contact)
+Explore the full [project brief and craft specifications in our portfolio case study](/portfolio/family-outdoor-kitchen-pergola-play-yard), or [book a free design consultation](/contact#contact) with Visionable Landscaping for a family-friendly backyard remodel in the Bay Area.
 
 ## Project Photo Gallery
 

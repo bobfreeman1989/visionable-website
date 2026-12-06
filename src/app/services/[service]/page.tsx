@@ -1,10 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { services, getServiceBySlug, contactOptionForService } from "@/lib/services";
 import { areas } from "@/lib/areas";
 import { photosForService, heroForService, tagsForService } from "@/content/gallery";
+import { caseStudiesForService } from "@/content/case-studies";
 import { serviceFacts } from "@/content/service-facts";
 import PageHero from "@/components/sections/PageHero";
 import PhotoGallery from "@/components/sections/PhotoGallery";
@@ -94,6 +96,7 @@ export default function ServicePage({ params }: { params: { service: string } })
     image: featurePhotos[i % featurePhotos.length] ?? hero,
   }));
 
+  const serviceCaseStudies = caseStudiesForService(service.slug).slice(0, 3);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -185,6 +188,69 @@ export default function ServicePage({ params }: { params: { service: string } })
         )}
 
         <BeforeAfter tags={tagsForService(service.slug)} />
+
+        {serviceCaseStudies.length > 0 && (
+          <section className="py-14 md:py-16 bg-surface border-t border-stone-200/80">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                    Case studies
+                  </p>
+                  <h2 className="text-3xl md:text-4xl text-stone-900">
+                    Featured case studies
+                  </h2>
+                </div>
+                <Link
+                  href="/portfolio"
+                  className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1.5 shrink-0"
+                >
+                  All case studies <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                </Link>
+              </div>
+              <ul className="grid gap-5 md:grid-cols-3">
+                {serviceCaseStudies.map((cs) => (
+                  <li
+                    key={cs.slug}
+                    className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                    />
+                    <Link href={`/portfolio/${cs.slug}`} className="block">
+                      <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                        <Image
+                          src={cs.heroImage.src}
+                          alt={cs.heroImage.alt}
+                          fill
+                          quality={78}
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-5">
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1">
+                          {cs.category} · {cs.location}
+                        </p>
+                        <h3 className="text-lg text-stone-900 mb-1.5 group-hover:text-primary transition-colors">
+                          {cs.shortTitle}
+                        </h3>
+                        <p className="text-sm text-stone-600 line-clamp-2 mb-3">
+                          {cs.summary}
+                        </p>
+                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                          Read case study
+                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className="py-14 md:py-16 bg-background">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">

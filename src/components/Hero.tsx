@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { heroBadges } from "@/content/hero";
 import { ratingShort } from "@/content/reviews";
@@ -83,7 +84,9 @@ export default function Hero() {
                 <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" strokeWidth={1} />
               ))}
             </span>
-            <span>{ratingShort}</span>
+            <Link href="/reviews" className="hover:text-white underline-offset-4 hover:underline transition-colors">
+              {ratingShort}
+            </Link>
           </p>
           <p className="text-xs leading-relaxed text-white/60 text-pretty">
             {heroBadges.map((badge) => badge.text).join(" · ")}

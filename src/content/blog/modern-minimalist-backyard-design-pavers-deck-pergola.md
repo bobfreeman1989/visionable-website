@@ -129,9 +129,7 @@ Yes. Visionable Landscaping handled the process from design through construction
 
 ## Start your own project
 
-Planning a modern backyard remodel in the Bay Area, Fremont, San Jose, or nearby communities? Visionable Landscaping can help turn your ideas into a clean, buildable outdoor living plan.
-
-[Book a free design consultation](/contact#contact)
+Thinking about a modern minimalist backyard? View the full [project brief and craft specifications in our portfolio case study](/portfolio/motorized-pergola-modern-backyard), or [book a free design consultation](/contact#contact) with Visionable Landscaping to turn your ideas into a clean, buildable outdoor living plan.
 
 ## Project Photo Gallery
 

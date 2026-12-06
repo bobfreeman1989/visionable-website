@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Quote } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import type { TestimonialReview } from "@/content/testimonials";
 
 interface TestimonialCardProps {
@@ -35,9 +35,14 @@ export function TestimonialCard({ review, priority = false }: TestimonialCardPro
 
       <div className="p-6 flex-1 flex flex-col">
         <div className="flex items-center gap-3 mb-4">
-          <div className="flex gap-0.5">
-            {[...Array(5)].map((_, index) => (
-              <span key={index} className="text-accent-dark text-sm">★</span>
+          <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+            {[0, 1, 2, 3, 4].map((index) => (
+              <Star
+                key={index}
+                className="w-3.5 h-3.5 fill-accent-dark text-accent-dark"
+                strokeWidth={1}
+                aria-hidden="true"
+              />
             ))}
           </div>
           <span className="text-xs text-stone-500">{review.source}</span>

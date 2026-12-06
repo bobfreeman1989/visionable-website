@@ -6,6 +6,7 @@ import { ArrowRight, MapPin, X } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { portfolioProjects, type PortfolioProject } from "@/content/gallery";
+import { featuredCaseStudies } from "@/content/case-studies";
 import MotionRoot, { ease } from "@/components/motion/MotionRoot";
 
 const categories = ["All", "Hardscaping", "Landscaping", "Outdoor Living"];
@@ -122,12 +123,56 @@ export default function Portfolio() {
           </AnimatePresence>
         </MotionRoot>
 
+        {/* Featured Case Studies: compact 3-up on desktop, horizontal swipe on phones */}
+        <div className="mt-10 pt-8 border-t border-stone-200/80">
+          <div className="flex items-baseline justify-between gap-4 mb-5">
+            <h3 className="text-xl md:text-2xl text-stone-900">
+              Featured case studies
+            </h3>
+            <Link
+              href="/portfolio"
+              className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
+            >
+              All 6 case studies
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+            </Link>
+          </div>
+          <ul className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3">
+            {featuredCaseStudies.map((cs) => (
+              <li
+                key={cs.slug}
+                className="w-[78vw] sm:w-auto shrink-0 snap-start group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                />
+                <Link href={`/portfolio/${cs.slug}`} className="block p-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary mb-1.5">
+                    {cs.category} · {cs.location}
+                  </p>
+                  <p className="font-heading text-lg text-stone-900 mb-1.5 group-hover:text-primary transition-colors">
+                    {cs.shortTitle}
+                  </p>
+                  <p className="text-sm text-stone-500 line-clamp-2 mb-3">
+                    {cs.summary}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    Read case study
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="mt-8 text-center">
           <Link
             href="/portfolio"
             className="inline-flex items-center gap-1.5 text-primary font-semibold hover:underline"
           >
-            See every project, grouped by type
+            See every project &amp; case study
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </Link>
         </div>

@@ -110,9 +110,7 @@ This project used olive trees and bird of paradise for a relaxed California feel
 
 ## Start your own project
 
-Planning a modern backyard renovation in the Bay Area, Fremont, San Jose, or nearby communities? Visionable Landscaping can help turn a bare or underused yard into a clean, comfortable outdoor retreat.
-
-[Book a free design consultation](/contact#contact)
+Planning a modern backyard renovation in the Bay Area? View the full [concrete stepping pads and redwood screen case study](/portfolio/modern-stepping-pads-dg-redwood-screen), or [book a free design consultation](/contact#contact) with Visionable Landscaping to turn an underused yard into a clean, comfortable outdoor retreat.
 
 ## Project Photo Gallery
 

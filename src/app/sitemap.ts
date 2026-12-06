@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/blog";
 import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
+import { caseStudies } from "@/content/case-studies";
 
 const BASE = "https://visionablelandscaping.com";
 
@@ -9,7 +10,7 @@ const BASE = "https://visionablelandscaping.com";
 // the contact form. Pages whose content lives in components rather than in a
 // data file inherit this date. Bump it when those components change what a page
 // says, not when they only change how it looks.
-const TEMPLATE_REVISION = "2026-10-02";
+const TEMPLATE_REVISION = "2026-12-06";
 
 /** Latest of a set of YYYY-MM-DD dates. ISO dates sort lexicographically. */
 function latest(dates: string[]): string {
@@ -35,9 +36,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/portfolio`,
-      lastModified: TEMPLATE_REVISION,
+      lastModified: latest([TEMPLATE_REVISION, ...caseStudies.map((c) => c.updatedAt)]),
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    },
+    {
+      url: `${BASE}/reviews`,
+      lastModified: "2026-12-06",
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
     },
     {
       url: `${BASE}/services`,
@@ -57,6 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...caseStudies.map((cs) => ({
+      url: `${BASE}/portfolio/${cs.slug}`,
+      lastModified: cs.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     ...posts.map((p) => ({
       url: `${BASE}/blog/${p.slug}`,
       lastModified: postDate(p),

@@ -87,6 +87,12 @@ const nextConfig = {
         destination: "/blog/silicon-valley-backyard-landscaping-trends",
         permanent: true,
       },
+      {
+        // Retired DIY lawn-care guide outside our design-build focus.
+        source: "/blog/spring-lawn-care-guide",
+        destination: "/blog",
+        permanent: true,
+      },
       ...retiredCities.map((slug) => ({
         source: `/areas/${slug}`,
         destination: "/areas",

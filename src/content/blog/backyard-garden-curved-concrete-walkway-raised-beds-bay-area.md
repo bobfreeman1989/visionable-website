@@ -116,7 +116,7 @@ Make a list of the activities you want your backyard to support, such as gardeni
 
 ## Start your own project
 
-Want a backyard that works as a garden, vegetable space, and family retreat? [Book a free design consultation](/contact#contact) with Visionable Landscaping to explore curved walkways, raised beds, and a practical layout for your home.
+Want a backyard that works as a garden, vegetable space, and family retreat? View the full [curved walkway and raised garden case study](/portfolio/curved-concrete-walkway-raised-garden), or [book a free design consultation](/contact#contact) with Visionable Landscaping to explore a practical layout for your home.
 
 ## Project Photo Gallery
 

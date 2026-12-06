@@ -111,7 +111,7 @@ Sometimes, but it is usually better to plan lighting early so wire routes, fixtu
 
 ## Start your own project
 
-Ready to create a cleaner, more practical front or backyard? [Book a free design consultation](/contact#contact) with Visionable Landscaping to discuss pavers, lighting, planting, and a design that fits the way your family uses the space.
+Ready to create a cleaner, more practical front or backyard? View the full [front and backyard paver remodel case study](/portfolio/front-and-backyard-paver-lighting-remodel), or [book a free design consultation](/contact#contact) with Visionable Landscaping to discuss pavers, lighting, planting, and a design that fits the way your family uses the space.
 
 ## Project Photo Gallery
 
