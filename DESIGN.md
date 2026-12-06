@@ -194,7 +194,7 @@ Depth is quiet and earned. Surfaces are flat at rest, separated by warm hairline
 Motion confirms what the visitor did, or shows them where they are. It never carries meaning on its own, and every effect has a still fallback.
 
 **Where it lives**
-- **Hero drift:** the hero photograph moves slower than the page (CSS scroll-driven animation, no JavaScript). Browsers without support show a still image.
+- **Hero:** the dusk photograph comes up from dim once on load, then moves slower than the page on scroll (CSS only, no JavaScript). Browsers without scroll-driven animation show a still image after the fade.
 - **Process and Services stages:** a list beside one large photo. On desktop with a mouse, hovering or focusing a row selects it and the new photo wipes in from the right. Process also autoplays every 5s while in view, with a progress hairline; it pauses on hover and stops for good after a click. Touch screens get a tap accordion (Process) or a swipeable row of photo cards (Services).
 - **Portfolio:** cards rise in the first time they're seen; filtering slides the remaining cards into their new slots; a card opens into a lightbox that grows out of the card itself.
 - **Before/after:** hovering a case card selects it.
@@ -206,7 +206,7 @@ Motion confirms what the visitor did, or shows them where they are. It never car
 - **Hover never moves the layout.** Rows that respond to hover keep a fixed height. If hovering one row could shift another under the cursor, the hover would re-trigger. Hover selection waits 80–120ms, so a cursor passing through doesn't fire.
 - **One feel.** Easing is a fast start with a long, soft settle: `ease` from `MotionRoot` for Motion, `cubic-bezier(0.22, 1, 0.36, 1)` in CSS. No bouncy springs. Most transitions run 0.25–0.7s.
 - **Nothing loops forever.** The Process autoplay is the only timed motion, and it yields to the visitor.
-- **Reduced motion:** `prefers-reduced-motion` turns off transforms, the autoplay, the edge scrolling, the hero drift and the shake, and shows the final state. Content is never hidden behind an animation that might not run.
+- **Reduced motion:** `prefers-reduced-motion` turns off transforms, the autoplay, the edge scrolling, the hero fade and drift, and the shake, and shows the final state. Content is never hidden behind an animation that might not run.
 
 ## 5. Components
 
@@ -252,7 +252,11 @@ Motion confirms what the visitor did, or shows them where they are. It never car
 - Imagery is selected from `src/content/gallery.ts` by tag, ranked by how many of a service's tags a photo carries. Every catalogue entry was checked against the actual photograph before being tagged.
 
 ### Hero (signature)
-- Full-bleed project photograph with the scrim only where the text sits, so the build stays visible: from md up, a light `green-950/30` base plus a left-weighted `from-green-950/90 via-green-950/65 to-transparent` gradient; on phones, a bottom-up gradient (`from-green-950/95 via-green-950/70` at 45% to clear) with the copy anchored to the bottom of the frame. The phone image is a portrait crop chosen so the top of the frame shows the build, not sky or utility lines. Display serif headline in white with the brand word in Golden Marigold, a small rating pill above, a one-sentence plain description of the company under the headline (hidden on phones, where the subline carries it), the Accent button plus a Ghost-on-dark button below, and at most three thin-line credential lines (licence, and manufacturer certifications the business actually holds). Credentials are evidence and belong here; anything beyond three becomes badge soup.
+- **The dusk courtyard.** A real Palo Alto project photographed at dusk, deck and path lights on (`/hero-dusk.webp`, portrait crop `/hero-dusk-mobile.webp`). Daylight phone shots of the same quality read as a contractor's job photos; the evening light is what reads as a place someone lives.
+- **Copy on ink, not on a scrim.** The copy sits on a Warm Ink (#1A1917) field: the left column from `lg` up, below the photo on smaller screens. The photo melts into the ink along one edge (a quarter of its width on desktop, the bottom two-fifths on phones) and is otherwise untouched, so nothing dims the lights. White and marigold on ink clear AA with room to spare.
+- **Order:** display-serif headline at up to 6rem with "Visionable" in Golden Marigold, the plain-language subline inside the h1, the 3D and fixed-price line, the Accent button (plus a Ghost button from `sm` up), a one-line note on what the button costs, then a hairline and the proof: one star rating line (drawn star icons, never ★ glyphs) and the three credentials as one plain-text line. No label above the headline.
+- **Caption:** the city and what was built sit on the photo (bottom-right on desktop, top-right on phones). It must name the project actually shown.
+- **Motion:** the photo comes up from dim over about two seconds on first paint, like the lights turning on (`.hero-lights-on`), and drifts slower than the page on scroll. That is the hero's only motion; the copy is static.
 
 ### Section reuse
 Shared sections are written once and placed deliberately, not dropped onto every template. Each one has a home:
