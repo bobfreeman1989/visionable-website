@@ -142,6 +142,18 @@ h1, h2, h3 {
   }
 }
 
+/* The dusk hero comes up from dim on first paint, like the yard lights turning
+ * on. It runs once; the photo is visible from the first frame. */
+@keyframes heroLightsOn {
+  from { filter: brightness(0.4) saturate(0.7); }
+  to { filter: brightness(1) saturate(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lights-on {
+    animation: heroLightsOn 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+}
+
 /* Contact form: the submit label swaps Sending… → Sent, and a failed send
  * shakes the error row once. */
 @keyframes labelIn {
