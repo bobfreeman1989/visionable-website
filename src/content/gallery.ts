@@ -36,7 +36,6 @@ export type Photo = {
 export const photos: Photo[] = [
   {
     src: "/photos/services/patios01.webp",
-    lowRes: true,
     alt: "Large-format grey paver patio with a white pergola and outdoor sectional",
     caption: "Large-format paver patio with pergola and lounge seating",
     tags: ["pavers", "pergola", "hardscape", "full-remodel"],
@@ -50,7 +49,6 @@ export const photos: Photo[] = [
   },
   {
     src: "/photos/services/turf01.webp",
-    lowRes: true,
     alt: "Artificial turf putting green with practice cups set into the lawn",
     caption: "Artificial turf putting green",
     tags: ["turf", "play"],
@@ -64,7 +62,6 @@ export const photos: Photo[] = [
   },
   {
     src: "/photos/services/pergola01.webp",
-    lowRes: true,
     alt: "Modern dark-framed pergola over a paver patio beside an artificial turf lawn",
     caption: "Modern pergola over pavers, opening onto turf",
     tags: ["pergola", "pavers", "turf"],
@@ -344,7 +341,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Outdoor Living",
     location: "Saratoga",
     src: "/photos/portfolio/p11.webp",
-    lowRes: true,
     alt: "Covered outdoor kitchen with a built-in grill and a seated bar counter on a light paver patio",
     caption: "Outdoor kitchen with bar seating",
     tags: ["outdoor-kitchen", "pergola", "full-remodel"],
@@ -355,7 +351,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Hardscaping",
     location: "Palo Alto",
     src: "/photos/portfolio/p12.webp",
-    lowRes: true,
     alt: "Low deck with recessed deck lights and large stepping pavers in gravel at dusk",
     caption: "Lit decking and stepping pavers",
     tags: ["lighting", "pavers"],
@@ -366,7 +361,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Outdoor Living",
     location: "Los Altos",
     src: "/photos/portfolio/p02.webp",
-    lowRes: true,
     alt: "White aluminum pergola over an outdoor sectional, reached by stepping pavers through an artificial turf lawn",
     caption: "Pergola lounge with pavers and turf",
     tags: ["pergola", "pavers", "turf", "full-remodel"],
@@ -377,7 +371,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Outdoor Living",
     location: "San Jose",
     src: "/photos/portfolio/p08.webp",
-    lowRes: true,
     alt: "Smooth stucco planter walls with a built-in bench and integrated lighting beside artificial turf",
     caption: "Lit stucco planter and bench",
     tags: ["hardscape", "lighting", "turf"],
@@ -388,7 +381,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Hardscaping",
     location: "San Carlos",
     src: "/photos/portfolio/p03.webp",
-    lowRes: true,
     alt: "Curved block retaining wall wrapping a large paver patio with a contrasting border band",
     caption: "Curved retaining wall and paver patio",
     tags: ["retaining-wall", "pavers", "hardscape"],
@@ -399,7 +391,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Outdoor Living",
     location: "Mountain View",
     src: "/photos/portfolio/p07.webp",
-    lowRes: true,
     alt: "Low composite deck stepping down to an artificial turf lawn with stepping pavers",
     caption: "Deck and turf lawn",
     tags: ["turf", "full-remodel"],
@@ -410,7 +401,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Outdoor Living",
     location: "San Jose",
     src: "/photos/portfolio/p09.webp",
-    lowRes: true,
     alt: "Blue and yellow modular backyard basketball court with a hoop",
     caption: "Backyard sports court",
     tags: ["play", "full-remodel"],
@@ -421,7 +411,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Hardscaping",
     location: "San Jose",
     src: "/photos/portfolio/p10.webp",
-    lowRes: true,
     alt: "Large-format porcelain paver patio with flagstone stepping stones in gravel and curved planting beds",
     caption: "Porcelain paver patio",
     tags: ["pavers", "hardscape", "drainage"],
@@ -432,7 +421,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Landscaping",
     location: "Palo Alto",
     src: "/photos/portfolio/p05.webp",
-    lowRes: true,
     alt: "Horizontal redwood fence and matching planter boxes around a paver patio",
     caption: "Horizontal redwood fence",
     tags: ["fence", "design"],
@@ -443,7 +431,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Hardscaping",
     location: "Sunnyvale",
     src: "/photos/portfolio/p06.webp",
-    lowRes: true,
     alt: "Paver patio and low deck beside the house with an artificial turf lawn",
     caption: "Deck and paver patio",
     tags: ["pavers", "turf"],
@@ -454,7 +441,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Hardscaping",
     location: "San Jose",
     src: "/photos/portfolio/p04.webp",
-    lowRes: true,
     alt: "Large paver patio with a swing set and planted borders along a wood fence",
     caption: "Paver patio with play area",
     tags: ["pavers", "play"],
@@ -465,7 +451,6 @@ export const portfolioProjects: PortfolioProject[] = [
     category: "Outdoor Living",
     location: "Los Altos",
     src: "/photos/portfolio/p01.webp",
-    lowRes: true,
     alt: "Composite deck with a hanging egg chair, stepping pavers set in artificial turf and a low retaining wall",
     caption: "Deck and retaining wall",
     tags: ["retaining-wall", "turf", "hardscape"],
@@ -476,36 +461,36 @@ export const portfolioProjects: PortfolioProject[] = [
 export const extraPhotos: Photo[] = [
   {
     src: "/photos/portfolio/p13.webp",
-    lowRes: true,
     alt: "White pergola over a play area with oversized decorative spheres",
     caption: "Pergola over a family play area",
     tags: ["pergola", "play"],
   },
   {
     src: "/photos/portfolio/p14.webp",
-    lowRes: true,
     alt: "Overhead view of a circular flagstone patio with a curved seat wall",
     caption: "Circular flagstone patio with seat wall",
     tags: ["hardscape", "design"],
   },
   {
     src: "/photos/portfolio/p15.webp",
-    lowRes: true,
     alt: "Backyard with turf, a climbing structure, outdoor kitchen and pergola",
     caption: "Complete backyard with play, cooking and shade",
     tags: ["full-remodel", "turf", "outdoor-kitchen", "play"],
   },
   {
     src: "/photos/portfolio/p16.webp",
-    lowRes: true,
     alt: "Wide paver patio bordered by a low stone retaining wall",
     caption: "Paver patio with low retaining wall",
     tags: ["pavers", "retaining-wall", "hardscape"],
   },
 ];
 
+/** High-resolution photography (>=1200px) sharp enough for heroes and large gallery tiles. */
+export const highResPhotos: Photo[] = photos.filter((p) => !p.lowRes);
+
 const allPhotos: Photo[] = [
-  ...photos,
+  ...highResPhotos,
+  ...photos.filter((p) => p.lowRes),
   ...extraPhotos,
   ...portfolioProjects.map(({ src, alt, caption, tags, lowRes }) => ({ src, alt, caption, tags, lowRes })),
 ];
@@ -534,27 +519,34 @@ const serviceTags: Record<string, PhotoTag[]> = {
  * result stable across builds. Falls through to the wider set so a gallery is
  * never short, and never repeats within one call.
  */
-export function photosForService(slug: string, count = 6): Photo[] {
+export function photosForService(slug: string, count = 6, exclude?: Set<string>): Photo[] {
   const tags = serviceTags[slug] ?? [];
   const matches = (p: Photo) => tags.filter((t) => p.tags.includes(t)).length;
   const ranked = [...allPhotos]
-    .map((p, i) => ({ p, i, score: matches(p) }))
-    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map((p, i) => ({ p, i, score: matches(p), hi: !p.lowRes }))
+    .sort(
+      (a, b) =>
+        Number(b.score > 0 && b.hi) - Number(a.score > 0 && a.hi) ||
+        b.score - a.score ||
+        Number(b.hi) - Number(a.hi) ||
+        a.i - b.i
+    )
     .map(({ p }) => p);
-  const seen = new Set<string>();
+  const seen = new Set<string>(exclude);
   return ranked.filter((p) => !seen.has(p.src) && seen.add(p.src)).slice(0, count);
 }
 
 /** The single strongest image for a service, used as its page hero. */
-export function heroForService(slug: string): Photo {
+export function heroForService(slug: string, exclude?: Set<string>): Photo {
   // A hero has to be about the service's lead tag (a fence page leads with a
   // fence) and sharp enough to fill the screen; low-res photos are a fallback.
   const lead = serviceTags[slug]?.[0];
-  const ranked = photosForService(slug, allPhotos.length);
+  const ranked = photosForService(slug, allPhotos.length, exclude);
+  const fallback = ranked.length > 0 ? ranked : photosForService(slug, allPhotos.length);
   return (
-    ranked.find((p) => !p.lowRes && lead !== undefined && p.tags.includes(lead)) ??
-    ranked.find((p) => lead !== undefined && p.tags.includes(lead)) ??
-    ranked[0]
+    fallback.find((p) => !p.lowRes && lead !== undefined && p.tags.includes(lead)) ??
+    fallback.find((p) => lead !== undefined && p.tags.includes(lead)) ??
+    fallback[0]
   );
 }
 

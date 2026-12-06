@@ -49,6 +49,7 @@ export default function AlternatingFeatures({
                   src={f.image.src}
                   alt={f.image.alt}
                   fill
+                  quality={82}
                   className="object-cover"
                   sizes="(min-width: 1024px) 540px, 100vw"
                 />

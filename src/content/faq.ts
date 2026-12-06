@@ -20,11 +20,11 @@ export const homepageFaqs: FaqItem[] = [
   },
   {
     q: "What if I don't have a clear vision yet?",
-    a: "Most clients don't — they just know they want to use their backyard more. That's what the free design consultation is for. We help you figure out what you want, and in the paid design phase 3D renderings let you explore and adjust it before anything is built.",
+    a: "Most clients don't — they just know they want to use their backyard more. That's what the free design consultation is for. We help you figure out what you want, and in our paid design phase 3D renderings let you explore layouts and materials before anything is built, so there are no surprises during construction.",
   },
   {
     q: "Is the consultation really free?",
-    a: "Yes. The site visit is free: we visit your property, talk about how you want to live outdoors, and take measurements. 3D renderings are part of the paid design phase, so you see the yard before anything is built.",
+    a: "Yes. The on-site visit is free: we walk your property, talk through how you want to live outdoors, and take measurements. 3D renderings come in the paid design phase so we can lock in every detail and give you a fixed-price construction contract before work begins.",
   },
   {
     q: "Are you licensed and insured?",
@@ -32,7 +32,7 @@ export const homepageFaqs: FaqItem[] = [
   },
   {
     q: "What areas do you serve?",
-    a: "The Bay Area: San Jose, Santa Clara, Sunnyvale, Cupertino, Mountain View, Los Altos, Palo Alto, Saratoga, Los Gatos, San Carlos, San Mateo, Atherton, and our home base of Fremont.",
+    a: "The Bay Area: Los Altos, Los Altos Hills, Palo Alto, Saratoga, Los Gatos, Cupertino, Mountain View, Sunnyvale, San Jose, Santa Clara, San Carlos, San Mateo, Atherton, and our home base of Fremont.",
   },
   {
     q: "Do you offer warranties?",

@@ -50,7 +50,7 @@ export default function Testimonials() {
           ref={scrollRef}
           tabIndex={0}
           role="region"
-          className={`flex items-start gap-6 overflow-x-auto ${followsPointer ? "" : "snap-x snap-mandatory"} scrollbar-hide pb-4 -mx-4 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl`}
+          className={`flex items-stretch gap-6 overflow-x-auto ${followsPointer ? "" : "snap-x snap-mandatory"} scrollbar-hide pb-4 -mx-4 px-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl`}
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           aria-label="Customer testimonials"
         >

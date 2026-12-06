@@ -5,7 +5,7 @@ import { ratingShort } from "@/content/reviews";
 
 export default function Hero() {
   return (
-    <section className="relative pt-20 min-h-[88svh] md:min-h-[70vh] lg:min-h-screen flex items-end md:items-center overflow-hidden">
+    <section className="relative pt-20 min-h-[82svh] sm:min-h-[88svh] md:min-h-[70vh] lg:min-h-screen flex items-end md:items-center overflow-hidden">
       <div className="absolute inset-0 hero-drift">
         <picture>
           <source srcSet="/hero.webp" media="(min-width: 768px)" type="image/webp" />
@@ -55,17 +55,17 @@ export default function Hero() {
         </FadeUp>
 
         <FadeUp delay={0.3}>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-0 mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-5 sm:mt-0 mb-5 sm:mb-8">
             <a
               href="#contact"
-              className="bg-accent text-foreground px-8 py-4 rounded-lg text-lg font-semibold transition-[transform,box-shadow] inline-flex items-center justify-center gap-2 shadow-lg hover:shadow-accent/30 hover:shadow-xl hover:-translate-y-0.5"
+              className="bg-accent text-foreground px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg text-base sm:text-lg font-semibold transition-[transform,box-shadow] inline-flex items-center justify-center gap-2 shadow-lg hover:shadow-accent/30 hover:shadow-xl hover:-translate-y-0.5"
             >
               Share Your Vision
               <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
             </a>
             <a
               href="#portfolio"
-              className="hidden sm:block border-2 border-white/30 text-white hover:bg-white/10 px-8 py-4 rounded-lg text-lg font-semibold transition-colors text-center"
+              className="border-2 border-white/30 text-white hover:bg-white/10 px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg text-base sm:text-lg font-semibold transition-colors text-center"
             >
               See 100+ Projects
             </a>

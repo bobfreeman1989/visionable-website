@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/sections/PageHero";
 import BeforeAfter from "@/components/BeforeAfter";
 import ContactCTA from "@/components/ContactCTA";
-import { portfolioProjects, photos, extraPhotos, heroForService } from "@/content/gallery";
+import {
+  PortfolioDetailsGrid,
+  PortfolioFeaturedGrid,
+} from "@/components/portfolio/PortfolioCatalog";
+import { portfolioProjects, highResPhotos, heroForService } from "@/content/gallery";
 import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { ratingShort } from "@/content/reviews";
@@ -46,7 +49,7 @@ const galleryPhotos = [
     caption: `${p.caption} — ${p.location}, CA`,
     alt: p.alt,
   })),
-  ...[...photos, ...extraPhotos].map((p) => ({
+  ...[...highResPhotos].map((p) => ({
     src: p.src,
     caption: p.caption,
     alt: p.alt,
@@ -80,31 +83,9 @@ const breadcrumbSchema = {
   ],
 };
 
-/**
- * Grouped by category rather than filtered client-side. A filter would hide
- * two-thirds of the page behind a click; sections give each category its own
- * heading, which is both better for a crawler and faster to scan.
- */
-const CATEGORIES = [
-  {
-    name: "Hardscaping" as const,
-    heading: "Hardscaping — patios, walkways and retaining walls",
-    lede: "Pavers, stone and concrete: the structure a yard is built on. These are the surfaces that decide where everything else goes.",
-  },
-  {
-    name: "Outdoor Living" as const,
-    heading: "Outdoor living — pergolas, kitchens and sport courts",
-    lede: "Shade, cooking, seating and play. The parts of a build that decide whether the yard actually gets used after it is finished.",
-  },
-  {
-    name: "Landscaping" as const,
-    heading: "Landscaping — turf, planting and privacy",
-    lede: "Artificial turf, raised beds, screening and planting schemes, designed around Bay Area water use and clay-heavy soil.",
-  },
-];
-
 export default function PortfolioPage() {
   const heroPhoto = heroForService("complete-backyard-remodel");
+  const detailPhotos = highResPhotos;
 
   return (
     <>
@@ -176,73 +157,12 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {CATEGORIES.map((category, ci) => {
-          const items = portfolioProjects.filter((p) => p.category === category.name);
-          if (items.length === 0) return null;
-          return (
-            <section
-              key={category.name}
-              className={`py-14 md:py-16 ${ci % 2 === 0 ? "bg-background" : "bg-surface"}`}
-            >
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">{category.heading}</h2>
-                <p className="text-stone-600 max-w-2xl mb-9">{category.lede}</p>
-
-                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  {items.map((project) => (
-                    <li
-                      key={project.id}
-                      className="overflow-hidden rounded-2xl border border-stone-200 bg-white"
-                    >
-                      <div className="relative aspect-[4/3]">
-                        <Image
-                          src={project.src}
-                          alt={project.alt}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="p-5">
-                        <h3 className="text-lg text-stone-900 mb-1">{project.title}</h3>
-                        <p className="text-sm text-stone-500">{project.location}, CA</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          );
-        })}
+        <PortfolioFeaturedGrid projects={portfolioProjects} />
 
         <BeforeAfter />
 
         {/* Detail shots — the catalogue beyond the twelve headline projects */}
-        <section className="py-14 md:py-16 bg-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Details and finishes</h2>
-            <p className="text-stone-600 max-w-2xl mb-9">
-              Seat walls, water features, lighting, benches and planting — the parts of a build that
-              decide whether a yard reads as finished or as assembled.
-            </p>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-              {[...photos, ...extraPhotos].map((photo) => (
-                <li key={photo.src} className="overflow-hidden rounded-xl bg-white">
-                  <div className="relative aspect-[4/3]">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <p className="px-3 py-2.5 text-xs text-stone-600 leading-snug">{photo.caption}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <PortfolioDetailsGrid details={detailPhotos} />
 
         {/* Cross-links: the reason this page earns its place in the site graph */}
         <section className="py-14 md:py-16 bg-background">
@@ -266,7 +186,7 @@ export default function PortfolioPage() {
 
             <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Browse by city</h2>
             <p className="text-stone-600 max-w-2xl mb-8">
-              We build across San Jose, Saratoga, Los Gatos, Cupertino, Sunnyvale, Mountain View, Los Altos, Palo Alto, San Carlos and beyond.
+              We build across Los Altos, Palo Alto, Saratoga, Los Gatos, Cupertino, Mountain View, Sunnyvale, San Jose, San Carlos, Fremont and beyond.
               Pick a city for local work, permitting notes and nearby builds.
             </p>
             <div className="flex flex-wrap gap-2.5">

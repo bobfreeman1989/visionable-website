@@ -8,7 +8,7 @@ import AlternatingFeatures from "@/components/sections/AlternatingFeatures";
 import PhotoGallery from "@/components/sections/PhotoGallery";
 import CTABanner from "@/components/CTABanner";
 import Testimonials from "@/components/Testimonials";
-import { photos, extraPhotos } from "@/content/gallery";
+import { highResPhotos } from "@/content/gallery";
 import { ratingShort, ratingLong } from "@/content/reviews";
 
 export const metadata: Metadata = {
@@ -77,7 +77,7 @@ const breadcrumbSchema = {
 };
 
 export default function AboutPage() {
-  const gallery = [...photos.slice(0, 3), ...extraPhotos.slice(0, 2)];
+  const gallery = highResPhotos.slice(0, 5);
 
   return (
     <>
@@ -139,10 +139,11 @@ export default function AboutPage() {
                   the craft.
                 </p>
                 <p>
-                  We&apos;ve completed more than 100 projects across the Bay Area,
-                  from intimate courtyard gardens in Fremont to complete backyard remodels in San
-                  Jose. Our crews bring 15+ years of hands-on experience building Bay
-                  Area landscapes.
+                  Visionable Landscaping LLC was founded in 2022 by a team bringing 15+ years of
+                  hands-on Bay Area landscaping and hardscaping experience. We&apos;ve completed
+                  more than 100 projects across the Bay Area, from full outdoor living spaces in
+                  Los Altos, Palo Alto, and Saratoga to backyard remodels in San Jose and our home
+                  base of Fremont.
                 </p>
                 <p>
                   We are a Techo-Bloc certified Techo-Pro contractor and an NDS certified

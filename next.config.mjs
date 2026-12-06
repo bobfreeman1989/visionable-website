@@ -18,6 +18,10 @@ const retiredCities = [
 ];
 
 const nextConfig = {
+  images: {
+    formats: ["image/webp"],
+    minimumCacheTTL: 31536000,
+  },
   async headers() {
     // Inline scripts are needed for the JSON-LD blocks, the deferred gtag
     // loader and Next's own hydration data, hence 'unsafe-inline'. `next dev`

@@ -9,13 +9,14 @@ interface TestimonialCardProps {
 
 export function TestimonialCard({ review, priority = false }: TestimonialCardProps) {
   return (
-    <article className="bg-white rounded-2xl overflow-hidden border border-stone-200">
+    <article className="h-full flex flex-col bg-white rounded-2xl overflow-hidden border border-stone-200">
       {review.image ? (
         <div className="relative aspect-[16/9]">
           <Image
             src={review.image}
             alt={`${review.project} for ${review.name}`}
             fill
+            quality={82}
             className="object-cover"
             sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
             priority={priority}
@@ -32,7 +33,7 @@ export function TestimonialCard({ review, priority = false }: TestimonialCardPro
         </div>
       )}
 
-      <div className="p-6">
+      <div className="p-6 flex-1 flex flex-col">
         <div className="flex items-center gap-3 mb-4">
           <div className="flex gap-0.5">
             {[...Array(5)].map((_, index) => (
@@ -41,9 +42,9 @@ export function TestimonialCard({ review, priority = false }: TestimonialCardPro
           </div>
           <span className="text-xs text-stone-500">{review.source}</span>
         </div>
-        <Quote className="w-6 h-6 text-primary/20 mb-2" />
-        <p className="text-stone-600 text-sm leading-relaxed mb-4">{review.text}</p>
-        <div className="flex items-center gap-3">
+        <Quote className="w-6 h-6 text-primary/20 mb-2 shrink-0" />
+        <p className="text-stone-600 text-sm leading-relaxed mb-5 flex-1">{review.text}</p>
+        <div className="flex items-center gap-3 mt-auto pt-2">
           <div className="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center text-primary font-bold text-sm">
             {review.name[0]}
           </div>

@@ -47,6 +47,7 @@ export default function PhotoGallery({
                 src={p.src}
                 alt={p.alt}
                 fill
+                quality={78}
                 sizes={i === 0 ? "(max-width: 1024px) 100vw, 50vw" : "(max-width: 1024px) 50vw, 25vw"}
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />

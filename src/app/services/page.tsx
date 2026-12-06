@@ -115,7 +115,7 @@ export default function ServicesIndexPage() {
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        priority
+                        quality={78}
                         sizes="(max-width: 1024px) 100vw, 33vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />

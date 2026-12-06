@@ -54,15 +54,29 @@ export default function ServicePage({ params }: { params: { service: string } })
   const facts = serviceFacts[service.slug];
   const related = service.related.flatMap((slug) => getServiceBySlug(slug) ?? []);
 
-  // One ranked pull, partitioned so the hero, the feature rows and the gallery
-  // never show the same photograph twice on a page.
-  const ranked = photosForService(service.slug, 9);
-  const hero = ranked[0];
-  const featurePhotos = ranked.slice(1, 4);
+  // One ranked pull, partitioned so the hero, the feature rows, the gallery
+  // and the related-service cards never show the same photograph twice.
+  // Also skip photos of the San Jose porcelain patio when BeforeAfter already
+  // displays that exact yard (case-2-after-1280.webp).
+  const svcTags = tagsForService(service.slug);
+  const showsCase2BeforeAfter = svcTags.some((t) => ["pavers", "hardscape", "drainage"].includes(t));
+  const initialExcludeList = showsCase2BeforeAfter
+    ? ["/photos/services/patios04.webp", "/photos/services/lighting02.webp"]
+    : [];
+  const initialExclude = initialExcludeList.length > 0 ? new Set(initialExcludeList) : undefined;
+  const hero = heroForService(service.slug, initialExclude);
+  const ranked = photosForService(service.slug, 8, new Set([...initialExcludeList, hero.src]));
+  const featurePhotos = ranked.slice(0, 3);
   // The gallery heading says each build includes this service, so photos that
   // only filled out the ranking stay out of it.
-  const leadTag = tagsForService(service.slug)[0];
-  const gallery = ranked.slice(4, 9).filter((p) => p.tags.includes(leadTag));
+  const leadTag = svcTags[0];
+  const gallery = ranked.slice(3, 8).filter((p) => p.tags.includes(leadTag));
+  const usedOnPage = new Set<string>([
+    ...initialExcludeList,
+    hero.src,
+    ...featurePhotos.map((p) => p.src),
+    ...gallery.map((p) => p.src),
+  ]);
 
   // Pair each body paragraph with a photo so the explanation sits beside
   // evidence of it rather than running as a column of prose.
@@ -188,7 +202,8 @@ export default function ServicePage({ params }: { params: { service: string } })
           title="Pairs well with"
           intro="Most projects combine two or three of these. We build them as one job, on one timeline."
           cards={related.map((s) => {
-            const photo = heroForService(s.slug);
+            const photo = heroForService(s.slug, usedOnPage);
+            usedOnPage.add(photo.src);
             return {
               href: `/services/${s.slug}`,
               title: s.title,

@@ -38,7 +38,7 @@ export default function Footer() {
         {/* Brand masthead */}
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 pb-10 border-b border-stone-800">
           <div className="max-w-md">
-            <Image src="/logo-white.png" alt="Visionable Landscaping" width={520} height={116} className="h-9 w-auto mb-4" />
+            <Image src="/logo-white.png" alt="Visionable Landscaping" width={520} height={116} className="h-9 w-auto mb-4 brightness-110 contrast-110" />
             <p className="text-sm leading-relaxed">
               Landscape design-build for Bay Area homeowners.
             </p>

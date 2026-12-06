@@ -22,7 +22,7 @@ const steps = [
   {
     num: "02",
     title: "See It Before It’s Real",
-    desc: "In the paid design phase, 3D renderings of your future yard let you move things around, try layouts and change materials, so you see the yard before anything is built. Usually within 1–2 weeks of the visit.",
+    desc: "In our paid design phase, 3D renderings let you test layouts, swap materials, and lock in every detail before construction starts — eliminating mid-build surprises so we can quote a fixed-price contract. Usually 1–2 weeks after the visit.",
     timeline: "1–2 weeks",
     src: "/photos/services/design01.webp",
     alt: "Finished backyard with a pergola lounge, curved planting beds and a paver path",
@@ -136,6 +136,7 @@ function Steps() {
             alt=""
             aria-hidden="true"
             fill
+            quality={82}
             className={`object-cover ${i === prev ? "" : "opacity-0"}`}
             sizes="(max-width: 1024px) 100vw, 55vw"
           />
@@ -151,6 +152,7 @@ function Steps() {
             src={steps[active].src}
             alt={steps[active].alt}
             fill
+            quality={82}
             className="object-cover"
             sizes="(max-width: 1024px) 100vw, 55vw"
           />
@@ -176,8 +178,8 @@ function Steps() {
               onMouseEnter={canHover ? () => hoverTo(i) : undefined}
               onMouseLeave={canHover ? () => clearTimeout(hoverTimer.current) : undefined}
               className={`relative overflow-hidden rounded-2xl border transition-[background-color,border-color,box-shadow,opacity] duration-300 ${
-                open ? "bg-background border-primary/30 shadow-md" : "bg-background/60 border-stone-200 hover:border-primary/30"
-              } ${canHover && !open ? "opacity-60" : ""}`}
+                open ? "bg-background border-primary/30 shadow-md" : "bg-background/80 border-stone-200 hover:border-primary/30"
+              } ${canHover && !open ? "opacity-85 hover:opacity-100" : ""}`}
             >
               <h3>
                 <button
@@ -216,7 +218,7 @@ function Steps() {
                 className="overflow-hidden"
               >
                 <div className="px-5 pb-4 pl-[4.25rem]">
-                  <p className="text-sm text-stone-500 leading-relaxed">{s.desc}</p>
+                  <p className="text-sm text-stone-600 leading-relaxed">{s.desc}</p>
                 </div>
               </m.div>
               {/* Autoplay progress: restarts with each step, freezes while paused */}
