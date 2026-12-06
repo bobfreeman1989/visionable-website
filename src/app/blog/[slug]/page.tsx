@@ -56,9 +56,10 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
   if (!post) notFound();
 
   const allPosts = getBlogPosts();
-  const related = allPosts
-    .filter((p) => p.slug !== post.slug && (p.category === post.category))
-    .slice(0, 3);
+  const others = allPosts.filter((p) => p.slug !== post.slug);
+  const sameCategory = others.filter((p) => p.category === post.category);
+  const fallbackPosts = others.filter((p) => p.category !== post.category);
+  const related = [...sameCategory, ...fallbackPosts].slice(0, 3);
 
   // The services this post actually talks about, read back off the links in its
   // own body, so the card block below can never drift from the article.
@@ -217,6 +218,51 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
                   </a>
                 </div>
               </div>
+
+              {related.length > 0 && (
+                <section
+                  aria-labelledby="mobile-related-heading"
+                  className="lg:hidden mt-8 bg-white rounded-2xl border border-stone-100 shadow-sm p-6"
+                >
+                  <p
+                    id="mobile-related-heading"
+                    className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-3"
+                  >
+                    Related reading
+                  </p>
+                  <ul className="divide-y divide-stone-200">
+                    {related.map((r) => (
+                      <li key={r.slug}>
+                        <Link
+                          href={`/blog/${r.slug}`}
+                          className="group flex items-start justify-between gap-4 py-3.5"
+                        >
+                          <span>
+                            <span className="block text-base font-medium text-stone-900 group-hover:text-primary transition-colors">
+                              {r.title}
+                            </span>
+                            <span className="block text-xs text-stone-500 mt-1">
+                              {r.category} · {formatDate(r.date)}
+                            </span>
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="text-stone-400 group-hover:text-primary transition-colors mt-0.5 shrink-0"
+                          >
+                            →
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/blog"
+                    className="inline-block mt-4 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
+                  >
+                    ← Back to all posts
+                  </Link>
+                </section>
+              )}
             </article>
 
             {/* Sidebar */}

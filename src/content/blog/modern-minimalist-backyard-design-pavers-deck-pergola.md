@@ -11,13 +11,13 @@ featured: false
 
 A minimalist backyard should feel calm, polished, and easy to use — not empty or unfinished. The most successful modern outdoor spaces come from disciplined planning: clean hardscape lines, comfortable shade, durable surfaces, integrated lighting, and careful construction details below the surface.
 
-This project from Visionable Landscaping shows how a modern minimalist yard can become a highly comfortable outdoor living space for Bay Area homeowners. The project highlights a design-build approach, premium [pavers](/services/paver-installation), decking, outdoor lighting, a motorized pergola, and attention to drainage and sub base preparation.
+This project from Visionable Landscaping shows how a modern minimalist yard can become a highly comfortable outdoor living space for Bay Area homeowners. The project highlights a design-build approach, premium [pavers](/services/paver-installation), decking, outdoor lighting, a [motorized pergola](/services/pergola-installation), and attention to drainage and sub base preparation.
 
 ## Project Lesson: Minimalist Design Depends on Execution
 
 Minimalist landscaping looks simple, but it is rarely simple to build. Because the design has fewer decorative distractions, every joint, edge, transition, and material choice becomes more noticeable.
 
-For homeowners in [Fremont](/areas/fremont), San Jose, and the wider Bay Area, that means the contractor’s execution matters as much as the concept. A clean modern backyard needs:
+For homeowners in [Los Altos](/areas/los-altos), [Palo Alto](/areas/palo-alto), [Fremont](/areas/fremont), [San Jose](/areas/san-jose), and the wider Bay Area, that means the contractor’s execution matters as much as the concept. A clean modern backyard needs:
 
 - A clear design plan before construction starts
 - Paver lines and deck edges that are installed neatly
@@ -27,7 +27,7 @@ For homeowners in [Fremont](/areas/fremont), San Jose, and the wider Bay Area, t
 
 ## Design-Build Communication Keeps the Project Moving
 
-The original note emphasizes that the project was handled from design through construction by the same team. For homeowners, this can reduce the friction that often happens when a design idea is handed from one party to another.
+The original note emphasizes that the project was handled from design through construction by the same team. For homeowners [choosing a Bay Area landscaping contractor](/blog/how-to-choose-landscaping-contractor-bay-area), this can reduce the friction that often happens when a design idea is handed from one party to another.
 
 A design-build workflow can help with:
 
@@ -43,7 +43,7 @@ This is especially important for modern yards, where small field decisions can a
 
 Pavers are one of the most visible parts of a modern backyard. In this project, the focus was on premium pavers and careful [paver joint alignment](/blog/front-and-back-yard-paver-landscape-design-bay-area).
 
-For a minimalist design, pavers should not feel like a generic patio surface. They need to support the overall architecture of the yard. The pattern, color, scale, edge detail, and installation quality all influence whether the space feels refined or busy. Our [paver selection guide](/blog/how-to-choose-pavers) covers the material side.
+For a minimalist design, pavers should not feel like a generic patio surface. They need to support the overall architecture of the yard. The pattern, color, scale, edge detail, and installation quality all influence whether the space feels refined or busy. See our [paver installation service page](/services/paver-installation) for how we handle materials, base prep, and installation.
 
 Homeowner takeaway: when reviewing paver options, look beyond the sample color. Ask how the paver size, joint layout, border treatment, and transition to other surfaces will work in the full yard.
 
@@ -72,7 +72,7 @@ Instead of a fixed cover that always blocks light, an adjustable pergola can res
 - Use screens to improve comfort and privacy
 - Create a defined outdoor living room
 
-For modern backyard design, the pergola also adds architectural structure and makes the yard feel more complete.
+For modern backyard design, the pergola also adds architectural structure and makes the yard feel more complete—just verify height and setback rules during design (covered in our [Bay Area permits and tree protection guide](/blog/bay-area-backyard-permits-tree-protection-guide)).
 
 ## Outdoor Lighting Finishes the Space
 

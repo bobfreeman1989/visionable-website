@@ -34,7 +34,7 @@ Mapping trees, setbacks, and utility trenches at the very start lets us lay out 
 
 - **Maximum Development Area (MDA):** Patios, decks, walkways, masonry, stone, wood, decomposed granite, gravel, and artificial turf all count toward a lot's Maximum Development Area ([Town of Los Altos Hills, MFA and MDA worksheet instructions](https://www.losaltoshills.ca.gov/DocumentCenter/View/8049/MFA-MDA-PWB-Instructions-and-Worksheets-070826)). Knowing how much MDA remains before sizing a terrace avoids costly layout revisions.
 - **Outdoor Lighting Policy:** Up-lighting of any kind, wall-wash lighting, and visible LED strips, tape lights, or bistro lights are prohibited. Fixtures must be 3000 Kelvin or warmer, and path or driveway lights must be fully shielded, aimed downward, and no taller than 18 inches ([Town of Los Altos Hills, Outdoor Lighting Policy](https://www.losaltoshills.ca.gov/DocumentCenter/View/170/Outdoor-Lighting-Policy-PDF)).
-- **Fences, Walls, Gates & Columns:** Building or replacing a fence, wall, gate, or column requires a zoning or site development permit, with a 6-foot maximum height on property lines and setbacks away from roads, and lower limits near roadways ([Town of Los Altos Hills, Fences, Walls, Gates and Columns](https://www.losaltoshills.ca.gov/DocumentCenter/View/7670/Fences-Walls-Gates-and-Columns-101725)).
+- **Fences, Walls, Gates & Columns:** Building or replacing a [fence, wall, gate, or column](/services/fence-and-gate) requires a zoning or site development permit, with a 6-foot maximum height on property lines and setbacks away from roads, and lower limits near roadways ([Town of Los Altos Hills, Fences, Walls, Gates and Columns](https://www.losaltoshills.ca.gov/DocumentCenter/View/7670/Fences-Walls-Gates-and-Columns-101725)).
 - **Heritage Oaks:** Any oak 36 inches in circumference (about 12 inches in diameter) measured four feet above the root crown requires a permit for removal and protection from damaging work ([Town of Los Altos Hills, Tree Removal Permit](https://www.losaltoshills.ca.gov/295/Tree-Removal-Permit)).
 
 ### Palo Alto
@@ -63,4 +63,4 @@ Beyond city-specific rules, two structural thresholds apply across Bay Area [com
 
 You do not need to decode municipal handouts before calling a contractor. During your free on-site consultation, we walk the yard, note protected trees, slopes, and setbacks, and build those constraints directly into your 3D design.
 
-Explore our [project portfolio and case studies](/portfolio), read [verified homeowner reviews](/reviews), or [book your free design consultation](/contact#contact).
+Explore our [project portfolio and case studies](/portfolio), read [how to choose a Bay Area landscaping contractor](/blog/how-to-choose-landscaping-contractor-bay-area) and our [verified homeowner reviews](/reviews), or [book your free design consultation](/contact#contact).

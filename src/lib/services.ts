@@ -47,7 +47,7 @@ export const services: ServiceData[] = [
       { q: "How is a paver project priced?", a: "Price depends on the paver type, pattern complexity, base preparation and site access. After the design phase you get a fixed-price contract for the work." },
       { q: "Do pavers require maintenance?", a: "Pavers are very low-maintenance. Occasional sweeping and rinsing keep them looking great. We recommend resealing every 2–3 years to maintain color and prevent weed growth between joints." },
     ],
-    related: ["outdoor-lighting", "irrigation-drainage", "retaining-walls"],
+    related: ["hardscaping", "landscape-design", "complete-backyard-remodel"],
   },
   {
     slug: "artificial-turf",
@@ -75,7 +75,7 @@ export const services: ServiceData[] = [
       { q: "Is artificial turf safe for pets?", a: "Absolutely. Our turf products are non-toxic and designed for pet use. We install proper drainage and antimicrobial infill to keep the surface clean and odor-free." },
       { q: "Does artificial turf get hot?", a: "Turf can warm up on hot days, but our premium products include heat-reducing technology. A quick rinse with water cools the surface immediately." },
     ],
-    related: ["irrigation-drainage", "outdoor-lighting", "paver-installation"],
+    related: ["irrigation-drainage", "complete-backyard-remodel", "paver-installation"],
   },
   {
     slug: "landscape-design",
@@ -133,7 +133,7 @@ export const services: ServiceData[] = [
       { q: "How is a hardscaping project priced?", a: "Cost depends on scope, materials and site conditions. After the design phase you get a fixed-price contract, and any change is approved by you in writing before we do it." },
       { q: "Do hardscape features need permits?", a: "Some features like outdoor kitchens with gas lines or large retaining walls may require permits. We coordinate permits as needed." },
     ],
-    related: ["retaining-walls", "outdoor-kitchens", "paver-installation"],
+    related: ["retaining-walls", "paver-installation", "complete-backyard-remodel"],
   },
   {
     slug: "pergola-installation",
@@ -162,7 +162,7 @@ export const services: ServiceData[] = [
       { q: "Can you add a pergola to an existing patio?", a: "Yes. We can evaluate your existing patio or deck and design a pergola that fits the structure, drainage, and traffic flow. If the base needs upgrades, we will explain that before quoting." },
       { q: "What can be included with a pergola project?", a: "Common add-ons include paver patios, composite decking, lighting, privacy screens, outdoor kitchens, turf, seat walls, planting beds, and drainage improvements." },
     ],
-    related: ["outdoor-lighting", "paver-installation", "outdoor-kitchens"],
+    related: ["outdoor-kitchens", "outdoor-lighting", "complete-backyard-remodel"],
   },
   {
     slug: "fence-and-gate",
@@ -189,7 +189,7 @@ export const services: ServiceData[] = [
       { q: "Can a new gate match my existing fence?", a: "Usually. We review the existing material, height, posts, hardware, and finish during the site visit and recommend the cleanest match or upgrade." },
       { q: "Do fence projects need neighbor approval?", a: "Shared fence lines often require neighbor coordination, and some HOAs have material or height rules. We flag those items before work begins." },
     ],
-    related: ["paver-installation", "retaining-walls", "outdoor-lighting"],
+    related: ["hardscaping", "retaining-walls", "outdoor-lighting"],
   },
   {
     slug: "irrigation-drainage",
@@ -248,7 +248,7 @@ export const services: ServiceData[] = [
       { q: "Can I control the lights from my phone?", a: "Yes. We offer smart lighting controls that let you adjust brightness, set schedules, and control zones from your smartphone." },
       { q: "How long does lighting installation take?", a: "Most landscape lighting projects take 1–2 days. Larger properties or complex designs may take 3–4 days." },
     ],
-    related: ["pergola-installation", "paver-installation", "outdoor-kitchens"],
+    related: ["pergola-installation", "fence-and-gate", "outdoor-kitchens"],
   },
   {
     slug: "retaining-walls",
@@ -276,7 +276,7 @@ export const services: ServiceData[] = [
       { q: "What materials do you use for retaining walls?", a: "We use segmental concrete block, natural stone, poured concrete, and timber depending on the application. We will recommend the best option during your free design consultation." },
       { q: "How long do retaining walls last?", a: "A properly built retaining wall with good drainage lasts for decades. Drainage is the key, and we build every wall with proper backfill and drainage systems." },
     ],
-    related: ["irrigation-drainage", "paver-installation", "outdoor-lighting"],
+    related: ["hardscaping", "irrigation-drainage", "fence-and-gate"],
   },
   {
     slug: "outdoor-kitchens",
@@ -306,7 +306,7 @@ export const services: ServiceData[] = [
       { q: "Can you add an outdoor kitchen to an existing patio?", a: "Often, yes. We check the existing base and the route for utilities at the site visit. If the patio needs work first, we explain that before quoting." },
       { q: "How is an outdoor kitchen priced?", a: "Cost depends on size, finishes and site conditions. After the design phase you get a fixed-price contract, and any change is approved by you in writing before we do it." },
     ],
-    related: ["pergola-installation", "paver-installation", "outdoor-lighting"],
+    related: ["pergola-installation", "paver-installation", "complete-backyard-remodel"],
   },
   {
     slug: "complete-backyard-remodel",
@@ -335,7 +335,7 @@ export const services: ServiceData[] = [
       { q: "How long does a full remodel take?", a: "Most complete backyard remodels take 3–6 weeks from start to finish. We set a clear timeline upfront and keep you updated daily." },
       { q: "Do I need to move out during construction?", a: "No. Our crew works during business hours and keeps the work area clean and contained. You can continue living comfortably in your home throughout the project." },
     ],
-    related: ["landscape-design", "outdoor-kitchens", "pergola-installation"],
+    related: ["landscape-design", "paver-installation", "pergola-installation"],
   },
 ];
 

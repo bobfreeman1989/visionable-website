@@ -11,6 +11,7 @@ export interface CaseStudy {
   shortTitle: string;
   category: "Outdoor Living" | "Hardscaping" | "Landscaping";
   location: string;
+  citySlug?: string;
   summary: string;
   challenge: string;
   solution: string;
@@ -174,6 +175,7 @@ export const caseStudies: CaseStudy[] = [
     shortTitle: "San Jose Basketball Court & Turf Yard",
     category: "Outdoor Living",
     location: "San Jose",
+    citySlug: "san-jose",
     summary:
       "A custom backyard sport court in San Jose featuring Warriors-inspired modular anti-slip flooring, safety netting, a structural retaining wall, light gray pavers, artificial turf, and raised garden beds.",
     challenge:
@@ -443,4 +445,20 @@ export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
 
 export function caseStudiesForService(serviceSlug: string): CaseStudy[] {
   return caseStudies.filter((c) => c.serviceSlugs.includes(serviceSlug));
+}
+
+export function caseStudiesForArea(
+  areaSlug: string,
+  allAreaSlugs: string[],
+  count = 3
+): { items: CaseStudy[]; hasLocal: boolean } {
+  const local = caseStudies.filter((c) => c.citySlug === areaSlug);
+  const rest = caseStudies.filter((c) => c.citySlug !== areaSlug);
+  const idx = Math.max(0, allAreaSlugs.indexOf(areaSlug));
+  const offset = rest.length > 0 ? (idx * 2) % rest.length : 0;
+  const rotated = [...rest.slice(offset), ...rest.slice(0, offset)];
+  return {
+    items: [...local, ...rotated].slice(0, count),
+    hasLocal: local.length > 0,
+  };
 }

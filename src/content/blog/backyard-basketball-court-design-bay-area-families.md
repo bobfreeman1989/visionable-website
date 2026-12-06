@@ -78,7 +78,7 @@ That combination matters. A family backyard should not feel like a single-purpos
 - **Circulation zone:** Light gray pavers create clean movement and visual order
 - **Soft landscape zone:** Artificial turf and pebble lines help separate surfaces and soften the overall look
 
-For homeowners in [Fremont](/areas/fremont), San Jose, and surrounding Bay Area communities, this approach can be especially helpful when outdoor space must serve several family members with different interests.
+For homeowners in [San Jose](/areas/san-jose), [Cupertino](/areas/cupertino), [Saratoga](/areas/saratoga), [Fremont](/areas/fremont), and surrounding Bay Area communities, this approach can be especially helpful when outdoor space must serve several family members with different interests.
 
 ## Homeowner Takeaways
 
@@ -89,7 +89,7 @@ If you are considering a backyard basketball court, plan beyond the court surfac
 - Think about where people will stand, sit, garden, or walk when a game is happening.
 - Use pavers, turf, gravel, or pebble borders to create clean transitions.
 - Add planting or raised beds if the yard should still feel like a garden.
-- Ask your landscape contractor how grading, base preparation, retaining walls, and edges will be handled.
+- Ask your landscape contractor how grading, base preparation, [retaining walls](/services/retaining-walls), and edges will be handled.
 
 ## FAQ
 

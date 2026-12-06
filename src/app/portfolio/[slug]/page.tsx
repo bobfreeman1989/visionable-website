@@ -10,6 +10,7 @@ import ContactCTA from "@/components/ContactCTA";
 import { CaseStudyGallery } from "@/components/portfolio/CaseStudyGallery";
 import { caseStudies, getCaseStudyBySlug } from "@/content/case-studies";
 import { getServiceBySlug } from "@/lib/services";
+import { areas, getAreaBySlug } from "@/lib/areas";
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -58,6 +59,10 @@ export default function CaseStudyPage({
     (slug) => getServiceBySlug(slug) ?? []
   );
   const siblings = caseStudies.filter((c) => c.slug !== cs.slug).slice(0, 3);
+  const projectArea = cs.citySlug ? getAreaBySlug(cs.citySlug) : undefined;
+  const orderedAreas = projectArea
+    ? [projectArea, ...areas.filter((a) => a.slug !== projectArea.slug)]
+    : areas;
 
   const creativeWorkSchema = {
     "@context": "https://schema.org",
@@ -251,6 +256,22 @@ export default function CaseStudyPage({
                   </div>
                 )}
 
+                {projectArea && (
+                  <div className="border-t border-stone-200 pt-5">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 mb-3">
+                      Project location
+                    </p>
+                    <Link
+                      href={`/areas/${projectArea.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    >
+                      <MapPin className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                      Landscaping in {projectArea.name}, CA
+                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    </Link>
+                  </div>
+                )}
+
                 <div className="border-t border-stone-200 pt-5">
                   <Link
                     href="#contact"
@@ -266,6 +287,39 @@ export default function CaseStudyPage({
         </section>
 
         <CaseStudyGallery photos={cs.gallery} title={cs.shortTitle} />
+
+        <section className="py-12 bg-background border-t border-stone-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-4">
+              <h2 className="text-xl text-stone-900">
+                {projectArea
+                  ? `Built in ${projectArea.name} — serving nearby Bay Area cities`
+                  : "Bay Area cities where we build projects like this"}
+              </h2>
+              <Link
+                href="/areas"
+                className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
+              >
+                All service areas <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {orderedAreas.map((area) => (
+                <Link
+                  key={area.slug}
+                  href={`/areas/${area.slug}`}
+                  className={`rounded-full px-4 py-2 text-sm transition-colors border ${
+                    projectArea?.slug === area.slug
+                      ? "bg-primary/10 border-primary/40 text-primary font-medium"
+                      : "bg-white border-stone-200 text-stone-700 hover:text-primary hover:border-primary/40"
+                  }`}
+                >
+                  {area.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* More Case Studies */}
         <section className="py-14 md:py-16 bg-background border-t border-stone-200">
