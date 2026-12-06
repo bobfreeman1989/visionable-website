@@ -18,20 +18,22 @@ colors:
   border-subtle: "#F5F5F4"
 typography:
   display:
-    fontFamily: "DM Serif Display, Georgia, serif"
-    fontSize: "clamp(2.5rem, 5vw, 4.5rem)"
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "normal"
+    fontFamily: "Jost, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 7vw, 6rem)"
+    fontWeight: 500
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
   headline:
-    fontFamily: "DM Serif Display, Georgia, serif"
+    fontFamily: "Jost, system-ui, sans-serif"
     fontSize: "clamp(1.875rem, 4vw, 2.25rem)"
-    fontWeight: 400
+    fontWeight: 500
+    letterSpacing: "-0.01em"
     lineHeight: 1.15
   title:
-    fontFamily: "DM Serif Display, Georgia, serif"
+    fontFamily: "Jost, system-ui, sans-serif"
     fontSize: "1.25rem"
-    fontWeight: 400
+    fontWeight: 500
+    letterSpacing: "-0.01em"
     lineHeight: 1.3
   body:
     fontFamily: "Source Sans 3, system-ui, sans-serif"
@@ -113,14 +115,14 @@ components:
 
 **Creative North Star: "The Garden Atelier"**
 
-This is the visual language of a refined maker's studio, not a contractor's flyer. Headlines are set in a high-contrast display serif and given room to breathe; body copy is a clean humanist sans; surfaces are warm off-white rather than clinical white. The work of persuasion is done by full-bleed project photography and generous space, not by loud chrome. The feeling a premium homeowner should get is "these people have taste and will get the details right," which is exactly the strategic line in PRODUCT.md: refined and confident, quiet luxury, craftsmanship without shouting.
+This is the visual language of a refined maker's studio, not a contractor's flyer. Headlines are set in a clean geometric sans, in the architectural tradition, and given room to breathe; body copy is a clean humanist sans; surfaces are warm off-white rather than clinical white. The work of persuasion is done by full-bleed project photography and generous space, not by loud chrome. The feeling a premium homeowner should get is "these people have taste and will get the details right," which is exactly the strategic line in PRODUCT.md: refined and confident, quiet luxury, craftsmanship without shouting.
 
 Color is disciplined. Cultivated Forest Green carries the brand and the everyday chrome (links, nav, secondary actions). Golden Marigold is the scarce conversion color, used for the one action that matters on a given view and almost nothing else. Depth is restrained: cards sit flat with a hairline border at rest and lift on hover, so motion reads as a quiet response to intent rather than decoration. A near-invisible fractal noise texture (0.03 opacity) warms the larger light sections and reinforces the handmade, atelier feel.
 
 The system explicitly rejects the generic home-services look named in PRODUCT.md: clip-art icons, stock (not real) crew photography, loud "FREE QUOTE" banners, badge soup, and crowded template layouts. Restraint is the premium signal. When in doubt, remove an element and add space.
 
 **Key Characteristics:**
-- Display serif (DM Serif Display) over humanist sans (Source Sans 3); hierarchy by size, not weight.
+- Geometric display sans (Jost 500) over humanist sans body (Source Sans 3); hierarchy by size, not weight.
 - Warm neutral world: backgrounds tint warm, never pure clinical white at the page level.
 - Two-color discipline: forest green for brand chrome, marigold for the single most important action.
 - Flat surfaces with hairline borders that lift on hover; no resting drop-shadows except nav and menus.
@@ -159,21 +161,21 @@ A warm, horticultural palette: a deep cultivated green and a golden accent set a
 
 ## 3. Typography
 
-**Display Font:** DM Serif Display (with Georgia, serif fallback)
+**Display Font:** Jost, self-hosted variable file, weights 400 to 600 (with a metric-matched Arial fallback, then system-ui)
 **Body Font:** Source Sans 3 (with system-ui, sans-serif fallback)
 
-**Character:** A high-contrast, slightly editorial display serif paired with a calm, highly legible humanist sans. The serif gives headlines an air of craft and confidence; the sans keeps long-form reading effortless. The tension between the two carries the hierarchy.
+**Character:** A geometric display sans in the Futura line, the voice of an architecture or landscape-architecture studio, paired with a calm, highly legible humanist sans for reading. Jost's round, even forms read modern and exact without going cold; Source Sans 3 keeps long-form reading effortless. The contrast between geometric and humanist carries the hierarchy. The display face replaced DM Serif Display in 2026-12: the owner read the serif as Times and as ordinary.
 
 ### Hierarchy
-- **Display** (DM Serif Display 400, clamp(2.5rem, 5vw, 4.5rem), line-height 1.1): Hero headline only ("We Make It Visionable"). The accent word is set in Golden Marigold.
-- **Headline** (DM Serif Display 400, clamp(1.875rem, 4vw, 2.25rem)): Section titles ("Every Vision Needs a Plan").
-- **Title** (DM Serif Display 400, 1.25rem; CTA banners step to 1.5rem): Card titles, form headings.
+- **Display** (Jost 500, clamp(3rem, 7vw, 6rem), line-height 0.98, tracking -0.02em): Hero headline only ("We Make It Visionable"). The accent word is set in Golden Marigold.
+- **Headline** (Jost 500, clamp(1.875rem, 4vw, 2.25rem), tracking -0.01em): Section titles ("Every Vision Needs a Plan").
+- **Title** (Jost 500, 1.25rem; CTA banners step to 1.5rem): Card titles, form headings.
 - **Body** (Source Sans 3 400, 1rem, line-height ~1.65): Paragraph copy, set in Ink Body with relaxed leading. Cap measure at 65 to 75 characters; section intros already cap around max-w-2xl.
 - **Label** (Source Sans 3 600, 0.75rem, letter-spacing 0.05em, uppercase): Tags and chips ("Most Requested"). The smallest tags drop to 11px.
 - **Eyebrow** (Source Sans 3 600, 0.75rem, letter-spacing 0.12em to 0.2em, uppercase): Section and hero eyebrows and fact-strip labels. Wider tracking than tags, because these sit alone above a headline rather than inside a pill.
 
 ### Named Rules
-**The Serif Weight Rule.** DM Serif Display ships a single weight (400). Applying font-bold or font-semibold to a serif heading triggers synthetic faux-bold, which smears a display serif and reads cheap. Set serif headings at 400 and create hierarchy with size, never with weight.
+**The Heading Weight Rule.** Headings sit at Jost 500, set once in the base layer for h1 to h3 and `.font-heading`. The self-hosted file covers 400 to 600 only: never set a heading bolder than 600, which would be synthesized, and do not use weight to separate two heading levels. Hierarchy comes from size. Lines inside a heading that act as a lede (the hero subline) step down to 400.
 
 **The Label Caps Rule.** All-caps is for labels, tags and eyebrows only (Source Sans 3 600; 0.05em on tags, 0.12em to 0.2em on eyebrows). Never set headings or body copy in all caps.
 
@@ -240,7 +242,7 @@ Motion confirms what the visitor did, or shows them where they are. It never car
 - **Mobile:** Hamburger toggles a full white sheet with grouped, eyebrow-labeled sections and the green CTA pinned at the bottom.
 
 ### Sub-page hero
-- Every sub-page opens on a project photograph, never a flat colour band. `PageHero` carries an eyebrow, display-serif h1, lede, the two standing CTAs, and an optional four-item fact strip.
+- Every sub-page opens on a project photograph, never a flat colour band. `PageHero` carries an eyebrow, display h1, lede, the two standing CTAs, and an optional four-item fact strip.
 - **Scrim is two layers, not one.** A flat `green-950/55` base plus a left-weighted `from-green-950/90 via-green-950/75 to-transparent` gradient. The base is what makes it safe: a gradient alone leaves white text at about 1:1 where a bright sky or pale paving sits directly behind a headline. Measured worst-case (brightest pixel behind each text box) the current pairing runs 8:1 to 14:1.
 - The fact strip states only what the page already proves elsewhere — timelines, costs and warranties come from the service's own published answers, never an estimate.
 
@@ -254,7 +256,7 @@ Motion confirms what the visitor did, or shows them where they are. It never car
 ### Hero (signature)
 - **The dusk courtyard.** A real Palo Alto project photographed at dusk, deck and path lights on (`/hero-dusk.webp`, portrait crop `/hero-dusk-mobile.webp`). Daylight phone shots of the same quality read as a contractor's job photos; the evening light is what reads as a place someone lives.
 - **Copy on ink, not on a scrim.** The copy sits on a Warm Ink (#1A1917) field: the left column from `lg` up, below the photo on smaller screens. The photo melts into the ink along one edge (a quarter of its width on desktop, the bottom two-fifths on phones) and is otherwise untouched, so nothing dims the lights. White and marigold on ink clear AA with room to spare.
-- **Order:** display-serif headline at up to 6rem with "Visionable" in Golden Marigold, the plain-language subline inside the h1, the 3D and fixed-price line, the Accent button (plus a Ghost button from `sm` up), a one-line note on what the button costs, then a hairline and the proof: one star rating line (drawn star icons, never ★ glyphs) and the three credentials as one plain-text line. No label above the headline.
+- **Order:** display headline at up to 6rem with "Visionable" in Golden Marigold, the plain-language subline inside the h1, the 3D and fixed-price line, the Accent button (plus a Ghost button from `sm` up), a one-line note on what the button costs, then a hairline and the proof: one star rating line (drawn star icons, never ★ glyphs) and the three credentials as one plain-text line. No label above the headline.
 - **Caption:** the city and what was built sit on the photo (bottom-right on desktop, top-right on phones). It must name the project actually shown.
 - **Motion:** the photo comes up from dim over about two seconds on first paint, like the lights turning on (`.hero-lights-on`), and drifts slower than the page on scroll. That is the hero's only motion; the copy is static.
 
@@ -282,7 +284,7 @@ The site is designed at desktop width, but most first visits are on a phone. On 
 - **Do** reserve Golden Marigold (#E8960C) for the single primary action per view, with warm-ink text (#1A1917) on it for AA contrast; use Cultivated Forest Green (#1B6B2A) for brand chrome, links, and secondary actions.
 - **Do** keep surfaces flat with a hairline border (#E7E5E4) at rest and lift them (translate-y, shadow-lg) only on hover or focus.
 - **Do** give elements room: 32px card padding, generous section spacing, one clear path to the free consultation per section.
-- **Do** pair DM Serif Display headings with Source Sans 3 body, and separate two headings by size, not weight.
+- **Do** pair Jost headings with Source Sans 3 body, and separate two headings by size, not weight.
 - **Do** prefer warm surfaces (#FEFDFB page, #FAFAF8 panels) over pure white for large areas, and keep focus rings visible (focus:ring-2 focus:ring-primary).
 - **Do** write descriptive alt text on every project image; the imagery carries the brand.
 - **Do** show the real people: the founder and our own crew, photographed on our own job sites. A premium buyer is deciding who will be in their backyard for weeks; the About page must show them. Stock people are never acceptable; real people are required.
@@ -292,7 +294,7 @@ The site is designed at desktop width, but most first visits are on a phone. On 
 - **Don't** add loud "FREE QUOTE" banners, countdown urgency, or hard-sell pricing blocks.
 - **Don't** pile up badge soup: rows of trust seals, review-platform logos, or certification logos. One quiet rating line plus up to three plain-text credential lines is the ceiling, and only for credentials the business holds and can link to.
 - **Don't** build crowded, busy layouts that read as a default template or a bargain operator. Restraint is the premium signal.
-- **Don't** apply font-bold or font-semibold to DM Serif Display headings; it triggers faux-bold. Use size for hierarchy.
+- **Don't** set headings bolder than Jost 600 (font-bold synthesizes past the file's range), and don't bring back a display serif; the owner rejected it as Times-like. Use size for hierarchy.
 - **Don't** use a colored border-left or border-right thicker than 1px as a stripe accent; the only edge accent is the top hairline that animates in on hover.
 - **Don't** use gradient text (background-clip: text); emphasize the word "Visionable" with solid Golden Marigold, as the hero already does.
 - **Don't** reach for glassmorphism, a modal as the first thought, the big-number hero-metric template, or identical icon-heading-text card grids repeated down the page.
