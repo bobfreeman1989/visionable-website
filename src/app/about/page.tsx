@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Flag, BadgeCheck, Award } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import PageHero from "@/components/sections/PageHero";
 import AlternatingFeatures from "@/components/sections/AlternatingFeatures";
 import PhotoGallery from "@/components/sections/PhotoGallery";
@@ -155,10 +156,15 @@ export default function AboutPage() {
                   your space.
                 </p>
                 <p>
-                  Our approach is straightforward: listen to your vision, design something
-                  extraordinary, build it with precision, and stand behind our work. Our own crew
+                  Our approach is straightforward: listen to your vision, design a space that fits
+                  how you live, build it with precision, and stand behind our work. Our own crew
                   builds every project, and you deal with the same people from first visit to final
                   walkthrough.
+                </p>
+                <p>
+                  <Link href="/reviews" className="font-semibold text-primary hover:underline inline-flex items-center gap-1.5">
+                    Read all verified client reviews &rarr;
+                  </Link>
                 </p>
               </div>
             </div>

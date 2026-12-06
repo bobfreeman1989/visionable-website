@@ -21,6 +21,7 @@ const serviceLinks = [
 const companyLinks = [
   { label: "Our Process", href: "/#process" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Testimonials", href: "/#testimonials" },
   { label: "FAQ", href: "/#faq" },
   { label: "Blog", href: "/blog" },

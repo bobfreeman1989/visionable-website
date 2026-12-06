@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { featuredReviews } from "@/content/testimonials";
-import { ratingShort } from "@/content/reviews";
+import { ratingShort, reviewPlatforms } from "@/content/reviews";
 import { TestimonialCard } from "@/components/testimonials/TestimonialCard";
 
 export default function Testimonials() {
@@ -21,7 +22,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" className="py-14 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-10">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-6">
           <div>
             <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">What homeowners say</h2>
             <p className="text-xs uppercase tracking-[0.2em] text-stone-600">
@@ -44,6 +45,32 @@ export default function Testimonials() {
               <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
             </button>
           </div>
+        </div>
+
+        {/* Clean typeset verification ledger strip */}
+        <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-stone-200 py-3 text-sm">
+          {reviewPlatforms.map((p) => (
+            <a
+              key={p.id}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-stone-700 hover:text-primary transition-colors"
+            >
+              <span className="font-semibold text-stone-900">{p.platform}</span>
+              <span className="text-stone-500">
+                {p.rating} · {p.count} reviews
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-primary" strokeWidth={1.5} />
+            </a>
+          ))}
+          <Link
+            href="/reviews"
+            className="sm:ml-auto inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+          >
+            Read all 15 reviews
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+          </Link>
         </div>
 
         <div

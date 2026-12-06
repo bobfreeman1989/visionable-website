@@ -87,6 +87,28 @@ const nextConfig = {
         destination: "/blog/silicon-valley-backyard-landscaping-trends",
         permanent: true,
       },
+      {
+        // Retired DIY lawn-care guide outside our design-build focus.
+        source: "/blog/spring-lawn-care-guide",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        // Thin 2024 blog posts consolidated into their matching service pages (2026-12).
+        source: "/blog/how-to-choose-pavers",
+        destination: "/services/paver-installation",
+        permanent: true,
+      },
+      {
+        source: "/blog/outdoor-lighting-ideas",
+        destination: "/services/outdoor-lighting",
+        permanent: true,
+      },
+      {
+        source: "/blog/artificial-turf-pros-cons",
+        destination: "/services/artificial-turf",
+        permanent: true,
+      },
       ...retiredCities.map((slug) => ({
         source: `/areas/${slug}`,
         destination: "/areas",

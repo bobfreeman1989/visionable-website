@@ -11,7 +11,7 @@ featured: false
 
 A great backyard should do more than look beautiful in photos. For many Bay Area families, the best outdoor space is one that supports everyday life: children playing safely, adults cooking and entertaining, shaded seating, [low-maintenance walkways](/blog/backyard-garden-curved-concrete-walkway-raised-beds-bay-area), and hardscape materials that feel polished instead of generic.
 
-This Visionable Landscaping project brings those goals together with a dedicated children’s play area, [artificial turf](/services/artificial-turf), a pour-in-place concrete outdoor kitchen, premium Techo-Bloc pavers, a detailed side yard, and a custom pergola.
+This Visionable Landscaping project brings those goals together with a dedicated children’s play area, [artificial turf](/services/artificial-turf), a [pour-in-place concrete outdoor kitchen](/services/outdoor-kitchens), premium Techo-Bloc pavers, a detailed side yard, and a [custom pergola](/services/pergola-installation).
 
 ## Project Lesson: Design the Backyard Around Real Use
 
@@ -43,7 +43,7 @@ A built-in outdoor kitchen can help a backyard function more like an extension o
 - A stronger connection between cooking, dining, and lounging
 - A more permanent architectural look
 
-For [Fremont](/areas/fremont), San Jose, and Bay Area homeowners, the key is to plan the outdoor kitchen with circulation, seating, shade, utilities, and maintenance in mind.
+For [Fremont](/areas/fremont), [San Jose](/areas/san-jose), [Saratoga](/areas/saratoga), and Bay Area homeowners, the key is to plan the outdoor kitchen with circulation, seating, shade, utilities, and maintenance in mind.
 
 ## Techo-Bloc Pavers in a Herringbone Pattern
 
@@ -51,7 +51,7 @@ The main backyard area uses Techo-Bloc pavers, laid in a classic herringbone pat
 
 The herringbone pattern adds movement and structure while still feeling timeless. It works especially well when homeowners want a patio that feels designed, not simply paved.
 
-When [choosing pavers](/blog/how-to-choose-pavers), consider:
+When [choosing pavers](/services/paver-installation), consider:
 
 - Color and texture variation
 - Paver size and scale
@@ -79,7 +79,7 @@ A spacious custom pergola completes the outdoor living area. The pergola provide
 
 A pergola helps define an outdoor room. It can make a seating or dining zone feel more comfortable and intentional, especially when paired with pavers, furniture, lighting, and nearby planting.
 
-For Bay Area homeowners, shade planning is important. Even a beautiful patio may be underused if it is too exposed during the day.
+For Bay Area homeowners, shade planning is important—and checking local pergola setbacks early (see our [Bay Area backyard permits and tree protection guide](/blog/bay-area-backyard-permits-tree-protection-guide)) keeps the layout buildable from the start. Even a beautiful patio may be underused if it is too exposed during the day.
 
 ## Why This Backyard Works
 
@@ -131,9 +131,7 @@ Yes, when budget and scope allow. A finished side yard can improve access, night
 
 ## Start your own project
 
-Planning a family-friendly backyard remodel in the Bay Area, Fremont, San Jose, or nearby communities? Visionable Landscaping can help you design and build an outdoor space that looks beautiful and works for daily life.
-
-[Book a free design consultation](/contact#contact)
+Explore the full [project brief and craft specifications in our portfolio case study](/portfolio/family-outdoor-kitchen-pergola-play-yard), or [book a free design consultation](/contact#contact) with Visionable Landscaping for a family-friendly backyard remodel in the Bay Area.
 
 ## Project Photo Gallery
 

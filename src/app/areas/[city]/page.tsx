@@ -1,10 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, ChevronRight, ArrowRight, Phone, Mail } from "lucide-react";
 import { areas, getAreaBySlug, faqsForCity } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { photosForArea, portfolioProjects } from "@/content/gallery";
+import { caseStudiesForArea } from "@/content/case-studies";
 import PageHero from "@/components/sections/PageHero";
 import PhotoGallery from "@/components/sections/PhotoGallery";
 import Accordion from "@/components/sections/Accordion";
@@ -68,6 +70,20 @@ export default function CityPage({ params }: { params: { city: string } }) {
   const nearbyAreas = city.nearbyAreas
     .map((slug) => getAreaBySlug(slug))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
+
+  const { items: cityCaseStudies, hasLocal: hasLocalCaseStudy } = caseStudiesForArea(
+    city.slug,
+    allSlugs,
+    3
+  );
+  const permitGuideCities = new Set([
+    "los-altos",
+    "los-altos-hills",
+    "palo-alto",
+    "saratoga",
+    "los-gatos",
+  ]);
+  const hasSpecificPermitGuide = permitGuideCities.has(city.slug);
 
   // A WebPage about the one business entity (declared in the root layout),
   // listing what that business offers here. Re-describing the business on
@@ -221,6 +237,34 @@ export default function CityPage({ params }: { params: { city: string } }) {
                     ))}
                   </ul>
                 </div>
+
+                <div className="bg-surface rounded-2xl p-6 border border-stone-200">
+                  <h3 className="text-lg text-stone-900 mb-3">Planning guides</h3>
+                  <ul className="space-y-2.5 text-sm">
+                    <li>
+                      <Link
+                        href="/blog/bay-area-backyard-permits-tree-protection-guide"
+                        className="text-primary hover:underline inline-flex items-start gap-1.5"
+                      >
+                        <span>
+                          {hasSpecificPermitGuide
+                            ? `${city.name} permit & tree protection rules`
+                            : "Bay Area permits & tree protection guide"}
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 mt-1 shrink-0" strokeWidth={1.5} />
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/blog/how-to-choose-landscaping-contractor-bay-area"
+                        className="text-primary hover:underline inline-flex items-start gap-1.5"
+                      >
+                        <span>How to choose a Bay Area landscaping contractor</span>
+                        <ArrowRight className="w-3.5 h-3.5 mt-1 shrink-0" strokeWidth={1.5} />
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
               </aside>
             </div>
           </div>
@@ -243,6 +287,102 @@ export default function CityPage({ params }: { params: { city: string } }) {
             </Link>
           }
         />
+
+        <section className="py-14 md:py-16 bg-surface border-t border-stone-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                  Case studies
+                </p>
+                <h2 className="text-3xl md:text-4xl text-stone-900">
+                  {hasLocalCaseStudy
+                    ? `Project breakdowns from ${city.name} & the Bay Area`
+                    : "Recent Bay Area case studies"}
+                </h2>
+                <p className="text-stone-600 mt-2 max-w-2xl">
+                  Starting brief, craft details, and full photo walkthroughs from completed builds.
+                </p>
+              </div>
+              <Link
+                href="/portfolio"
+                className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1.5 shrink-0"
+              >
+                All case studies <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              </Link>
+            </div>
+
+            {/* Desktop: 3 visual cards matching service pages */}
+            <ul className="hidden md:grid gap-5 md:grid-cols-3">
+              {cityCaseStudies.map((cs) => (
+                <li
+                  key={cs.slug}
+                  className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                  />
+                  <Link href={`/portfolio/${cs.slug}`} className="block">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                      <Image
+                        src={cs.heroImage.src}
+                        alt={cs.heroImage.alt}
+                        fill
+                        quality={78}
+                        sizes="33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-5">
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1">
+                        {cs.category} · {cs.location}
+                      </p>
+                      <h3 className="text-lg text-stone-900 mb-1.5 group-hover:text-primary transition-colors">
+                        {cs.shortTitle}
+                      </h3>
+                      <p className="text-sm text-stone-600 line-clamp-2 mb-3">
+                        {cs.summary}
+                      </p>
+                      <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                        Read case study
+                        <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {/* Mobile: compact hairline-divided text list per DESIGN.md */}
+            <ul className="md:hidden divide-y divide-stone-200 border-t border-b border-stone-200">
+              {cityCaseStudies.map((cs) => (
+                <li key={cs.slug}>
+                  <Link
+                    href={`/portfolio/${cs.slug}`}
+                    className="group flex items-start justify-between gap-4 py-4"
+                  >
+                    <span>
+                      <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-primary">
+                        {cs.category} · {cs.location}
+                      </span>
+                      <span className="block font-heading text-lg text-stone-900 group-hover:text-primary transition-colors mt-0.5">
+                        {cs.shortTitle}
+                      </span>
+                      <span className="block text-sm text-stone-600 line-clamp-2 mt-1">
+                        {cs.summary}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      className="w-4 h-4 mt-1.5 shrink-0 text-stone-400 group-hover:text-primary transition-colors"
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* A compact list rather than ten photo cards: the card version reused the
             same few service photos three times over and ran to two and a half

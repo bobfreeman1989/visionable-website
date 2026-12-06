@@ -13,7 +13,7 @@ Hiring a landscaping contractor for a [backyard remodel](/services/complete-back
 
 We recommend six practical checks before you hire anyone: verify the contractor’s license and specialty, compare clear estimates, review experience and reputation, confirm insurance and workers’ compensation, sign a detailed contract, and keep communication strong throughout the project.
 
-Below is an expanded Bay Area homeowner guide based on those points, with local context for [Fremont](/areas/fremont), San Jose, and surrounding communities.
+Below is an expanded Bay Area homeowner guide based on those points, with local context for [Los Altos](/areas/los-altos), [Fremont](/areas/fremont), [San Jose](/areas/san-jose), and surrounding communities.
 
 ## 1. Verify the Contractor’s License and Specialty
 
@@ -105,7 +105,7 @@ Communication before the contract often predicts communication during constructi
 - Do they listen before recommending?
 - Do they explain tradeoffs in plain language?
 - Do they ask how your family will use the yard?
-- Do they point out risks such as drainage, access, slope, or permitting?
+- Do they point out risks such as drainage, access, slope, or [local permitting and tree protection rules](/blog/bay-area-backyard-permits-tree-protection-guide)?
 - Do they respond clearly and professionally?
 - Do they explain what happens if the scope changes?
 
@@ -113,7 +113,7 @@ A good contractor should not just say, “We can do it.” They should help you 
 
 ## 7. Do Not Ignore Drainage in Bay Area Yards
 
-Contractor selection matters, but for landscaping projects in Fremont, San Jose, Sunnyvale, Palo Alto, Cupertino, and nearby Bay Area communities, drainage deserves special attention.
+Contractor selection matters, but for landscaping projects in Fremont, [San Jose](/areas/san-jose), [Sunnyvale](/areas/sunnyvale), [Palo Alto](/areas/palo-alto), [Cupertino](/areas/cupertino), and nearby Bay Area communities, [drainage](/services/irrigation-drainage) deserves special attention.
 
 Before installing pavers, turf, retaining walls, concrete, or planting areas, ask:
 
@@ -147,7 +147,7 @@ Before choosing the lowest bid, ask:
 
 Choosing the right landscaping contractor is one of the most important decisions in a backyard remodel. Start with license verification, clear estimates, reputation, insurance, a detailed contract, and communication. Then make sure the contractor understands local Bay Area conditions, including drainage, slopes, small lots, access, and long-term maintenance.
 
-If you are planning a backyard remodel, [paver patio](/services/paver-installation), retaining wall, drainage repair, artificial turf installation, pergola, or outdoor kitchen in Fremont, San Jose, or the surrounding Bay Area, Visionable Landscaping can help turn your idea into a clear, buildable plan.
+If you are planning a backyard remodel, [paver patio](/services/paver-installation), retaining wall, drainage repair, artificial turf installation, [pergola](/services/pergola-installation), or [outdoor kitchen](/services/outdoor-kitchens) in Fremont, San Jose, or the surrounding Bay Area, Visionable Landscaping can help turn your idea into a clear, buildable plan.
 
 [Book a free design consultation](/contact#contact) and tell us what you want your outdoor space to become.
 

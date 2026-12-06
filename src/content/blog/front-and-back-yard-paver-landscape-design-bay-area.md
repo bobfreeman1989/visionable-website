@@ -13,7 +13,7 @@ A great landscape remodel does not have to look complicated. In fact, some of th
 
 This Visionable Landscaping project focused on upgrading both the front yard and backyard at the same time. The design direction was simple and practical, but the execution depended on many small details: how paver joints line up, where lighting is hidden, how edges are finished, and how each corner is allowed to breathe.
 
-For Bay Area homeowners in communities such as [Fremont](/areas/fremont), San Jose, Cupertino, Sunnyvale, and nearby cities, this type of remodel offers a useful lesson: a modern yard is not just about choosing attractive materials. It is about building an outdoor space that makes daily life smoother, easier to maintain, and more enjoyable.
+For Bay Area homeowners in communities such as [Los Altos](/areas/los-altos), [Sunnyvale](/areas/sunnyvale), [Cupertino](/areas/cupertino), [San Jose](/areas/san-jose), [Fremont](/areas/fremont), and nearby cities, this type of remodel offers a useful lesson: a modern yard is not just about choosing attractive materials. It is about building an outdoor space that makes daily life smoother, easier to maintain, and more enjoyable.
 
 ## Project Snapshot
 
@@ -35,7 +35,7 @@ In a paver-focused yard, the details that matter include:
 - **Open space:** Leaving room around corners, planting areas, and paths can make a yard feel more relaxed.
 - **Maintenance access:** A beautiful yard should still be easy to clean, trim, and use.
 
-For homeowners comparing landscape contractors, these details are worth asking about. A design may look clean in a rendering, but the final result depends heavily on layout, grading, cutting, edging, and installation quality.
+For homeowners [comparing Bay Area landscape contractors](/blog/how-to-choose-landscaping-contractor-bay-area), these details are worth asking about. A design may look clean in a rendering, but the final result depends heavily on layout, grading, cutting, edging, and installation quality.
 
 ## Lesson 1: Upgrade the Front and Backyard as One System
 
@@ -70,7 +70,7 @@ The clean finished look came from slow, careful workmanship. That is a good remi
 
 Lighting can change how a yard feels at night, but it should not look like an afterthought. In a simple landscape, lights often work best when they are placed along paths, near steps, or in areas where they support movement and atmosphere.
 
-For a Bay Area front and [backyard remodel](/services/complete-backyard-remodel), outdoor lighting can help with:
+For a Bay Area front and [backyard remodel](/services/complete-backyard-remodel), [outdoor lighting](/services/outdoor-lighting) can help with:
 
 - Safer evening entry
 - Better visibility along walkways
@@ -99,7 +99,7 @@ Not always. A simple design may use fewer visual elements, but it can require ve
 
 ### Are pavers a good choice for Bay Area yards?
 
-Pavers can be a strong option for patios, walkways, and front yard upgrades when installed with proper base preparation, edging, and [drainage](/services/irrigation-drainage) planning. Our guide to [choosing pavers for Bay Area patios](/blog/how-to-choose-pavers) compares concrete, natural stone, and porcelain.
+Pavers can be a strong option for patios, walkways, and front yard upgrades when installed with proper base preparation, edging, and [drainage](/services/irrigation-drainage) planning. See our [Bay Area paver installation page](/services/paver-installation) for how we handle materials, base preparation, and drainage.
 
 ### Should I remodel my front yard and backyard together?
 
@@ -111,7 +111,7 @@ Sometimes, but it is usually better to plan lighting early so wire routes, fixtu
 
 ## Start your own project
 
-Ready to create a cleaner, more practical front or backyard? [Book a free design consultation](/contact#contact) with Visionable Landscaping to discuss pavers, lighting, planting, and a design that fits the way your family uses the space.
+Ready to create a cleaner, more practical front or backyard? View the full [front and backyard paver remodel case study](/portfolio/front-and-backyard-paver-lighting-remodel), or [book a free design consultation](/contact#contact) with Visionable Landscaping to discuss pavers, lighting, planting, and a design that fits the way your family uses the space.
 
 ## Project Photo Gallery
 

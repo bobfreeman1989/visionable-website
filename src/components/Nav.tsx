@@ -189,6 +189,13 @@ export default function Nav() {
                 {l.label}
               </a>
             ))}
+            <Link
+              href="/reviews"
+              className="block text-sm font-medium text-stone-600 hover:text-primary py-2.5"
+              onClick={() => setOpen(false)}
+            >
+              Reviews
+            </Link>
             <details className="group border-t border-stone-100">
               <summary className="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-stone-600 py-2.5 [&::-webkit-details-marker]:hidden">
                 Services

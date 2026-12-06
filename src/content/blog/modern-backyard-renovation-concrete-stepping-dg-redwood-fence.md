@@ -11,13 +11,13 @@ featured: false
 
 A successful backyard renovation is not just about replacing dirt with hardscape. The best outdoor spaces feel intentional: easy to walk through, visually calm, practical to maintain, and connected to the way the homeowner wants to live.
 
-This Visionable Landscaping project started as a bare, undeveloped yard area. The design direction was modern, open, and relaxed without creating a high-maintenance landscape. For Bay Area homeowners in [Fremont](/areas/fremont), San Jose, and nearby communities, the project offers a useful lesson: a clean backyard can still feel warm, natural, and comfortable when the layout, materials, and planting are planned together.
+This Visionable Landscaping project started as a bare, undeveloped yard area. The design direction was modern, open, and relaxed without creating a high-maintenance landscape. For Bay Area homeowners in [Fremont](/areas/fremont), [San Jose](/areas/san-jose), [Sunnyvale](/areas/sunnyvale), [Cupertino](/areas/cupertino), and nearby communities, the project offers a useful lesson: a clean backyard can still feel warm, natural, and comfortable when the layout, materials, and planting are planned together.
 
 ## Project Lesson: Start With the Lifestyle, Not Just the Surface
 
 The yard needed more than a cosmetic upgrade. The goal was a modern, transparent-feeling, low-maintenance outdoor space with a relaxed California mood.
 
-That is an important starting point for any [backyard remodel](/services/complete-backyard-remodel). Before [choosing pavers](/blog/how-to-choose-pavers), concrete, gravel, fencing, or plants, homeowners should clarify the lifestyle they want the yard to support:
+That is an important starting point for any [backyard remodel](/services/complete-backyard-remodel). Before choosing pavers, concrete, gravel, fencing, or plants, homeowners should clarify the lifestyle they want the yard to support:
 
 - Do you want a quiet lounge space, a dining area, or a simple walking path?
 - Should the yard feel open and minimal or lush and enclosed?
@@ -45,7 +45,7 @@ DG can also support better water movement than a fully solid surface when design
 
 ## A Horizontal Redwood Fence Can Screen Utility Areas Beautifully
 
-The project includes a custom horizontal redwood fence used to screen the air-conditioning equipment area. This is a practical detail that also improves the overall look of the yard.
+The project includes a [custom horizontal redwood fence](/services/fence-and-gate) used to screen the air-conditioning equipment area. This is a practical detail that also improves the overall look of the yard.
 
 Many backyards have necessary but unattractive elements: AC units, trash storage, side-yard equipment, hose bibs, or service zones. A thoughtful privacy screen can hide these areas without making the yard feel closed in.
 
@@ -80,7 +80,7 @@ The result can feel more like a small private retreat than a standard yard renov
 If you are planning a modern backyard renovation, focus on the details that make the space feel intentional:
 
 - Begin with how you want to use the yard, not only what material you like.
-- Choose hardscape scale carefully; larger concrete pads can make compact spaces feel calmer.
+- Choose [hardscape](/services/hardscaping) scale carefully; larger concrete pads can make compact spaces feel calmer.
 - Use material contrast, such as gray concrete with warm DG, to avoid a flat or cold look.
 - Plan privacy and utility screening early.
 - Keep planting simple and coordinated with the architecture of the yard.
@@ -110,9 +110,7 @@ This project used olive trees and bird of paradise for a relaxed California feel
 
 ## Start your own project
 
-Planning a modern backyard renovation in the Bay Area, Fremont, San Jose, or nearby communities? Visionable Landscaping can help turn a bare or underused yard into a clean, comfortable outdoor retreat.
-
-[Book a free design consultation](/contact#contact)
+Planning a modern backyard renovation in the Bay Area? View the full [concrete stepping pads and redwood screen case study](/portfolio/modern-stepping-pads-dg-redwood-screen), or [book a free design consultation](/contact#contact) with Visionable Landscaping to turn an underused yard into a clean, comfortable outdoor retreat.
 
 ## Project Photo Gallery
 

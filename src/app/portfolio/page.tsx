@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronRight, ArrowRight, MapPin } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/sections/PageHero";
@@ -11,6 +12,7 @@ import {
   PortfolioFeaturedGrid,
 } from "@/components/portfolio/PortfolioCatalog";
 import { portfolioProjects, highResPhotos, heroForService } from "@/content/gallery";
+import { caseStudies } from "@/content/case-studies";
 import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { ratingShort } from "@/content/reviews";
@@ -154,6 +156,72 @@ export default function PortfolioPage() {
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* In-depth project case studies */}
+        <section className="py-14 md:py-16 bg-background border-b border-stone-200/80">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
+                  In-depth case studies
+                </p>
+                <h2 className="text-3xl md:text-4xl text-stone-900">
+                  Full project breakdowns
+                </h2>
+              </div>
+              <p className="text-stone-600 max-w-md text-sm sm:text-base">
+                Brief, material details, and six photographs per build.
+              </p>
+            </div>
+
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {caseStudies.map((cs) => (
+                <li
+                  key={cs.slug}
+                  className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                  />
+                  <Link href={`/portfolio/${cs.slug}`} className="block h-full">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                      <Image
+                        src={cs.heroImage.src}
+                        alt={cs.heroImage.alt}
+                        fill
+                        quality={78}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1.5">
+                        {cs.category} · 6 photos · Case study
+                      </p>
+                      <h3 className="text-xl text-stone-900 mb-2 group-hover:text-primary transition-colors">
+                        {cs.shortTitle}
+                      </h3>
+                      <p className="text-sm text-stone-600 line-clamp-2 mb-4">
+                        {cs.summary}
+                      </p>
+                      <div className="flex items-center justify-between pt-2 border-t border-stone-100 text-sm">
+                        <span className="inline-flex items-center gap-1 text-stone-500">
+                          <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          {cs.location}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                          Read case study
+                          <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

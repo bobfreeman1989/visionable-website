@@ -13,12 +13,22 @@ export async function POST(req: NextRequest) {
     // attribution fields, which the visitor never sees or types.
     const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
     const clip = (value: unknown) => text(value).slice(0, 300);
+    const spaces = Array.isArray(body.spaces)
+      ? body.spaces
+          .filter((item): item is string => typeof item === "string")
+          .map((item) => item.trim().slice(0, 60))
+          .filter(Boolean)
+          .slice(0, 12)
+      : undefined;
+
     const payload: ContactRequest = {
       name: text(body.name),
       email: text(body.email),
       phone: text(body.phone),
       address: text(body.address),
+      city: text(body.city).slice(0, 60),
       service: text(body.service),
+      spaces: spaces && spaces.length > 0 ? spaces : undefined,
       budget: text(body.budget),
       details: text(body.details),
       source: clip(body.source),
@@ -40,6 +50,10 @@ export async function POST(req: NextRequest) {
 
     const html = buildContactEmailHtml(payload);
 
+    const subjectScope =
+      payload.service ||
+      (payload.spaces && payload.spaces.length > 0 ? payload.spaces[0] : "");
+
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -51,8 +65,8 @@ export async function POST(req: NextRequest) {
         // CONTACT_FROM_EMAIL to an address on a domain verified in Resend.
         from: process.env.CONTACT_FROM_EMAIL ?? "Visionable Website <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO_EMAIL ?? "info@visionablelandscaping.com"],
-        subject: payload.service
-          ? `New Consultation: ${payload.name}, ${payload.service}`
+        subject: subjectScope
+          ? `New Consultation: ${payload.name}, ${subjectScope}`
           : `New Consultation: ${payload.name}`,
         html,
         reply_to: payload.email,

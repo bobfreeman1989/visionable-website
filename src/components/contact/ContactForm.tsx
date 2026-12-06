@@ -16,6 +16,29 @@ import { ContactSuccessState } from "@/components/contact/ContactSuccessState";
 // form gives way to the success message.
 type Status = "idle" | "sending" | "sent" | "success" | "error";
 
+const spaceOptions = [
+  "Full Backyard Remodel",
+  "Paver Patio",
+  "Pergola / Shade",
+  "Outdoor Kitchen",
+  "Artificial Turf",
+  "Outdoor Lighting",
+  "Retaining Wall",
+  "Drainage & Grading",
+] as const;
+
+const quickCityOptions = [
+  "Los Altos",
+  "Los Altos Hills",
+  "Palo Alto",
+  "Saratoga",
+  "Los Gatos",
+  "Cupertino",
+  "San Jose",
+  "Fremont",
+  "Other Bay Area",
+] as const;
+
 /** Only the city name goes to analytics, never the street address. The street
  *  part (before the first comma) is skipped so "123 Palo Alto Ave, Fremont"
  *  reads as Fremont, and the longest name wins so "San Jose" beats "San". */
@@ -35,11 +58,25 @@ interface ContactFormProps {
 
 export function ContactForm({ defaultService = "", detailsPlaceholder }: ContactFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
+  const [selectedSpaces, setSelectedSpaces] = useState<string[]>([]);
+  const [selectedCity, setSelectedCity] = useState("");
+  const [selectedBudget, setSelectedBudget] = useState("");
   const [serviceChosen, setServiceChosen] = useState(Boolean(defaultService));
-  const [budgetChosen, setBudgetChosen] = useState(false);
   const [sourceChosen, setSourceChosen] = useState(false);
   // Bumped on every failure so the error row re-mounts and shakes again.
   const [errorCount, setErrorCount] = useState(0);
+
+  function toggleSpace(space: string) {
+    setSelectedSpaces((prev) =>
+      prev.includes(space) ? prev.filter((s) => s !== space) : [...prev, space]
+    );
+  }
+
+  const briefParts = [
+    selectedSpaces.length > 0 ? selectedSpaces.join(", ") : "",
+    selectedCity,
+    selectedBudget,
+  ].filter(Boolean);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,8 +89,10 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
       email: String(formData.get("contact-email") ?? "").trim(),
       phone: String(formData.get("contact-phone") ?? "").trim(),
       address: String(formData.get("contact-address") ?? "").trim(),
+      city: selectedCity || undefined,
       service: String(formData.get("contact-service") ?? "").trim(),
-      budget: String(formData.get("contact-budget") ?? "").trim(),
+      spaces: selectedSpaces.length > 0 ? selectedSpaces : undefined,
+      budget: selectedBudget || undefined,
       details: String(formData.get("contact-message") ?? "").trim(),
       source: String(formData.get("contact-source") ?? "").trim(),
       ...getFirstTouch(),
@@ -72,13 +111,15 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
 
       trackEvent("generate_lead", {
         form: "contact",
-        service: payload.service ?? "",
-        city: cityFromAddress(payload.address ?? ""),
+        service: payload.service || selectedSpaces.join(", "),
+        city: selectedCity || cityFromAddress(payload.address ?? ""),
       });
       setStatus("sent");
       form.reset();
+      setSelectedSpaces([]);
+      setSelectedCity("");
+      setSelectedBudget("");
       setServiceChosen(Boolean(defaultService));
-      setBudgetChosen(false);
       setSourceChosen(false);
       window.setTimeout(() => setStatus("success"), 900);
     } catch {
@@ -88,7 +129,7 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
   }
 
   return (
-    <div className="bg-surface rounded-2xl p-8 border border-stone-200">
+    <div className="bg-surface rounded-2xl p-6 sm:p-8 border border-stone-200">
       {/* No heading of its own: the form always sits under a ContactCTA title,
           and a second "Book your…" heading right below it read as a stutter. */}
       {/* On phones the founder card sits far below the form, so his face and
@@ -129,33 +170,113 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
             <label htmlFor="contact-email" className="block text-sm font-medium text-stone-700 mb-1">Email *</label>
             <input id="contact-email" name="contact-email" autoComplete="email" type="email" required maxLength={120} placeholder="you@email.com" className="w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white" />
           </div>
+
+          {/* Interactive Backyard Vision Brief: quick multi-select spaces */}
+          <div>
+            <p className="block text-sm font-medium text-stone-700 mb-2">
+              Spaces you&apos;re considering <span className="text-stone-600 font-normal">(optional)</span>
+            </p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Spaces you are considering">
+              {spaceOptions.map((space) => {
+                const active = selectedSpaces.includes(space);
+                return (
+                  <button
+                    key={space}
+                    type="button"
+                    onClick={() => toggleSpace(space)}
+                    aria-pressed={active}
+                    className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-primary text-white shadow-md"
+                        : "bg-white text-stone-600 border border-stone-200 hover:border-primary hover:text-primary"
+                    }`}
+                  >
+                    {space}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div>
             <label htmlFor="contact-message" className="block text-sm font-medium text-stone-700 mb-1">Tell us about your project <span className="text-stone-600 font-normal">(optional)</span></label>
             <textarea
               id="contact-message"
               name="contact-message"
-              rows={4}
+              rows={3}
               maxLength={1200}
               placeholder={detailsPlaceholder ?? "What’s your vision? What problems are you trying to solve?"}
               className="w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none bg-white"
             />
           </div>
 
-          {/* Four short answers that help us prepare, folded away so the form
-              opens on what we need to reply. Closed fields still submit. */}
+          {/* City, budget and project details folded away so the form opens cleanly */}
           <details className="group rounded-lg border border-stone-200 bg-white">
             <summary className="flex items-center justify-between cursor-pointer list-none px-4 py-3 text-sm font-medium text-stone-700 [&::-webkit-details-marker]:hidden">
-              Add project details <span className="text-stone-600 font-normal ml-1 mr-auto">(optional)</span>
+              Add city, budget &amp; project details <span className="text-stone-600 font-normal ml-1 mr-auto">(optional)</span>
               <ChevronDown className="w-4 h-4 text-stone-500 transition-transform group-open:rotate-180" strokeWidth={1.5} />
             </summary>
-            <div className="space-y-4 px-4 pb-4">
+            <div className="space-y-4 px-4 pb-4 pt-1">
+              <div>
+                <p className="block text-sm font-medium text-stone-700 mb-2">
+                  City <span className="text-stone-600 font-normal">(optional)</span>
+                </p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Select your city">
+                  {quickCityOptions.map((city) => {
+                    const active = selectedCity === city;
+                    return (
+                      <button
+                        key={city}
+                        type="button"
+                        onClick={() => setSelectedCity((prev) => (prev === city ? "" : city))}
+                        aria-pressed={active}
+                        className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                          active
+                            ? "bg-primary text-white shadow-md"
+                            : "bg-surface text-stone-600 border border-stone-200 hover:border-primary hover:text-primary"
+                        }`}
+                      >
+                        {city}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <p className="block text-sm font-medium text-stone-700 mb-2">
+                  Budget Range <span className="text-stone-600 font-normal">(optional)</span>
+                </p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Select your budget range">
+                  {contactBudgetOptions.map((range) => {
+                    const active = selectedBudget === range;
+                    return (
+                      <button
+                        key={range}
+                        type="button"
+                        onClick={() => setSelectedBudget((prev) => (prev === range ? "" : range))}
+                        aria-pressed={active}
+                        className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                          active
+                            ? "bg-primary text-white shadow-md"
+                            : "bg-surface text-stone-600 border border-stone-200 hover:border-primary hover:text-primary"
+                        }`}
+                      >
+                        {range}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div>
                 <label htmlFor="contact-address" className="block text-sm font-medium text-stone-700 mb-1">Property Address <span className="text-stone-600 font-normal">(optional)</span></label>
                 <input id="contact-address" name="contact-address" autoComplete="street-address" type="text" maxLength={160} placeholder="Street, City, State" className="w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white" />
               </div>
+
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="contact-service" className="block text-sm font-medium text-stone-700 mb-1">What do you need? <span className="text-stone-600 font-normal">(optional)</span></label>
+                  <label htmlFor="contact-service" className="block text-sm font-medium text-stone-700 mb-1">Primary focus <span className="text-stone-600 font-normal">(optional)</span></label>
                   <select id="contact-service" name="contact-service" defaultValue={defaultService} onChange={(e) => setServiceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${serviceChosen ? "text-stone-900" : "text-stone-500"}`}>
                     <option value="">Select a service</option>
                     {contactServiceOptions.map((option) => (
@@ -164,26 +285,24 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="contact-budget" className="block text-sm font-medium text-stone-700 mb-1">Budget Range <span className="text-stone-600 font-normal">(optional)</span></label>
-                  <select id="contact-budget" name="contact-budget" defaultValue="" onChange={(e) => setBudgetChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${budgetChosen ? "text-stone-900" : "text-stone-500"}`}>
-                    <option value="">Select a range</option>
-                    {contactBudgetOptions.map((option) => (
+                  <label htmlFor="contact-source" className="block text-sm font-medium text-stone-700 mb-1">How did you find us? <span className="text-stone-600 font-normal">(optional)</span></label>
+                  <select id="contact-source" name="contact-source" defaultValue="" onChange={(e) => setSourceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${sourceChosen ? "text-stone-900" : "text-stone-500"}`}>
+                    <option value="">Select one</option>
+                    {contactSourceOptions.map((option) => (
                       <option key={option} value={option}>{option}</option>
                     ))}
                   </select>
                 </div>
               </div>
-              <div>
-                <label htmlFor="contact-source" className="block text-sm font-medium text-stone-700 mb-1">How did you find us? <span className="text-stone-600 font-normal">(optional)</span></label>
-                <select id="contact-source" name="contact-source" defaultValue="" onChange={(e) => setSourceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${sourceChosen ? "text-stone-900" : "text-stone-500"}`}>
-                  <option value="">Select one</option>
-                  {contactSourceOptions.map((option) => (
-                    <option key={option} value={option}>{option}</option>
-                  ))}
-                </select>
-              </div>
             </div>
           </details>
+
+          {briefParts.length > 0 && (
+            <p className="rounded-lg bg-[#EDF3EE] px-3.5 py-2 text-xs text-primary font-medium leading-relaxed">
+              Brief: {briefParts.join(" · ")}
+            </p>
+          )}
+
           <button
             type="submit"
             disabled={status === "sending" || status === "sent"}
