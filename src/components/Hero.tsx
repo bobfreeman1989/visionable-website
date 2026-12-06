@@ -40,22 +40,27 @@ export default function Hero() {
           <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] text-white leading-[1.1] mb-4 md:mb-6">
             We Make It <span className="text-accent">Visionable</span>
             <br />
-            {/* Keep the brand line while adding clear service and location context. */}
-            <span className="block mt-3 text-white/70 text-[clamp(1.1rem,2vw,1.5rem)] font-normal tracking-wide">
-              Bay Area landscape design-build — patios, walls, pergolas, lighting.
+            {/* Brand line, then what we are and where. The service list that used
+                to sit here read like a contractor's menu; the buyer's question in
+                the first seconds is "who will build this", not "what do they do". */}
+            <span className="block mt-3 text-white/80 text-[clamp(1.1rem,2vw,1.5rem)] font-normal tracking-wide">
+              Bay Area outdoor living, designed and built by one team.
             </span>
           </h1>
         </FadeUp>
 
         <FadeUp delay={0.25}>
-          <p className="hidden sm:block text-white/85 text-lg leading-relaxed max-w-2xl mb-8">
-            We design your yard, then our own crew builds it on a fixed-price contract.
-            Building in Los Altos, Palo Alto, Saratoga and nearby cities.
+          {/* Shown on phones too: the 3D-first, fixed-price promise is the
+              reason to call, and most first visits are on a phone. */}
+          <p className="text-white/85 text-base sm:text-lg leading-relaxed max-w-2xl mb-5 sm:mb-8">
+            See every detail in 3D before we break ground, then our own crew builds it
+            on a fixed&#8209;price contract.
+            <span className="hidden sm:inline"> Building in Los Altos, Palo Alto, Saratoga and nearby cities.</span>
           </p>
         </FadeUp>
 
         <FadeUp delay={0.3}>
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-5 sm:mt-0 mb-5 sm:mb-8">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-5 sm:mb-8">
             <a
               href="#contact"
               className="bg-accent text-foreground px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg text-base sm:text-lg font-semibold transition-[transform,box-shadow] inline-flex items-center justify-center gap-2 shadow-lg hover:shadow-accent/30 hover:shadow-xl hover:-translate-y-0.5"
@@ -70,6 +75,11 @@ export default function Hero() {
               See 100+ Projects
             </a>
           </div>
+          {/* Says what the button costs and what happens next, so "Share Your
+              Vision" never reads as a sales funnel. */}
+          <p className="-mt-2 sm:-mt-4 mb-5 sm:mb-8 text-sm text-white/80">
+            Free on-site design visit · We reply within 24 hours
+          </p>
         </FadeUp>
 
         <FadeUp delay={0.5}>
