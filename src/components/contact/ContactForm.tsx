@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useState } from "react";
-import { AlertCircle, ArrowRight, Check, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { AlertCircle, ArrowRight, Check, ChevronDown, Loader2 } from "lucide-react";
 import {
   contactBudgetOptions,
   contactServiceOptions,
@@ -90,9 +91,25 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
     <div className="bg-surface rounded-2xl p-8 border border-stone-200">
       {/* No heading of its own: the form always sits under a ContactCTA title,
           and a second "Book your…" heading right below it read as a stutter. */}
-      <p className="text-sm text-stone-500 mb-6">
-        We&apos;ll reach out within 24 hours to schedule your design visit.
-      </p>
+      {/* On phones the founder card sits far below the form, so his face and
+          name come up here instead: the form reads as a note to a person. */}
+      <div className="flex items-center gap-3 mb-6">
+        <div className="lg:hidden relative w-11 h-11 rounded-full overflow-hidden border border-stone-200 shrink-0 bg-stone-100">
+          <Image
+            src="/about.jpg"
+            alt="Kun Huang (Bob), founder of Visionable Landscaping"
+            fill
+            sizes="44px"
+            className="object-cover object-top"
+          />
+        </div>
+        <div>
+          <p className="lg:hidden text-sm font-semibold text-stone-900">Kun Huang (Bob) · Founder</p>
+          <p className="text-sm text-stone-500">
+            We&apos;ll reach out within 24 hours to schedule your design visit.
+          </p>
+        </div>
+      </div>
 
       {status === "success" ? (
         <ContactSuccessState onReset={() => setStatus("idle")} />
@@ -113,39 +130,6 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
             <input id="contact-email" name="contact-email" autoComplete="email" type="email" required maxLength={120} placeholder="you@email.com" className="w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white" />
           </div>
           <div>
-            <label htmlFor="contact-address" className="block text-sm font-medium text-stone-700 mb-1">Property Address <span className="text-stone-600 font-normal">(optional)</span></label>
-            <input id="contact-address" name="contact-address" autoComplete="street-address" type="text" maxLength={160} placeholder="Street, City, State" className="w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white" />
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="contact-service" className="block text-sm font-medium text-stone-700 mb-1">What do you need? <span className="text-stone-600 font-normal">(optional)</span></label>
-              <select id="contact-service" name="contact-service" defaultValue={defaultService} onChange={(e) => setServiceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${serviceChosen ? "text-stone-900" : "text-stone-500"}`}>
-                <option value="">Select a service</option>
-                {contactServiceOptions.map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="contact-budget" className="block text-sm font-medium text-stone-700 mb-1">Budget Range <span className="text-stone-600 font-normal">(optional)</span></label>
-              <select id="contact-budget" name="contact-budget" defaultValue="" onChange={(e) => setBudgetChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${budgetChosen ? "text-stone-900" : "text-stone-500"}`}>
-                <option value="">Select a range</option>
-                {contactBudgetOptions.map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label htmlFor="contact-source" className="block text-sm font-medium text-stone-700 mb-1">How did you find us? <span className="text-stone-600 font-normal">(optional)</span></label>
-            <select id="contact-source" name="contact-source" defaultValue="" onChange={(e) => setSourceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${sourceChosen ? "text-stone-900" : "text-stone-500"}`}>
-              <option value="">Select one</option>
-              {contactSourceOptions.map((option) => (
-                <option key={option} value={option}>{option}</option>
-              ))}
-            </select>
-          </div>
-          <div>
             <label htmlFor="contact-message" className="block text-sm font-medium text-stone-700 mb-1">Tell us about your project <span className="text-stone-600 font-normal">(optional)</span></label>
             <textarea
               id="contact-message"
@@ -157,6 +141,49 @@ export function ContactForm({ defaultService = "", detailsPlaceholder }: Contact
             />
           </div>
 
+          {/* Four short answers that help us prepare, folded away so the form
+              opens on what we need to reply. Closed fields still submit. */}
+          <details className="group rounded-lg border border-stone-200 bg-white">
+            <summary className="flex items-center justify-between cursor-pointer list-none px-4 py-3 text-sm font-medium text-stone-700 [&::-webkit-details-marker]:hidden">
+              Add project details <span className="text-stone-600 font-normal ml-1 mr-auto">(optional)</span>
+              <ChevronDown className="w-4 h-4 text-stone-500 transition-transform group-open:rotate-180" strokeWidth={1.5} />
+            </summary>
+            <div className="space-y-4 px-4 pb-4">
+              <div>
+                <label htmlFor="contact-address" className="block text-sm font-medium text-stone-700 mb-1">Property Address <span className="text-stone-600 font-normal">(optional)</span></label>
+                <input id="contact-address" name="contact-address" autoComplete="street-address" type="text" maxLength={160} placeholder="Street, City, State" className="w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white" />
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="contact-service" className="block text-sm font-medium text-stone-700 mb-1">What do you need? <span className="text-stone-600 font-normal">(optional)</span></label>
+                  <select id="contact-service" name="contact-service" defaultValue={defaultService} onChange={(e) => setServiceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${serviceChosen ? "text-stone-900" : "text-stone-500"}`}>
+                    <option value="">Select a service</option>
+                    {contactServiceOptions.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="contact-budget" className="block text-sm font-medium text-stone-700 mb-1">Budget Range <span className="text-stone-600 font-normal">(optional)</span></label>
+                  <select id="contact-budget" name="contact-budget" defaultValue="" onChange={(e) => setBudgetChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${budgetChosen ? "text-stone-900" : "text-stone-500"}`}>
+                    <option value="">Select a range</option>
+                    {contactBudgetOptions.map((option) => (
+                      <option key={option} value={option}>{option}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="contact-source" className="block text-sm font-medium text-stone-700 mb-1">How did you find us? <span className="text-stone-600 font-normal">(optional)</span></label>
+                <select id="contact-source" name="contact-source" defaultValue="" onChange={(e) => setSourceChosen(e.currentTarget.value !== "")} className={`w-full border border-stone-300 rounded-lg px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent bg-white ${sourceChosen ? "text-stone-900" : "text-stone-500"}`}>
+                  <option value="">Select one</option>
+                  {contactSourceOptions.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </details>
           <button
             type="submit"
             disabled={status === "sending" || status === "sent"}

@@ -5,6 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import FirstTouch from "@/components/FirstTouch";
+import StickyContact from "@/components/StickyContact";
 
 // Fonts are self-hosted in public/fonts and declared in globals.css under
 // fixed family names. next/font hashed its class names, and a Vercel build
@@ -194,6 +195,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-to-content">Skip to content</a>
         {children}
         <FirstTouch />
+        <StickyContact />
         <Analytics />
         <SpeedInsights />
       </body>
