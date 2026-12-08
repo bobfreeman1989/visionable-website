@@ -39,10 +39,10 @@ export default function Hero() {
       {/* Copy column. */}
       <div className="relative lg:order-1 flex flex-col justify-end px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 -mt-16 lg:mt-0 pb-10 lg:py-16">
         <h1 className="text-white">
-          <span className="block text-[clamp(3rem,7vw,6rem)] leading-[0.98] tracking-[-0.01em]">
+          <span className="block text-[clamp(3rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em]">
             We Make It <span className="text-accent">Visionable</span>
           </span>
-          <span className="block mt-5 text-[clamp(1.2rem,2vw,1.6rem)] leading-snug text-white/85 max-w-[30ch] text-balance">
+          <span className="block mt-5 font-normal text-[clamp(1.2rem,2vw,1.6rem)] leading-snug text-white/85 max-w-[30ch] text-balance">
             Bay Area outdoor living, designed and built by one team.
           </span>
         </h1>
