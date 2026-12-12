@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/sections/PageHero";
 import BeforeAfter from "@/components/BeforeAfter";
-import ContactCTA from "@/components/ContactCTA";
 import {
   PortfolioDetailsGrid,
   PortfolioFeaturedGrid,
@@ -16,6 +14,8 @@ import { caseStudies } from "@/content/case-studies";
 import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { ratingShort } from "@/content/reviews";
+import PageHeader from "@/components/sections/PageHeader";
+import { CtaImage, SectionHead } from "@/components/sections/CtaSections";
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -86,8 +86,8 @@ const breadcrumbSchema = {
 };
 
 export default function PortfolioPage() {
-  const heroPhoto = heroForService("complete-backyard-remodel");
   const detailPhotos = highResPhotos;
+  const [featured, ...others] = caseStudies;
 
   return (
     <>
@@ -100,182 +100,147 @@ export default function PortfolioPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Nav />
-      <main id="main-content" className="pt-16">
-        <PageHero
-          eyebrow="Completed projects across the Bay Area"
-          title="100+ Bay Area yards, built and photographed"
-          lede="Every photograph below is a yard we designed and built with our own crew — no stock imagery. Locations are the real ones."
-          image={{ src: heroPhoto.src, alt: heroPhoto.alt }}
-          ctaHref="#contact"
-          above={
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-sm text-green-100/80 mb-5"
-            >
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span className="text-white font-medium">Portfolio</span>
-            </nav>
+      <main id="main-content">
+        <PageHeader
+          eyebrow="Portfolio"
+          crumbs={[{ label: "Home", href: "/" }, { label: "Portfolio" }]}
+          title={
+            <>
+              Selected <em>work.</em>
+            </>
           }
-          facts={[
-            { label: "Projects built", value: "100+" },
-            { label: "Area", value: "Bay Area" },
-            { label: "Rated", value: ratingShort },
-            { label: "Built by", value: "Our own crew" },
-          ]}
+          lede={
+            <>
+              Every photograph here is a yard we designed and built with our own crew — no stock
+              imagery, and the locations are the real ones.
+              <span className="mt-4 block text-[13px] tracking-[0.04em]">100+ projects · {ratingShort}</span>
+            </>
+          }
         />
 
-        {/* Editorial context: gives both homeowners and crawlers clear narrative
-            grounding for the gallery below. */}
-        <section className="py-12 md:py-14 bg-surface border-b border-stone-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] items-start">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-3">
-                  Design-build archive
-                </p>
-                <h2 className="text-3xl md:text-4xl text-stone-900 leading-[1.15]">
-                  How these yards came together
-                </h2>
+        {featured && (
+          <section className="container-x pb-20 lg:pb-32">
+            <Link href={`/portfolio/${featured.slug}`} className="group flex flex-col gap-10 lg:flex-row lg:gap-16">
+              <div className="relative aspect-[4/3] overflow-hidden bg-sand lg:aspect-auto lg:min-h-[680px] lg:basis-[64%]">
+                <Image
+                  src={featured.heroImage.src}
+                  alt={featured.heroImage.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 64vw"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                />
               </div>
-              <div className="space-y-4 text-stone-600 leading-relaxed max-w-2xl">
-                <p>
-                  Every project in this portfolio started the same way: a free site walk in the
-                  South Bay or Peninsula, followed by a 3D design phase so the homeowner could see
-                  the patios, grade changes, shade structures and evening lighting before a single
-                  shovel hit the ground.
-                </p>
-                <p>
-                  Because our own crew builds the work under California C-27 license #1101860 —
-                  and holds Techo-Pro paving and NDS drainage certifications — the base prep,
-                  drainage slopes and finish stonework match what was drawn. Browse completed
-                  hardscaping, outdoor living rooms and low-maintenance planting builds below,
-                  then compare full before-and-after transformations from Los Altos and San Jose.
-                </p>
+              <div className="flex flex-col justify-between gap-10 lg:basis-[36%]">
+                <div>
+                  <p className="eyebrow mb-5">Featured · {featured.category}</p>
+                  <h2 className="t-h3">{featured.title}</h2>
+                  <p className="mt-6 text-[15px] leading-relaxed text-muted">{featured.summary}</p>
+                </div>
+                <div>
+                  <ul className="border-t border-ink/15 text-[15px]">
+                    {featured.craftDetails.slice(0, 3).map((d) => (
+                      <li key={d} className="border-b border-ink/15 py-3.5">
+                        {d}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="link-line mt-8">
+                    Read the case study <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </span>
+                </div>
               </div>
-            </div>
-          </div>
+            </Link>
+          </section>
+        )}
+
+        <section className="container-x pb-20 lg:pb-32">
+          <SectionHead
+            eyebrow="Case studies"
+            title={
+              <>
+                The whole story, <em>start to finish.</em>
+              </>
+            }
+            note="The brief, the material decisions and a full photo walkthrough of each build."
+          />
+          <ul className="grid gap-x-12 gap-y-16 md:grid-cols-2 lg:gap-y-24">
+            {others.map((cs, i) => (
+              <li key={cs.slug} className={i % 2 === 1 ? "md:pt-36" : ""}>
+                <Link href={`/portfolio/${cs.slug}`} className="group flex flex-col gap-4">
+                  <div className={`relative overflow-hidden bg-sand ${i % 3 === 0 ? "aspect-[4/5]" : "aspect-[5/4]"}`}>
+                    <Image
+                      src={cs.heroImage.src}
+                      alt={cs.heroImage.alt}
+                      fill
+                      quality={78}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <span className="flex justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                    <span>{String(i + 2).padStart(2, "0")}</span>
+                    <span>
+                      {cs.location} · {cs.category}
+                    </span>
+                  </span>
+                  <h3 className="font-heading text-[2rem] font-normal leading-[1.1]">{cs.shortTitle}</h3>
+                  <p className="line-clamp-3 max-w-[56ch] text-[15px] leading-relaxed text-muted">{cs.summary}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        {/* In-depth project case studies */}
-        <section className="py-14 md:py-16 bg-background border-b border-stone-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                  In-depth case studies
-                </p>
-                <h2 className="text-3xl md:text-4xl text-stone-900">
-                  Full project breakdowns
-                </h2>
-              </div>
-              <p className="text-stone-600 max-w-md text-sm sm:text-base">
-                Brief, material details, and six photographs per build.
-              </p>
-            </div>
-
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {caseStudies.map((cs) => (
-                <li
-                  key={cs.slug}
-                  className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                  />
-                  <Link href={`/portfolio/${cs.slug}`} className="block h-full">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
-                      <Image
-                        src={cs.heroImage.src}
-                        alt={cs.heroImage.alt}
-                        fill
-                        quality={78}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1.5">
-                        {cs.category} · 6 photos · Case study
-                      </p>
-                      <h3 className="text-xl text-stone-900 mb-2 group-hover:text-primary transition-colors">
-                        {cs.shortTitle}
-                      </h3>
-                      <p className="text-sm text-stone-600 line-clamp-2 mb-4">
-                        {cs.summary}
-                      </p>
-                      <div className="flex items-center justify-between pt-2 border-t border-stone-100 text-sm">
-                        <span className="inline-flex items-center gap-1 text-stone-500">
-                          <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
-                          {cs.location}
-                        </span>
-                        <span className="inline-flex items-center gap-1 font-semibold text-primary">
-                          Read case study
-                          <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <PortfolioFeaturedGrid projects={portfolioProjects} />
 
         <BeforeAfter />
 
-        {/* Detail shots — the catalogue beyond the twelve headline projects */}
+        <PortfolioFeaturedGrid projects={portfolioProjects} />
+
         <PortfolioDetailsGrid details={detailPhotos} />
 
-        {/* Cross-links: the reason this page earns its place in the site graph */}
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Browse by service</h2>
-            <p className="text-stone-600 max-w-2xl mb-8">
-              Each service page carries its own gallery, pricing context and the questions
-              homeowners ask most about that specific build.
-            </p>
-            <div className="flex flex-wrap gap-2.5 mb-12">
-              {services.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:text-primary hover:border-primary/40 transition-colors"
-                >
-                  {service.title}
-                </Link>
-              ))}
+        <section className="section-y">
+          <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <p className="eyebrow mb-5">Browse by service</p>
+              <ul className="border-t border-ink/15">
+                {services.map((service) => (
+                  <li key={service.slug} className="border-b border-ink/15">
+                    <Link href={`/services/${service.slug}`} className="group flex min-h-[44px] items-center justify-between gap-4 py-3.5">
+                      <span className="font-heading text-[1.5rem] leading-tight">{service.title}</span>
+                      <ArrowRight className="h-4 w-4 text-bronze-ink transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Browse by city</h2>
-            <p className="text-stone-600 max-w-2xl mb-8">
-              We build across Los Altos, Palo Alto, Saratoga, Los Gatos, Cupertino, Mountain View, Sunnyvale, San Jose, San Carlos, Fremont and beyond.
-              Pick a city for local work, permitting notes and nearby builds.
-            </p>
-            <div className="flex flex-wrap gap-2.5">
-              {areas.map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/areas/${area.slug}`}
-                  className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center gap-1.5"
-                >
-                  Landscaping in {area.name}
-                  <ArrowRight className="w-3 h-3" strokeWidth={1.5} />
-                </Link>
-              ))}
+            <div>
+              <p className="eyebrow mb-5">Browse by city</p>
+              <ul className="border-t border-ink/15">
+                {areas.map((area) => (
+                  <li key={area.slug} className="border-b border-ink/15">
+                    <Link href={`/areas/${area.slug}`} className="group flex min-h-[44px] items-center justify-between gap-4 py-3.5">
+                      <span className="font-heading text-[1.5rem] leading-tight">Landscaping in {area.name}</span>
+                      <ArrowRight className="h-4 w-4 text-bronze-ink transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-
-        <ContactCTA
-          title="Start your project"
-          subtitle="Tell us about the space. The design consultation is free, and in the paid design phase you see the yard in 3D before anything is built."
+        <CtaImage
+          image={{
+            src: "/photos/services/pergola03.webp",
+            alt: "Dark louvered pergola lounge on a deck framed by turf",
+          }}
+          eyebrow="Your project"
+          title={
+            <>
+              Imagine <em>your own.</em>
+            </>
+          }
+          text="Tell us about the space. The design consultation is free, and in the paid design phase you see the yard in 3D before anything is built."
         />
       </main>
       <Footer />

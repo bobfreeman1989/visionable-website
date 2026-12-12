@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import CTABanner from "@/components/CTABanner";
+import { CtaImage } from "@/components/sections/CtaSections";
 import RelatedCards from "@/components/sections/RelatedCards";
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { getServiceBySlug } from "@/lib/services";
@@ -38,13 +38,6 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-const categoryColors: Record<string, string> = {
-  "Design Tips": "bg-primary/10 text-primary",
-  "Maintenance": "bg-primary/10 text-primary",
-  "Trends": "bg-primary/10 text-primary",
-  "Project Showcase": "bg-primary/10 text-primary",
-  "General": "bg-stone-100 text-stone-600",
-};
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr + "T00:00:00");
@@ -114,255 +107,154 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Nav />
-      <main id="main-content" className="pt-16">
-        {/* Cover: the headline sits on the photograph rather than below it, so a
-            post opens on its subject the way the rest of the site does. */}
-        <header className="relative w-full min-h-[380px] md:min-h-[460px] lg:min-h-[540px] flex items-end overflow-hidden">
-          {post.coverImage ? (
-            <Image
-              src={post.coverImage}
-              alt={post.title}
-              fill
-              className="object-cover"
-              sizes="100vw"
-              priority
-            />
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-primary to-green-900" />
-          )}
-          {/* Same two-part scrim as PageHero: a flat base for bright skies, then
-              a bottom-weighted gradient. The dense band runs to 45% because the
-              headline block — breadcrumb, meta line and h1 — is taller than a
-              single line and the meta sits well above the bottom edge. */}
-          <div className="absolute inset-0 bg-green-950/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-green-950/95 from-10% via-green-950/88 via-45% to-transparent" />
-
-          <div className="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-16 md:pb-24 pt-24">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-sm text-white/70 mb-5"
-            >
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/blog" className="hover:text-white transition-colors">
-                Blog
-              </Link>
-            </nav>
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-white">
-                {post.category}
-              </span>
-              <span className="text-sm text-white/80">{formatDate(post.date)}</span>
-              <span className="text-sm text-white/80">· {post.author}</span>
-            </div>
-            <h1 className="font-heading text-3xl md:text-5xl text-white max-w-4xl leading-[1.1]">
-              {post.title}
-            </h1>
-          </div>
+      <main id="main-content">
+        <header className="container-x pb-12 pt-12 text-center lg:pb-16 lg:pt-20">
+          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted">
+            <ol className="flex flex-wrap items-center justify-center gap-2">
+              <li><Link href="/" className="border-b border-ink/15 hover:text-text">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link href="/blog" className="border-b border-ink/15 hover:text-text">Journal</Link></li>
+              <li aria-hidden="true">/</li>
+              <li>{post.category}</li>
+            </ol>
+          </nav>
+          <h1 className="t-h1 mx-auto max-w-[20ch]">{post.title}</h1>
+          {post.excerpt && <p className="mx-auto mt-8 max-w-2xl text-[17px] leading-relaxed text-muted lg:text-lg">{post.excerpt}</p>}
+          <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.author}
+            {post.updated && post.updated > post.date && (
+              <>
+                {" · Updated "}
+                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}
+          </p>
         </header>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-4 gap-10 -mt-16 relative z-10">
-            {/* Main Content */}
-            <article className="lg:col-span-3">
-              <div className="bg-white rounded-2xl shadow-sm border border-stone-100 p-6 md:p-10">
-                {/* Author — category, date and headline now live on the cover */}
-                <div className="flex items-center gap-3 mb-8 pb-8 border-b border-stone-100">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
-                    V
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-stone-900">{post.author}</p>
-                    <p className="text-xs text-stone-600">
-                      Visionable Landscaping
-                      {post.updated && post.updated > post.date && (
-                        <>
-                          {" · Updated "}
-                          <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div
-                  className="prose prose-lg prose-green max-w-none
-                    prose-headings:font-normal prose-headings:text-stone-900
-                    prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-                    prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-                    prose-p:text-stone-600 prose-p:leading-relaxed
-                    prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-                    prose-blockquote:border-l-primary prose-blockquote:bg-primary/5 prose-blockquote:rounded-r-lg prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:not-italic prose-blockquote:text-stone-600
-                    prose-li:text-stone-600
-                    prose-strong:text-stone-800
-                    prose-img:rounded-xl prose-img:shadow-md prose-img:max-h-[70vh] prose-img:w-auto prose-img:mx-auto
-                    prose-hr:border-stone-200"
-                  dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-                />
-
-                {/* CTA */}
-                <div className="mt-12 bg-primary/5 rounded-2xl p-8 text-center border border-primary/10">
-                  <h3 className="text-xl text-stone-900 mb-2">Ready to Transform Your Yard?</h3>
-                  <p className="text-stone-600 mb-4">Schedule a free design consultation and let&apos;s bring your vision to life.</p>
-                  <a
-                    href="/contact"
-                    className="inline-flex items-center gap-2 bg-accent text-foreground px-6 py-3 rounded-lg font-semibold transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                  >
-                    Book Consultation
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              {related.length > 0 && (
-                <section
-                  aria-labelledby="mobile-related-heading"
-                  className="lg:hidden mt-8 bg-white rounded-2xl border border-stone-100 shadow-sm p-6"
-                >
-                  <p
-                    id="mobile-related-heading"
-                    className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-3"
-                  >
-                    Related reading
-                  </p>
-                  <ul className="divide-y divide-stone-200">
-                    {related.map((r) => (
-                      <li key={r.slug}>
-                        <Link
-                          href={`/blog/${r.slug}`}
-                          className="group flex items-start justify-between gap-4 py-3.5"
-                        >
-                          <span>
-                            <span className="block text-base font-medium text-stone-900 group-hover:text-primary transition-colors">
-                              {r.title}
-                            </span>
-                            <span className="block text-xs text-stone-500 mt-1">
-                              {r.category} · {formatDate(r.date)}
-                            </span>
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="text-stone-400 group-hover:text-primary transition-colors mt-0.5 shrink-0"
-                          >
-                            →
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href="/blog"
-                    className="inline-block mt-4 text-sm font-medium text-primary hover:text-primary-dark transition-colors"
-                  >
-                    ← Back to all posts
-                  </Link>
-                </section>
-              )}
-            </article>
-
-            {/* Sidebar */}
-            <aside className="hidden lg:block">
-              <div className="sticky top-24 space-y-6">
-                {/* Table of Contents */}
-                {post.headings.length > 0 && (
-                  <div className="bg-white rounded-2xl p-6 border border-stone-100 shadow-sm">
-                    <p className="font-bold text-stone-900 mb-4 text-sm uppercase tracking-wider">
-                      Table of Contents
-                    </p>
-                    <nav className="space-y-2">
-                      {post.headings.map((h) => (
-                        <a
-                          key={h.id}
-                          href={`#${h.id}`}
-                          className={`block text-sm text-stone-500 hover:text-primary transition-colors ${
-                            h.level === 3 ? "pl-4" : ""
-                          }`}
-                        >
-                          {h.text}
-                        </a>
-                      ))}
-                    </nav>
-                  </div>
-                )}
-
-                {/* Related Posts */}
-                {related.length > 0 && (
-                  <div className="bg-white rounded-2xl p-6 border border-stone-100 shadow-sm">
-                    <p className="font-bold text-stone-900 mb-4 text-sm uppercase tracking-wider">
-                      Related Posts
-                    </p>
-                    <div className="space-y-4">
-                      {related.map((r) => (
-                        <Link
-                          key={r.slug}
-                          href={`/blog/${r.slug}`}
-                          className="group block"
-                        >
-                          {r.coverImage && (
-                            <div className="relative aspect-[16/9] rounded-lg overflow-hidden mb-2">
-                              <Image
-                                src={r.coverImage}
-                                alt={r.title}
-                                fill
-                                className="object-cover group-hover:scale-105 transition-transform duration-300"
-                                sizes="300px"
-                              />
-                            </div>
-                          )}
-                          <p className="text-sm font-semibold text-stone-900 group-hover:text-primary transition-colors line-clamp-2">
-                            {r.title}
-                          </p>
-                          <p className="text-xs text-stone-600 mt-1">{formatDate(r.date)}</p>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Back to Blog */}
-                <Link
-                  href="/blog"
-                  className="block text-center text-sm font-medium text-primary hover:text-primary-dark transition-colors"
-                >
-                  ← Back to all posts
-                </Link>
-              </div>
-            </aside>
+        {post.coverImage && (
+          <div className="container-x">
+            <div className="relative aspect-[4/3] overflow-hidden bg-sand md:aspect-[16/9] lg:aspect-[21/10]">
+              <Image src={post.coverImage} alt={post.title} fill sizes="(max-width: 1312px) 100vw, 1312px" priority className="object-cover" />
+            </div>
           </div>
-        </div>
-
-        {mentionedServices.length > 0 && (
-          <RelatedCards
-            title="The services behind this article"
-            intro="Everything in this piece is work our own crew builds across the Bay Area."
-            className="bg-surface mt-16"
-            cards={mentionedServices.map((s) => {
-              const photo = heroForService(s.slug);
-              return {
-                href: `/services/${s.slug}`,
-                title: s.title,
-                blurb: s.shortDesc,
-                image: { src: photo.src, alt: photo.alt },
-              };
-            })}
-          />
         )}
 
-        <div className="mt-16">
-          <CTABanner
-            title="Ready to build the yard you keep reading about?"
-            subtitle="Free design consultation, and 3D renderings in the design phase before anything is built."
-            primaryText="Share Your Vision"
-            secondaryText="See Our Work"
-            secondaryHref="/portfolio"
-            bgImage="/photos/cta-bg.webp"
-          />
+        <div className="container-x flex flex-col gap-12 py-14 lg:flex-row lg:gap-24 lg:py-24">
+          <aside className="lg:w-64 lg:shrink-0">
+            <div className="lg:sticky lg:top-28">
+              {post.headings.length > 0 && (
+                <details className="group border-y border-ink/15 lg:border-b-0" open>
+                  <summary className="flex min-h-[48px] cursor-pointer items-center justify-between text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze-ink lg:pointer-events-none">
+                    In this article
+                    <span aria-hidden="true" className="transition-transform group-open:rotate-180 lg:hidden">⌄</span>
+                  </summary>
+                  <nav aria-label="Table of contents" className="pb-4">
+                    <ol className="text-[14px]">
+                      {post.headings
+                        .filter((h) => h.level === 2)
+                        .map((h) => (
+                          <li key={h.id} className="border-t border-ink/10">
+                            <a href={`#${h.id}`} className="block py-2.5 leading-snug text-muted hover:text-text">
+                              {h.text}
+                            </a>
+                          </li>
+                        ))}
+                    </ol>
+                  </nav>
+                </details>
+              )}
+              <Link href="/blog" className="mt-6 hidden text-[13px] text-muted underline-offset-4 hover:text-text hover:underline lg:inline-block">
+                ← All articles
+              </Link>
+            </div>
+          </aside>
+
+          <article className="min-w-0 flex-1">
+            <div
+              className="prose prose-lg max-w-[720px]
+                prose-headings:font-heading prose-headings:font-normal prose-headings:text-text
+                prose-h2:mt-14 prose-h2:mb-5 prose-h2:text-[2.1rem] prose-h2:leading-tight
+                prose-h3:mt-10 prose-h3:mb-3 prose-h3:text-[1.6rem]
+                prose-p:text-[#3E3B35] prose-p:leading-[1.75]
+                prose-a:text-bronze-ink prose-a:underline prose-a:decoration-bronze-ink/40 prose-a:underline-offset-4 hover:prose-a:decoration-bronze-ink
+                prose-blockquote:my-10 prose-blockquote:border-l-0 prose-blockquote:pl-0 prose-blockquote:font-heading prose-blockquote:text-[1.75rem] prose-blockquote:font-light prose-blockquote:not-italic prose-blockquote:leading-snug prose-blockquote:text-text
+                prose-li:text-[#3E3B35] prose-li:marker:text-bronze-ink
+                prose-strong:font-semibold prose-strong:text-text
+                prose-img:mx-auto prose-img:max-h-[70vh] prose-img:w-auto
+                prose-hr:border-ink/15"
+              dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+            />
+          </article>
         </div>
+
+        {related.length > 0 && (
+          <section className="bg-sand">
+            <div className="container-x py-20 sm:py-24">
+              <div className="mb-10 flex items-baseline justify-between gap-6">
+                <h2 className="t-h3">
+                  Keep <em>reading.</em>
+                </h2>
+                <Link href="/blog" className="link-line">
+                  All articles
+                </Link>
+              </div>
+              <ul className="grid gap-12 sm:grid-cols-3 sm:gap-8">
+                {related.map((r) => (
+                  <li key={r.slug}>
+                    <Link href={`/blog/${r.slug}`} className="group flex flex-col gap-3">
+                      {r.coverImage && (
+                        <div className="relative aspect-[4/3] overflow-hidden bg-stone2">
+                          <Image
+                            src={r.coverImage}
+                            alt={r.title}
+                            fill
+                            sizes="(max-width: 640px) 100vw, 33vw"
+                            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                          />
+                        </div>
+                      )}
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                        {r.category} · {formatDate(r.date)}
+                      </span>
+                      <span className="font-heading text-[1.5rem] leading-tight">{r.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {mentionedServices.length > 0 && (
+          <div className="pt-20 sm:pt-28">
+            <RelatedCards
+              title="The services behind this article"
+              intro="Everything in this piece is work our own crew builds across the Bay Area."
+              cards={mentionedServices.map((s) => {
+                const photo = heroForService(s.slug);
+                return {
+                  href: `/services/${s.slug}`,
+                  title: s.title,
+                  blurb: s.shortDesc,
+                  image: { src: photo.src, alt: photo.alt },
+                };
+              })}
+            />
+          </div>
+        )}
+
+        <CtaImage
+          image={{
+            src: "/photos/services/bench03.webp",
+            alt: "Curved white seat wall with built-in lights around an artificial turf lawn at dusk",
+          }}
+          title={
+            <>
+              Ready to build <em>the yard you keep reading about?</em>
+            </>
+          }
+          text="Free design consultation, and 3D renderings in the design phase before anything is built."
+        />
       </main>
       <Footer />
     </>

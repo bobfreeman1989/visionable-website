@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { services, getServiceBySlug, contactOptionForService } from "@/lib/services";
 import { areas } from "@/lib/areas";
 import { photosForService, heroForService, tagsForService } from "@/content/gallery";
@@ -15,6 +15,7 @@ import RelatedCards from "@/components/sections/RelatedCards";
 import Accordion from "@/components/sections/Accordion";
 import BeforeAfter from "@/components/BeforeAfter";
 import ContactCTA from "@/components/ContactCTA";
+import { SectionHead } from "@/components/sections/CtaSections";
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -142,29 +143,22 @@ export default function ServicePage({ params }: { params: { service: string } })
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-
-      <div className="pt-16">
+      <div>
         <PageHero
           eyebrow="Design and build, by our own crew"
           title={service.h1 ?? service.title}
           lede={service.heroText}
           image={{ src: hero.src, alt: hero.alt }}
+          caption={hero.caption}
           facts={facts}
           ctaHref="#contact"
           above={
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-sm text-white/70 mb-6"
-            >
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <Link href="/services" className="hover:text-white transition-colors">
-                Services
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="text-white font-medium">{service.title}</span>
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-ivory/70">
+              <Link href="/" className="hover:text-ivory">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/services" className="hover:text-ivory">Services</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{service.title}</span>
             </nav>
           }
         />
@@ -173,77 +167,53 @@ export default function ServicePage({ params }: { params: { service: string } })
 
         {gallery.length > 0 && (
           <PhotoGallery
+            dark
             photos={gallery}
             title={`Recent ${service.title.toLowerCase()} projects`}
             intro={`Builds from across the Bay Area where ${service.title.toLowerCase()} is part of the work.`}
             action={
-              <Link
-                href="/portfolio"
-                className="text-primary font-semibold inline-flex items-center gap-1.5 hover:underline shrink-0"
-              >
-                See the full portfolio <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              <Link href="/portfolio" className="link-line self-start text-ivory">
+                The full portfolio <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </Link>
             }
           />
         )}
 
-        <BeforeAfter tags={tagsForService(service.slug)} />
-
         {serviceCaseStudies.length > 0 && (
-          <section className="py-14 md:py-16 bg-surface border-t border-stone-200/80">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-8">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                    Case studies
-                  </p>
-                  <h2 className="text-3xl md:text-4xl text-stone-900">
-                    Featured case studies
-                  </h2>
-                </div>
-                <Link
-                  href="/portfolio"
-                  className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1.5 shrink-0"
-                >
-                  All case studies <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-              </div>
-              <ul className="grid gap-5 md:grid-cols-3">
+          <section className="section-y">
+            <div className="container-x">
+              <SectionHead
+                eyebrow="Case studies"
+                title={
+                  <>
+                    The whole story, <em>start to finish.</em>
+                  </>
+                }
+                action={
+                  <Link href="/portfolio" className="link-line self-start lg:self-end">
+                    All case studies <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </Link>
+                }
+              />
+              <ul className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                 {serviceCaseStudies.map((cs) => (
-                  <li
-                    key={cs.slug}
-                    className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                    />
-                    <Link href={`/portfolio/${cs.slug}`} className="block">
-                      <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
+                  <li key={cs.slug}>
+                    <Link href={`/portfolio/${cs.slug}`} className="group flex flex-col gap-4">
+                      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                         <Image
                           src={cs.heroImage.src}
                           alt={cs.heroImage.alt}
                           fill
                           quality={78}
                           sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                         />
                       </div>
-                      <div className="p-5">
-                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1">
-                          {cs.category} · {cs.location}
-                        </p>
-                        <h3 className="text-lg text-stone-900 mb-1.5 group-hover:text-primary transition-colors">
-                          {cs.shortTitle}
-                        </h3>
-                        <p className="text-sm text-stone-600 line-clamp-2 mb-3">
-                          {cs.summary}
-                        </p>
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                          Read case study
-                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                        </span>
-                      </div>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+                        {cs.category} · {cs.location}
+                      </span>
+                      <span className="font-heading text-[1.75rem] leading-tight">{cs.shortTitle}</span>
+                      <span className="line-clamp-3 text-[15px] leading-relaxed text-muted">{cs.summary}</span>
                     </Link>
                   </li>
                 ))}
@@ -252,52 +222,55 @@ export default function ServicePage({ params }: { params: { service: string } })
           </section>
         )}
 
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">
-              {service.title} questions, answered
-            </h2>
-            <p className="text-stone-600 mb-8">
-              The things Bay Area homeowners ask us most before starting.
-            </p>
-            <Accordion items={service.faqs} idPrefix={`svc-${service.slug}`} />
-          </div>
-        </section>
+        <BeforeAfter tags={tagsForService(service.slug)} />
 
-        <RelatedCards
-          title="Pairs well with"
-          intro="Most projects combine two or three of these. We build them as one job, on one timeline."
-          cards={related.map((s) => {
-            const photo = heroForService(s.slug, usedOnPage);
-            usedOnPage.add(photo.src);
-            return {
-              href: `/services/${s.slug}`,
-              title: s.title,
-              blurb: s.shortDesc,
-              image: { src: photo.src, alt: photo.alt },
-            };
-          })}
-        />
-
-        <section className="py-12 bg-background border-t border-stone-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-xl text-stone-900 mb-4">
-              {service.title} near you
-            </h2>
-            <div className="flex flex-wrap gap-2.5">
-              {areas.map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/areas/${area.slug}`}
-                  className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:text-primary hover:border-primary/40 transition-colors"
-                >
-                  {area.name}
-                </Link>
-              ))}
+        <section className="bg-sand">
+          <div className="container-x flex flex-col gap-12 py-20 sm:py-28 lg:flex-row lg:gap-20 lg:py-32">
+            <div className="lg:w-[34%] lg:shrink-0">
+              <p className="eyebrow mb-5">Questions</p>
+              <h2 className="t-h2">{service.title}, <em>answered.</em></h2>
+              <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
+                The things Bay Area homeowners ask us most before starting.
+              </p>
+            </div>
+            <div className="min-w-0 flex-1">
+              <Accordion items={service.faqs} idPrefix={`svc-${service.slug}`} />
             </div>
           </div>
         </section>
 
+        <div className="pt-20 sm:pt-28 lg:pt-32">
+          <RelatedCards
+            title="Pairs well with"
+            intro="Most projects combine two or three of these. We build them as one job, on one timeline."
+            cards={related.map((s) => {
+              const photo = heroForService(s.slug, usedOnPage);
+              usedOnPage.add(photo.src);
+              return {
+                href: `/services/${s.slug}`,
+                title: s.title,
+                blurb: s.shortDesc,
+                image: { src: photo.src, alt: photo.alt },
+              };
+            })}
+          />
+        </div>
+
+        <section className="container-x pb-20 sm:pb-28">
+          <div className="flex flex-col gap-6 border-t border-ink/15 pt-8 lg:flex-row lg:gap-16">
+            <p className="eyebrow lg:w-64 lg:shrink-0 lg:pt-2">{service.title} near you</p>
+            <p className="font-heading text-2xl font-light leading-[1.5] lg:text-[2rem]">
+              {areas.map((area, i) => (
+                <span key={area.slug}>
+                  <Link href={`/areas/${area.slug}`} className="hover:text-bronze-ink">
+                    {area.name}
+                  </Link>
+                  {i < areas.length - 1 && <span className="mx-3 text-ink/25" aria-hidden="true">/</span>}
+                </span>
+              ))}
+            </p>
+          </div>
+        </section>
 
         <ContactCTA
           title={`Start your ${service.title.toLowerCase()} project`}

@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, FileText, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/sections/PageHero";
 import ContactCTA from "@/components/ContactCTA";
 import { CaseStudyGallery } from "@/components/portfolio/CaseStudyGallery";
 import { caseStudies, getCaseStudyBySlug } from "@/content/case-studies";
@@ -99,6 +98,14 @@ export default function CaseStudyPage({
     ],
   };
 
+  const next = caseStudies[(caseStudies.findIndex((c) => c.slug === cs.slug) + 1) % caseStudies.length];
+  const meta = [
+    { label: "Location", value: cs.location },
+    { label: "Category", value: cs.category },
+    { label: "Design", value: "3D before build" },
+    { label: "Built by", value: "Our own crew" },
+  ];
+
   return (
     <>
       <script
@@ -109,297 +116,161 @@ export default function CaseStudyPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-
       <Nav />
-      <main id="main-content" className="pt-16">
-        <PageHero
-          eyebrow={`${cs.category} · ${cs.location}`}
-          title={cs.title}
-          lede={cs.summary}
-          image={cs.heroImage}
-          ctaHref="#contact"
-          above={
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-1.5 text-sm text-white/75 mb-5"
-            >
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <Link
-                href="/portfolio"
-                className="hover:text-white transition-colors"
-              >
-                Portfolio
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="text-white font-medium">{cs.shortTitle}</span>
-            </nav>
-          }
-          facts={[
-            { label: "Location", value: cs.location },
-            { label: "Category", value: cs.category },
-            { label: "Design", value: "3D before build" },
-            { label: "Built by", value: "Our own crew" },
-          ]}
-        />
-
-        {/* Project Brief & Specifications */}
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-              <div className="space-y-10">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                    01 · The starting point &amp; brief
-                  </p>
-                  <h2 className="text-3xl md:text-4xl text-stone-900 mb-4">
-                    What the yard needed to solve
-                  </h2>
-                  <p className="text-stone-600 text-lg leading-relaxed max-w-[68ch]">
-                    {cs.challenge}
-                  </p>
-                </div>
-
-                <div className="border-t border-stone-200 pt-10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                    02 · Design &amp; build execution
-                  </p>
-                  <h2 className="text-3xl md:text-4xl text-stone-900 mb-4">
-                    How our crew built it
-                  </h2>
-                  <p className="text-stone-600 text-lg leading-relaxed max-w-[68ch]">
-                    {cs.solution}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-stone-200 bg-surface p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <div className="flex items-start gap-3">
-                    <FileText
-                      className="w-5 h-5 text-primary shrink-0 mt-0.5"
-                      strokeWidth={1.5}
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-stone-900">
-                        Want the full planning breakdown?
-                      </p>
-                      <p className="text-sm text-stone-500">
-                        Read the companion design notes and homeowner takeaways
-                        for this build.
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    href={`/blog/${cs.relatedBlogSlug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline shrink-0"
-                  >
-                    Read design notes
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                  </Link>
-                </div>
+      <main id="main-content">
+        <header className="container-x pb-12 pt-12 lg:pb-14 lg:pt-20">
+          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li><Link href="/" className="border-b border-ink/15 hover:text-text">Home</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link href="/portfolio" className="border-b border-ink/15 hover:text-text">Portfolio</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">{cs.shortTitle}</li>
+            </ol>
+          </nav>
+          <p className="eyebrow mb-6">
+            {cs.category} · {cs.location}
+          </p>
+          <h1 className="t-h1 max-w-[18ch]">{cs.title}</h1>
+          <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-ink/15 pt-6 sm:grid-cols-4">
+            {meta.map((m) => (
+              <div key={m.label}>
+                <dt className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">{m.label}</dt>
+                <dd className="font-heading text-xl leading-snug lg:text-2xl">{m.value}</dd>
               </div>
+            ))}
+          </dl>
+        </header>
 
-              <aside className="lg:sticky lg:top-24 bg-surface rounded-2xl border border-stone-200 p-7 space-y-6">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-3">
-                    Scope included
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {cs.scopeTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-[#EDF3EE] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-primary"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+        <div className="container-x">
+          <div className="relative aspect-[4/3] overflow-hidden bg-sand md:aspect-[16/9] lg:aspect-[21/10]">
+            <Image src={cs.heroImage.src} alt={cs.heroImage.alt} fill priority sizes="(max-width: 1312px) 100vw, 1312px" className="object-cover" />
+          </div>
+        </div>
 
-                <div className="border-t border-stone-200 pt-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary mb-3">
-                    Craft &amp; material details
-                  </p>
-                  <ul className="space-y-2.5">
-                    {cs.craftDetails.map((detail) => (
-                      <li
-                        key={detail}
-                        className="flex items-start gap-2.5 text-sm text-stone-600 leading-relaxed"
-                      >
-                        <Check
-                          className="w-4 h-4 text-primary shrink-0 mt-0.5"
-                          strokeWidth={1.5}
-                        />
-                        <span>{detail}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {relatedServices.length > 0 && (
-                  <div className="border-t border-stone-200 pt-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 mb-3">
-                      Explore matching services
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {relatedServices.map((svc) => (
-                        <Link
-                          key={svc.slug}
-                          href={`/services/${svc.slug}`}
-                          className="rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 hover:border-primary hover:text-primary transition-colors"
-                        >
-                          {svc.title}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {projectArea && (
-                  <div className="border-t border-stone-200 pt-5">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-stone-500 mb-3">
-                      Project location
-                    </p>
-                    <Link
-                      href={`/areas/${projectArea.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                    >
-                      <MapPin className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-                      Landscaping in {projectArea.name}, CA
-                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    </Link>
-                  </div>
-                )}
-
-                <div className="border-t border-stone-200 pt-5">
-                  <Link
-                    href="#contact"
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary-dark text-white px-5 py-3 text-sm font-semibold transition-colors"
-                  >
-                    Plan a similar yard
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                  </Link>
-                </div>
-              </aside>
+        <section className="section-y">
+          <div className="container-x">
+            <p className="t-statement max-w-5xl">{cs.summary}</p>
+            <div className="mt-16 grid gap-12 md:grid-cols-2 lg:mt-24 lg:gap-20">
+              <div className="border-t border-ink/15 pt-7">
+                <p className="eyebrow mb-4">01 · The brief</p>
+                <h2 className="t-title mb-4">What the yard needed to solve</h2>
+                <p className="text-[16px] leading-relaxed text-muted">{cs.challenge}</p>
+              </div>
+              <div className="border-t border-ink/15 pt-7">
+                <p className="eyebrow mb-4">02 · The build</p>
+                <h2 className="t-title mb-4">How our crew built it</h2>
+                <p className="text-[16px] leading-relaxed text-muted">{cs.solution}</p>
+              </div>
             </div>
+            <Link href={`/blog/${cs.relatedBlogSlug}`} className="link-line mt-12">
+              Read the design notes for this build <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </Link>
           </div>
         </section>
 
         <CaseStudyGallery photos={cs.gallery} title={cs.shortTitle} />
 
-        <section className="py-12 bg-background border-t border-stone-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-4">
-              <h2 className="text-xl text-stone-900">
-                {projectArea
-                  ? `Built in ${projectArea.name} — serving nearby Bay Area cities`
-                  : "Bay Area cities where we build projects like this"}
+        <section className="bg-ink py-20 text-ivory sm:py-28 lg:py-32">
+          <div className="container-x flex flex-col gap-14 lg:flex-row lg:gap-20">
+            <div className="lg:w-[34%] lg:shrink-0">
+              <p className="eyebrow-dark mb-5">Craft details</p>
+              <h2 className="t-h2">
+                What sits <em>beneath the calm.</em>
               </h2>
-              <Link
-                href="/areas"
-                className="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1 shrink-0"
-              >
-                All service areas <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </Link>
+              <ul className="mt-10 flex flex-wrap gap-2">
+                {cs.scopeTags.map((tag) => (
+                  <li key={tag} className="border border-ivory/25 px-3.5 py-2 text-xs text-[#D9D3C7]">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              {orderedAreas.map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/areas/${area.slug}`}
-                  className={`rounded-full px-4 py-2 text-sm transition-colors border ${
-                    projectArea?.slug === area.slug
-                      ? "bg-primary/10 border-primary/40 text-primary font-medium"
-                      : "bg-white border-stone-200 text-stone-700 hover:text-primary hover:border-primary/40"
-                  }`}
-                >
-                  {area.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* More Case Studies */}
-        <section className="py-14 md:py-16 bg-background border-t border-stone-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-9">
-              <div>
-                <h2 className="text-3xl md:text-4xl text-stone-900 mb-2">
-                  More case studies
-                </h2>
-                <p className="text-stone-600 max-w-xl">
-                  Explore other complete builds from our design-build archive.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-5 text-sm font-semibold">
-                <Link
-                  href="/reviews"
-                  className="text-primary hover:underline inline-flex items-center gap-1"
-                >
-                  Read verified homeowner reviews
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-                <Link
-                  href="/portfolio"
-                  className="text-stone-700 hover:text-primary inline-flex items-center gap-1"
-                >
-                  All portfolio work
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-              </div>
-            </div>
-
-            <ul className="grid gap-5 md:grid-cols-3">
-              {siblings.map((item) => (
-                <li
-                  key={item.slug}
-                  className="group relative overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                  />
-                  <Link href={`/portfolio/${item.slug}`} className="block">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
-                      <Image
-                        src={item.heroImage.src}
-                        alt={item.heroImage.alt}
-                        fill
-                        quality={78}
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1.5">
-                        {item.category} ·{" "}
-                        <span className="inline-flex items-center gap-0.5">
-                          <MapPin className="w-3 h-3 inline" strokeWidth={1.5} />
-                          {item.location}
-                        </span>
-                      </p>
-                      <h3 className="text-xl text-stone-900 mb-2 group-hover:text-primary transition-colors">
-                        {item.shortTitle}
-                      </h3>
-                      <p className="text-sm text-stone-600 line-clamp-2 mb-4">
-                        {item.summary}
-                      </p>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                        Read case study
-                        <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                      </span>
-                    </div>
-                  </Link>
+            <ol className="min-w-0 flex-1 border-t border-ivory/15">
+              {cs.craftDetails.map((detail, i) => (
+                <li key={detail} className="flex gap-6 border-b border-ivory/15 py-6">
+                  <span className="font-heading text-xl text-bronze">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-heading text-[1.4rem] leading-snug sm:text-[1.75rem]">{detail}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
+        <section className="section-y">
+          <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
+            {relatedServices.length > 0 && (
+              <div>
+                <p className="eyebrow mb-5">Services in this build</p>
+                <ul className="border-t border-ink/15">
+                  {relatedServices.map((svc) => (
+                    <li key={svc.slug} className="border-b border-ink/15">
+                      <Link href={`/services/${svc.slug}`} className="group flex min-h-[44px] items-center justify-between gap-4 py-3.5">
+                        <span className="font-heading text-[1.5rem] leading-tight">{svc.title}</span>
+                        <ArrowRight className="h-4 w-4 text-bronze-ink transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div>
+              <p className="eyebrow mb-5">
+                {projectArea ? `Built in ${projectArea.name} · nearby cities` : "Where we build projects like this"}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {orderedAreas.map((area) => (
+                  <Link
+                    key={area.slug}
+                    href={`/areas/${area.slug}`}
+                    className={`inline-flex min-h-[40px] items-center border px-4 text-sm transition-colors ${
+                      projectArea?.slug === area.slug ? "border-text bg-text text-ivory" : "border-ink/20 hover:border-text"
+                    }`}
+                  >
+                    {area.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {next && next.slug !== cs.slug && (
+          <section className="container-x pb-20 sm:pb-28 lg:pb-32">
+            <Link href={`/portfolio/${next.slug}`} className="group flex flex-col gap-10 border-t border-ink/15 pt-10 lg:flex-row lg:items-center lg:gap-16">
+              <div className="lg:basis-[40%]">
+                <p className="eyebrow mb-5">Next project</p>
+                <p className="t-h3">{next.shortTitle}</p>
+                <p className="mt-5 line-clamp-3 max-w-md text-[15px] leading-relaxed text-muted">{next.summary}</p>
+                <span className="link-line mt-8">
+                  View project <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                </span>
+              </div>
+              <div className="relative aspect-[16/10] overflow-hidden bg-sand lg:basis-[60%]">
+                <Image
+                  src={next.heroImage.src}
+                  alt={next.heroImage.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                />
+              </div>
+            </Link>
+            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-2">
+              {siblings.map((item) => (
+                <Link key={item.slug} href={`/portfolio/${item.slug}`} className="text-[13px] text-muted underline-offset-4 hover:text-text hover:underline">
+                  {item.shortTitle}
+                </Link>
+              ))}
+              <Link href="/portfolio" className="text-[13px] font-semibold underline underline-offset-4">
+                All portfolio work
+              </Link>
+            </div>
+          </section>
+        )}
+
         <ContactCTA
-          title={`Picture something like ${cs.shortTitle}?`}
+          title={`Picture something like this?`}
           subtitle="Book a free on-site design consultation. In the paid design phase we model your yard in 3D before construction starts on a fixed-price contract."
           defaultService={cs.defaultContactService}
           detailsPlaceholder={`Tell us what caught your eye in ${cs.shortTitle}, plus your city and how you want to use your yard.`}

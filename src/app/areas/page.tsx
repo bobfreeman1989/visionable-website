@@ -4,11 +4,10 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import CTABanner from "@/components/CTABanner";
-import PageHero from "@/components/sections/PageHero";
 import { areas } from "@/lib/areas";
-import { photosForArea } from "@/content/gallery";
 import { ratingShort } from "@/content/reviews";
+import PageHeader from "@/components/sections/PageHeader";
+import { CtaPlain } from "@/components/sections/CtaSections";
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -49,9 +48,9 @@ const breadcrumbSchema = {
 };
 
 export default function AreasIndexPage() {
-  const allSlugs = areas.map((a) => a.slug);
-  const heroPhoto = photosForArea("saratoga", allSlugs, 1)[0];
-
+  const lead = areas.slice(0, 4);
+  const rest = areas.slice(4);
+  const losAltos = areas.find((a) => a.slug === "los-altos");
 
   return (
     <>
@@ -64,74 +63,91 @@ export default function AreasIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Nav />
-      <main id="main-content" className="pt-16">
-        <PageHero
-          eyebrow="Local landscaping service areas"
-          title="Landscaping across the Bay Area"
-          lede="Los Altos, Palo Alto, Saratoga and the cities around them. Our own crew and the same standard, wherever your yard is."
-          image={{ src: heroPhoto.src, alt: heroPhoto.alt }}
-          facts={[
-            { label: "Cities served", value: `${areas.length} and nearby` },
-            { label: "Home base", value: "Fremont, CA" },
-            { label: "Projects built", value: "100+" },
-            { label: "Rated", value: ratingShort },
-          ]}
+      <main id="main-content">
+        <PageHeader
+          eyebrow="Service areas"
+          crumbs={[{ label: "Home", href: "/" }, { label: "Service areas" }]}
+          title={
+            <>
+              Across the <em>Bay Area.</em>
+            </>
+          }
+          lede={
+            <>
+              Los Altos, Palo Alto, Saratoga and the cities around them. Our own crew and the same
+              standard, wherever your yard is.
+              <span className="mt-4 block text-[13px] tracking-[0.04em]">{ratingShort}</span>
+            </>
+          }
         />
 
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-9 grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-              <h2 className="text-3xl md:text-4xl text-stone-900">Cities we serve</h2>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {areas.map((area) => {
-                const photo = photosForArea(area.slug, allSlugs, 1)[0];
-                return (
-                  <Link
-                    key={area.slug}
-                    href={`/areas/${area.slug}`}
-                    className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
-                  >
-                    <div className="relative aspect-[16/10]">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-                      <h3 className="absolute inset-x-0 bottom-0 p-4 text-xl text-white">
-                        {area.name}, CA
-                      </h3>
-                    </div>
-                    <div className="p-5">
-                      <p className="text-xs uppercase tracking-[0.12em] text-primary font-semibold mb-2">
-                        {area.county} County
-                      </p>
-                      <p className="text-sm text-stone-600 leading-relaxed mb-4 line-clamp-3">
-                        {area.heroText}
-                      </p>
-                      <span className="text-primary font-semibold text-sm inline-flex items-center gap-1.5">
-                        View {area.name} services
-                        <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+        <section className="container-x pb-20 lg:pb-32">
+          <div className="flex flex-col gap-14 lg:flex-row lg:gap-20">
+            <ol className="min-w-0 flex-1 border-t border-ink/15">
+              {lead.map((area, i) => (
+                <li key={area.slug} className="border-b border-ink/15">
+                  <Link href={`/areas/${area.slug}`} className="group flex min-h-[44px] items-center gap-5 py-7 sm:gap-8">
+                    <span className="w-8 font-heading text-xl text-bronze-ink">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="flex-1">
+                      <span className="block font-heading text-[2.6rem] font-light leading-none sm:text-6xl lg:text-[4.75rem]">
+                        {area.name}
                       </span>
-                    </div>
+                      <span className="mt-2 block text-[13px] text-muted">{area.county} County</span>
+                    </span>
+                    <ArrowRight className="h-6 w-6 text-bronze-ink transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} />
                   </Link>
-                );
-              })}
-            </div>
+                </li>
+              ))}
+            </ol>
+            <figure className="lg:w-[36%] lg:shrink-0">
+              <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                <Image
+                  src="/photos/before-after/case-1-after-1280.webp"
+                  alt="Los Altos backyard with a white pergola lounge, composite deck and turf"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 36vw"
+                  className="object-cover object-[50%_35%]"
+                />
+              </div>
+              <figcaption className="mt-3 text-xs tracking-[0.06em] text-muted">
+                {losAltos ? `${losAltos.name} — pergola lounge and composite deck` : "Pergola lounge and composite deck"}
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        <CTABanner
-          title="Ready to talk about your yard?"
-          subtitle="Free design consultation anywhere in the Bay Area. No pressure, just a conversation."
-          primaryText="Share Your Vision"
-          secondaryText="Browse Services"
-          secondaryHref="/services"
-          bgImage="/photos/cta-bg.webp"
+        <section className="bg-sand">
+          <div className="container-x flex flex-col gap-12 py-20 sm:py-28 lg:flex-row lg:gap-20 lg:py-32">
+            <div className="lg:w-[34%] lg:shrink-0">
+              <p className="eyebrow mb-5">Also building in</p>
+              <h2 className="t-h2">
+                Nearby <em>cities.</em>
+              </h2>
+              <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
+                Each city page covers the local rules we plan around, such as tree protection,
+                setbacks and fence heights. Not listed? Call anyway.
+              </p>
+            </div>
+            <ul className="grid min-w-0 flex-1 gap-x-12 border-t border-ink/15 sm:grid-cols-2">
+              {rest.map((area) => (
+                <li key={area.slug} className="border-b border-ink/15">
+                  <Link href={`/areas/${area.slug}`} className="group flex min-h-[44px] items-baseline justify-between gap-4 py-5">
+                    <span className="font-heading text-[1.9rem] leading-tight">{area.name}</span>
+                    <span className="text-[13px] text-muted">{area.county} County</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <CtaPlain
+          title={
+            <>
+              Ready to talk <em>about your yard?</em>
+            </>
+          }
+          text="Free design consultation anywhere in the Bay Area. No pressure, just a conversation."
         />
       </main>
       <Footer />

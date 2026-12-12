@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight, ChevronRight, Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/sections/PageHero";
 import ContactCTA from "@/components/ContactCTA";
 import { ReviewsCatalog } from "@/components/reviews/ReviewsCatalog";
-import { heroForService } from "@/content/gallery";
 import { testimonialReviews } from "@/content/testimonials";
 import {
   reviewCounts,
@@ -14,6 +11,9 @@ import {
   reviewsVerifiedLabel,
   verifiedCredentials,
 } from "@/content/reviews";
+import PageHeader from "@/components/sections/PageHeader";
+import { heroForService } from "@/content/gallery";
+import { SectionHead } from "@/components/sections/CtaSections";
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -45,8 +45,6 @@ const breadcrumbSchema = {
 };
 
 export default function ReviewsPage() {
-  const heroPhoto = heroForService("complete-backyard-remodel");
-
   return (
     <>
       <script
@@ -54,154 +52,86 @@ export default function ReviewsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Nav />
-      <main id="main-content" className="pt-16">
-        <PageHero
-          eyebrow="Public reviews &amp; credentials"
-          title="Our reputation lives in public"
-          lede="Every review below is quoted word for word from Google and Yelp. Follow the direct platform links to check live totals, or verify our California C-27 license and trade certifications."
-          image={{ src: heroPhoto.src, alt: heroPhoto.alt }}
-          ctaHref="#contact"
-          above={
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-sm text-white/75 mb-5"
-            >
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="text-white font-medium">Reviews</span>
-            </nav>
+      <main id="main-content">
+        <PageHeader
+          eyebrow="Public reviews & credentials"
+          crumbs={[{ label: "Home", href: "/" }, { label: "Reviews" }]}
+          title={
+            <>
+              Our reputation <em>lives in public.</em>
+            </>
           }
-          facts={[
-            { label: "Google", value: `5.0 (${reviewCounts.google})` },
-            { label: "Yelp", value: `5.0 (${reviewCounts.yelp})` },
-            { label: "License", value: "CSLB #1101860" },
-            { label: "Counts verified", value: "Oct 23, 2026" },
-          ]}
-        />
+          lede="Every review below is quoted word for word from Google and Yelp. Follow the platform links to check live totals, or verify our California C-27 license and trade certifications."
+        >
+          <ul className="mt-16 grid gap-x-16 sm:grid-cols-2">
+            {reviewPlatforms.map((item) => (
+              <li key={item.id} className="border-t border-ink/15 py-8">
+                <a href={item.url} target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">{item.platform}</span>
+                  <span className="flex items-baseline gap-5">
+                    <span className="font-heading text-[5.5rem] font-light leading-[0.85] sm:text-[7rem]">{item.rating}</span>
+                    <span className="flex gap-0.5 text-bronze-ink" aria-label={`${item.rating} out of 5 stars`}>
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <Star key={i} className="h-4 w-4 fill-current" strokeWidth={1} aria-hidden="true" />
+                      ))}
+                    </span>
+                  </span>
+                  <span className="text-[15px] text-muted">
+                    {item.count} reviews ·{" "}
+                    <span className="inline-flex items-center gap-1 border-b border-text text-text">
+                      Verify on {item.platform} <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[13px] text-muted">
+            We keep platform totals separate rather than combining them into a number neither site
+            shows. Counts last verified {reviewsVerifiedLabel}.
+          </p>
+        </PageHeader>
 
-        {/* Public Review Ledger: clean typeset list, no third-party logo soup */}
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                Review ledger
-              </p>
-              <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">
-                Verify our ratings on the platforms themselves
-              </h2>
-              <p className="text-stone-600 max-w-2xl">
-                We keep platform totals separate rather than combining them into a single
-                number neither site shows.
-              </p>
-            </div>
-
-            <ul className="border-t border-stone-200 divide-y divide-stone-200">
-              {reviewPlatforms.map((item) => (
-                <li
-                  key={item.id}
-                  className="py-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-heading text-2xl text-stone-900">
-                        {item.platform}
-                      </span>
-                      <span
-                        className="inline-flex items-center gap-1"
-                        aria-label={`${item.rating} out of 5 stars`}
-                      >
-                        {[0, 1, 2, 3, 4].map((i) => (
-                          <Star
-                            key={i}
-                            className="w-4 h-4 fill-accent-dark text-accent-dark"
-                            strokeWidth={1}
-                            aria-hidden="true"
-                          />
-                        ))}
-                      </span>
-                      <span className="text-sm font-semibold text-stone-900">
-                        {item.rating}
-                      </span>
-                      <span className="rounded-full bg-[#EDF3EE] px-3 py-0.5 text-xs font-semibold text-primary">
-                        {item.count} reviews
-                      </span>
-                    </div>
-                    <p className="text-sm text-stone-500 mt-1">{item.note}</p>
-                  </div>
-
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline shrink-0"
-                  >
-                    Verify on {item.platform}
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <p className="mt-5 text-xs text-stone-500 leading-relaxed">
-              Every quote below is copied verbatim from Google and Yelp. Counts were last
-              verified {reviewsVerifiedLabel}; follow the links above for live platform
-              totals.
+        <section className="container-x pb-6">
+          <blockquote className="max-w-5xl border-t border-ink/15 pt-16">
+            <p className="t-h2">
+              &ldquo;There is a curved paved path in my design&hellip; Bob&rsquo;s team did it very well, and{" "}
+              <em>several of my neighbors praised it highly.</em>&rdquo;
             </p>
-          </div>
+            <footer className="mt-8 text-[13px] tracking-[0.04em] text-muted">
+              Jing M. — Backyard with curved paver path · Yelp review
+            </footer>
+          </blockquote>
         </section>
 
         <ReviewsCatalog reviews={testimonialReviews} />
 
-        {/* Verified Credentials */}
-        <section className="py-14 md:py-16 bg-background border-t border-stone-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-9">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                Credentials &amp; licensing
-              </p>
-              <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">
-                Verify our license and trade certifications
-              </h2>
-              <p className="text-stone-600 max-w-2xl">
-                Before anyone breaks ground in your yard, you can check our active license
-                and manufacturer certifications directly.
-              </p>
-            </div>
-
-            <ul className="grid gap-5 md:grid-cols-3">
+        <section className="bg-ink py-20 text-ivory sm:py-28 lg:py-32">
+          <div className="container-x">
+            <SectionHead
+              dark
+              eyebrow="Verified credentials"
+              title={
+                <>
+                  Check us, <em>don&rsquo;t just trust us.</em>
+                </>
+              }
+              note="Before anyone breaks ground in your yard, you can check our active license and manufacturer certifications directly."
+            />
+            <ul className="grid gap-12 md:grid-cols-3 md:gap-10">
               {verifiedCredentials.map((cred) => (
-                <li
-                  key={cred.title}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
-                >
-                  <div>
-                    <span
-                      aria-hidden="true"
-                      className="block h-0.5 w-full bg-primary origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
-                    />
-                    <div className="p-7">
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
-                        {cred.label}
-                      </p>
-                      <h3 className="text-2xl text-stone-900 mb-3">{cred.title}</h3>
-                      <p className="text-sm text-stone-600 leading-relaxed">
-                        {cred.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-7 pb-6">
-                    <a
-                      href={cred.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-                    >
-                      {cred.linkLabel}
-                      <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
-                    </a>
-                  </div>
+                <li key={cred.title} className="flex flex-col gap-4 border-t border-ivory/15 pt-7">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-bronze">{cred.label}</p>
+                  <h3 className="font-heading text-[2rem] font-normal leading-tight">{cred.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-body-dark">{cred.description}</p>
+                  <a
+                    href={cred.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-line mt-auto self-start text-ivory"
+                  >
+                    {cred.linkLabel} <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                  </a>
                 </li>
               ))}
             </ul>

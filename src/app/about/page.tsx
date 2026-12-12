@@ -1,16 +1,16 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { Flag, BadgeCheck, Award } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageHero from "@/components/sections/PageHero";
 import AlternatingFeatures from "@/components/sections/AlternatingFeatures";
 import PhotoGallery from "@/components/sections/PhotoGallery";
-import CTABanner from "@/components/CTABanner";
 import Testimonials from "@/components/Testimonials";
 import { highResPhotos } from "@/content/gallery";
 import { ratingShort, ratingLong } from "@/content/reviews";
+import { ArrowRight } from "lucide-react";
+import { CtaImage } from "@/components/sections/CtaSections";
 
 export const metadata: Metadata = {
   title: "About Visionable Landscaping | Bay Area's Trusted Landscape Team",
@@ -30,8 +30,8 @@ const pillars = [
       "Premium materials from trusted Bay Area suppliers",
     ],
     image: {
-      src: "/photos/before-after/case-1-after-1280.webp",
-      alt: "A finished Bay Area backyard transformed by the Visionable Landscaping crew",
+      src: "/photos/services/pergola02.webp",
+      alt: "Dark louvered pergola casting striped shadows across a paver patio",
     },
   },
   {
@@ -43,8 +43,8 @@ const pillars = [
       "Surfaces chosen for how little they ask of you",
     ],
     image: {
-      src: "/photos/before-after/case-2-after-1280.webp",
-      alt: "A completed low-maintenance landscape designed for the Bay Area climate",
+      src: "/photos/services/steppers02.webp",
+      alt: "Grid of large concrete pavers set in artificial turf under a citrus tree",
     },
   },
   {
@@ -56,16 +56,16 @@ const pillars = [
       "Written workmanship warranty",
     ],
     image: {
-      src: "/photos/before-after/case-3-after-1280.webp",
-      alt: "A finished outdoor living space built around the homeowner's vision",
+      src: "/photos/services/lighting02.webp",
+      alt: "Large-format grey paver patio with a lit stone-veneer planter wall, flagstone steps set in gravel and a river-rock border",
     },
   },
 ];
 
 const milestones = [
-  { year: "2022", label: "Visionable Landscaping LLC formed", Icon: Flag },
-  { year: "2023", label: "CSLB C-27 license issued (#1101860)", Icon: BadgeCheck },
-  { year: "2026", label: "Techo-Bloc Techo-Pro and NDS certified", Icon: Award },
+  { year: "2022", label: "Visionable Landscaping LLC formed" },
+  { year: "2023", label: "CSLB C-27 license issued (#1101860)" },
+  { year: "2026", label: "Techo-Bloc Techo-Pro and NDS certified" },
 ];
 
 const breadcrumbSchema = {
@@ -86,15 +86,13 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <Nav />
-      <main id="main-content" className="pt-16">
+      <Nav tone="dark" />
+      <main id="main-content">
         <PageHero
-          eyebrow="About Visionable Landscaping"
+          eyebrow="The studio"
           title={
             <>
-              Turning visions into
-              <br />
-              outdoor reality
+              Turning visions into <em>outdoor reality.</em>
             </>
           }
           lede={`A Fremont-based design-build team with 100+ projects built, rated ${ratingLong}. We take what you envision and make it real.`}
@@ -110,114 +108,107 @@ export default function AboutPage() {
           ]}
         />
 
-        {/* Our Story */}
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start">
-              <div className="lg:sticky lg:top-24">
-                <h2 className="text-3xl md:text-4xl text-stone-900 mb-4">Our story</h2>
-                <p className="text-stone-500">
-                  A local team that lives and works in the communities we serve.
-                </p>
-                <figure className="mt-8 max-w-xs">
-                  <Image
-                    src="/about.jpg"
-                    alt="Kun Huang, founder of Visionable Landscaping"
-                    width={797}
-                    height={977}
-                    sizes="(max-width: 1024px) 320px, 300px"
-                    className="rounded-2xl border border-stone-200 bg-stone-100"
-                  />
-                  <figcaption className="mt-3 text-sm text-stone-500">
-                    Kun Huang (Bob), founder and C-27 qualifying individual
-                  </figcaption>
-                </figure>
+        <section id="story" className="section-y scroll-mt-24">
+          <div className="container-x flex flex-col gap-14 lg:flex-row lg:gap-24">
+            <figure className="lg:w-[34%] lg:shrink-0">
+              <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+                <Image
+                  src="/about.jpg"
+                  alt="Kun Huang, founder of Visionable Landscaping"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 34vw"
+                  className="object-cover object-[50%_20%]"
+                />
               </div>
-              <div className="space-y-6 text-stone-600 text-lg leading-relaxed">
-                <p>
-                  Visionable Landscaping started with a simple idea: every homeowner deserves an
-                  outdoor space that matches their vision, built by people who genuinely care about
-                  the craft.
-                </p>
+              <figcaption className="mt-4">
+                <span id="kun-huang" className="block font-heading text-[1.75rem] leading-tight">Kun Huang (Bob)</span>
+                <span className="text-[13px] text-muted">Founder and C-27 qualifying individual</span>
+              </figcaption>
+            </figure>
+            <div className="min-w-0 flex-1">
+              <p className="eyebrow mb-6">Our story</p>
+              <h2 className="t-statement">
+                Every homeowner deserves an outdoor space that matches their vision,{" "}
+                <em>built by people who care about the craft.</em>
+              </h2>
+              <div className="mt-12 grid gap-6 text-[16px] leading-relaxed text-muted md:grid-cols-2 md:gap-x-12">
                 <p>
                   Visionable Landscaping LLC was founded in 2022 by a team bringing 15+ years of
-                  hands-on Bay Area landscaping and hardscaping experience. We&apos;ve completed
-                  more than 100 projects across the Bay Area, from full outdoor living spaces in
-                  Los Altos, Palo Alto, and Saratoga to backyard remodels in San Jose and our home
-                  base of Fremont.
+                  hands-on Bay Area landscaping and hardscaping experience. We&apos;ve completed more
+                  than 100 projects across the Bay Area, from full outdoor living spaces in Los Altos,
+                  Palo Alto, and Saratoga to backyard remodels in San Jose and our home base of Fremont.
                 </p>
                 <p>
-                  We are a Techo-Bloc certified Techo-Pro contractor and an NDS certified
-                  professional drainage contractor, so the pavers and the water management under
-                  them are built to the manufacturers&apos; own installation standards.
+                  We are a Techo-Bloc certified Techo-Pro contractor and an NDS certified professional
+                  drainage contractor, so the pavers and the water management under them are built to
+                  the manufacturers&apos; own installation standards.
                 </p>
                 <p>
-                  When you call Visionable, you&apos;re talking to the people who will actually design and build
-                  your space.
+                  When you call Visionable, you&apos;re talking to the people who will actually design
+                  and build your space.
                 </p>
                 <p>
-                  Our approach is straightforward: listen to your vision, design a space that fits
-                  how you live, build it with precision, and stand behind our work. Our own crew
-                  builds every project, and you deal with the same people from first visit to final
-                  walkthrough.
-                </p>
-                <p>
-                  <Link href="/reviews" className="font-semibold text-primary hover:underline inline-flex items-center gap-1.5">
-                    Read all verified client reviews &rarr;
-                  </Link>
+                  Our approach is straightforward: listen to your vision, design a space that fits how
+                  you live, build it with precision, and stand behind our work. Our own crew builds every
+                  project, and you deal with the same people from first visit to final walkthrough.
                 </p>
               </div>
+              <Link href="/reviews" className="link-line mt-10">
+                Read all verified client reviews <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
             </div>
           </div>
         </section>
 
-        <AlternatingFeatures
-          features={pillars}
-          title="What we stand for"
-          intro="The principles behind every project we take on."
-          className="bg-surface"
-        />
+        <div className="container-x">
+          <div className="flex items-baseline justify-between gap-6 border-t border-ink/15 pt-6">
+            <p className="eyebrow">How we work</p>
+            <p className="text-[13px] text-muted">The principles behind every project we take on.</p>
+          </div>
+        </div>
+        <AlternatingFeatures features={pillars} />
+
+        <section className="bg-moss py-20 text-ivory sm:py-28 lg:py-32">
+          <div className="container-x">
+            <p className="eyebrow-dark mb-5">Our journey</p>
+            <h2 className="t-h2 mb-14">
+              Built <em>steadily.</em>
+            </h2>
+            <ol className="grid gap-10 sm:grid-cols-3">
+              {milestones.map((m) => (
+                <li key={m.year} className="border-t border-ivory/20 pt-7">
+                  <p className="font-heading text-7xl font-light leading-none text-bronze lg:text-8xl">{m.year}</p>
+                  <p className="mt-5 font-heading text-2xl leading-snug">{m.label}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
         <PhotoGallery
           photos={gallery}
           title="Recent work"
           intro="A cross-section of what the crew has built across the Bay Area."
-          className="bg-background"
+          action={
+            <Link href="/portfolio" className="link-line self-start">
+              The full portfolio <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </Link>
+          }
         />
-
-
-        {/* Timeline */}
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-12 text-center">Our journey</h2>
-            <div className="relative">
-              <div className="absolute left-6 top-0 bottom-0 w-px bg-stone-200" aria-hidden="true" />
-              <ol className="space-y-10">
-                {milestones.map((m) => (
-                  <li key={m.label} className="relative flex items-start gap-6 pl-2">
-                    <div className="relative z-10 flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
-                      <m.Icon className="w-4 h-4" strokeWidth={1.5} />
-                    </div>
-                    <div className="pt-1.5">
-                      <p className="text-sm font-semibold text-accent-dark">{m.year}</p>
-                      <p className="text-stone-700 font-medium">{m.label}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
 
         <Testimonials />
 
-        <CTABanner
-          title="Ready to share your vision?"
-          subtitle="Free design consultation. No pressure. Just a conversation about what's possible."
-          primaryText="Share Your Vision"
-          secondaryText="See Our Work"
-          secondaryHref="/portfolio"
-          bgImage="/photos/cta-bg.webp"
+        <CtaImage
+          image={{
+            src: "/photos/portfolio/p08.webp",
+            alt: "Smooth stucco planter walls with a built-in bench and integrated lighting beside artificial turf",
+          }}
+          title={
+            <>
+              Ready to share <em>your vision?</em>
+            </>
+          }
+          text="Free design consultation. No pressure. Just a conversation about what's possible."
         />
       </main>
       <Footer />
