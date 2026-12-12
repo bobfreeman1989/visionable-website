@@ -5,6 +5,8 @@ import type { FaqItem } from "@/content/faq";
 
 interface AccordionProps {
   items: FaqItem[];
+  /** Light text for ink or moss grounds. */
+  dark?: boolean;
   /** Prefix for the generated ids so two accordions can share a page. */
   idPrefix?: string;
 }
@@ -14,23 +16,23 @@ interface AccordionProps {
  * crawlable, but visibility:hidden drops them out of the accessibility tree so
  * a screen reader follows the open/closed state rather than reading everything.
  */
-export default function Accordion({ items, idPrefix = "faq" }: AccordionProps) {
+export default function Accordion({ items, idPrefix = "faq", dark = false }: AccordionProps) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <div className="space-y-3">
+    <div className={`border-t ${dark ? "border-ivory/15" : "border-ink/15"}`}>
       {items.map((item, i) => (
-        <div key={item.q} className="border border-stone-200 rounded-xl overflow-hidden bg-white">
+        <div key={item.q} className={`border-b ${dark ? "border-ivory/15" : "border-ink/15"}`}>
           <button
-            className="w-full text-left px-6 py-5 flex items-center justify-between hover:bg-stone-50 transition-colors"
+            className="flex min-h-[44px] w-full items-center justify-between gap-6 py-6 text-left"
             onClick={() => setOpenIdx(openIdx === i ? null : i)}
             aria-expanded={openIdx === i}
             aria-controls={`${idPrefix}-panel-${i}`}
             id={`${idPrefix}-btn-${i}`}
           >
-            <span className="font-semibold text-stone-900 pr-4">{item.q}</span>
+            <span className="font-heading text-[1.4rem] leading-snug sm:text-[1.75rem]">{item.q}</span>
             <span
-              className={`text-stone-500 shrink-0 transition-transform duration-300 ${
+              className={`shrink-0 transition-transform duration-300 ${dark ? "text-bronze" : "text-bronze-ink"} ${
                 openIdx === i ? "rotate-180" : ""
               }`}
               aria-hidden="true"
@@ -47,7 +49,7 @@ export default function Accordion({ items, idPrefix = "faq" }: AccordionProps) {
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-6 pb-5 text-stone-600 leading-relaxed">
+                <div className={`max-w-[68ch] pb-7 text-[15px] leading-relaxed sm:text-base ${dark ? "text-body-dark" : "text-muted"}`}>
                   {item.a}
                   {item.source && (
                     <p className="mt-3 text-sm">
@@ -56,7 +58,7 @@ export default function Accordion({ items, idPrefix = "faq" }: AccordionProps) {
                         href={item.source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-primary underline underline-offset-2 hover:no-underline"
+                        className={`underline underline-offset-2 hover:no-underline ${dark ? "text-bronze" : "text-bronze-ink"}`}
                       >
                         {item.source.label}
                       </a>

@@ -7,38 +7,27 @@ interface ContactCTAProps {
   /** Passed through to preselect the service dropdown on service pages. */
   defaultService?: string;
   detailsPlaceholder?: string;
-  /** The contact page already lists these details above the form. */
+  /** The contact page already lists these details elsewhere. */
   showContactCards?: boolean;
 }
 
+/** The consultation form. An ink panel says what happens next and who you
+ *  will meet; the form sits beside it on ivory. */
 export default function ContactCTA({
   title = "Tell us about your yard",
-  subtitle = "Tell us what you're imagining. We'll show you what's possible.",
+  subtitle = "The on-site visit is free. We walk your property, talk through how you want to live outdoors, and take measurements.",
   defaultService,
   detailsPlaceholder,
   showContactCards = true,
 }: ContactCTAProps = {}) {
   return (
-    <section id="contact" className="py-14 bg-background scroll-mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl text-stone-900 mb-4">
-            {title}
-          </h2>
-          <p className="text-stone-500 max-w-2xl mx-auto">
-            {subtitle}
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-5 gap-10">
-          <div className="lg:col-span-3">
-            <ContactForm
-              defaultService={defaultService}
-              detailsPlaceholder={detailsPlaceholder}
-            />
+    <section id="contact" className="scroll-mt-20 border-t border-ink/10">
+      <div className="flex flex-col lg:flex-row">
+        <ContactSidebar title={title} subtitle={subtitle} showContactCards={showContactCards} />
+        <div className="min-w-0 flex-1 bg-ivory">
+          <div className="mx-auto max-w-[760px] px-5 py-14 sm:px-10 lg:px-16 lg:py-24">
+            <ContactForm defaultService={defaultService} detailsPlaceholder={detailsPlaceholder} />
           </div>
-
-          <ContactSidebar showContactCards={showContactCards} />
         </div>
       </div>
     </section>

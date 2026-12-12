@@ -1,102 +1,77 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-import {
-  contactInfo,
-  whyChooseItems,
-} from "@/content/contact";
+import { ArrowRight } from "lucide-react";
+import PhoneLink from "@/components/PhoneLink";
 
-export function ContactSidebar({ showContactCards = true }: { showContactCards?: boolean }) {
+const steps = [
+  { n: "01", title: "Free design visit", sub: "At your home · 1–2 hours" },
+  { n: "02", title: "3D design & fixed price", sub: "Paid design phase · 1–2 weeks" },
+  { n: "03", title: "Built by our own crew", sub: "Most builds · 2–6 weeks" },
+];
+
+export function ContactSidebar({
+  title,
+  subtitle,
+  showContactCards = true,
+}: {
+  title: string;
+  subtitle: string;
+  showContactCards?: boolean;
+}) {
   return (
-    <div className="lg:col-span-2 space-y-6">
-      {showContactCards && (
-        <div className="bg-surface rounded-2xl border border-stone-200 divide-y divide-stone-200/80">
-          {contactInfo.map((item) => (
-            <div key={item.title} className="flex items-start gap-3.5 px-5 py-4">
-              <item.Icon className="w-5 h-5 text-primary mt-0.5 shrink-0" strokeWidth={1.5} />
-              <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-stone-500">
-                  {item.title}
-                </p>
-                <p className="text-sm font-medium text-stone-900 mt-0.5 break-words">{item.main}</p>
-                <p className="text-xs text-stone-500 mt-0.5">{item.sub}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+    <div className="bg-ink text-ivory lg:basis-[42%] lg:shrink-0">
+      <div className="px-5 py-14 sm:px-10 lg:px-16 lg:py-24">
+        <p className="eyebrow-dark mb-5">Book a design consultation</p>
+        <h2 className="t-h2">{title}</h2>
+        <p className="mt-6 max-w-md text-[16px] leading-relaxed text-[#C9C3B7]">{subtitle}</p>
 
-      <div className="bg-surface rounded-2xl p-6 border border-stone-200">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-3">
-          Why Visionable
-        </p>
-        <ul className="space-y-2.5">
-          {whyChooseItems.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-sm text-stone-600">
-              <Check className="w-4 h-4 text-primary shrink-0 mt-0.5" strokeWidth={1.5} />
-              <span>{item}</span>
+        <ol className="mt-12 border-t border-ivory/15">
+          {steps.map((s) => (
+            <li key={s.n} className="flex gap-5 border-b border-ivory/15 py-5">
+              <span className="font-heading text-xl text-bronze">{s.n}</span>
+              <span>
+                <span className="block font-heading text-2xl leading-tight">{s.title}</span>
+                <span className="text-sm text-muted-dark">{s.sub}</span>
+              </span>
             </li>
           ))}
-        </ul>
-      </div>
+        </ol>
 
-      {!showContactCards && (
-        <div className="bg-surface rounded-2xl p-6 border border-stone-200">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-3">
-            What happens next
-          </p>
-          <ol className="space-y-3 text-sm text-stone-600">
-            <li className="flex items-start gap-3">
-              <span className="text-xs font-semibold text-primary bg-primary/10 rounded-full w-6 h-6 inline-flex items-center justify-center shrink-0 mt-0.5">
-                01
-              </span>
-              <span>We reply within 24 hours to schedule a free on-site walk at your home.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-xs font-semibold text-primary bg-primary/10 rounded-full w-6 h-6 inline-flex items-center justify-center shrink-0 mt-0.5">
-                02
-              </span>
-              <span>We measure the yard, listen to how you want to use it, and talk through budget range.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-xs font-semibold text-primary bg-primary/10 rounded-full w-6 h-6 inline-flex items-center justify-center shrink-0 mt-0.5">
-                03
-              </span>
-              <span>In the paid 3D design phase, you approve every detail before signing a fixed-price build contract.</span>
-            </li>
-          </ol>
-        </div>
-      )}
-
-      {/* Real founder presence right beside the form: answers "who is coming
-          to my backyard?" and balances the form column height. */}
-      <div className="bg-surface rounded-2xl p-6 border border-stone-200">
-        <div className="flex items-center gap-4 mb-4">
-          <div className="relative w-14 h-14 rounded-full overflow-hidden border border-stone-200 shrink-0 bg-stone-100">
-            <Image
-              src="/about.jpg"
-              alt="Kun Huang (Bob), founder of Visionable Landscaping"
-              fill
-              sizes="56px"
-              className="object-cover object-top"
-            />
+        <div className="mt-12 flex items-center gap-4">
+          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-moss">
+            <Image src="/about.jpg" alt="Kun Huang (Bob), founder of Visionable Landscaping" fill sizes="56px" className="object-cover object-top" />
           </div>
           <div>
-            <p className="font-semibold text-stone-900 text-sm">Kun Huang (Bob)</p>
-            <p className="text-xs text-stone-500">Founder · CSLB #1101860</p>
+            <p className="font-heading text-xl leading-tight">Kun Huang (Bob)</p>
+            <p className="text-xs text-muted-dark">Founder · CSLB #1101860</p>
           </div>
         </div>
-        <p className="text-sm text-stone-600 leading-relaxed mb-4">
-          When you book a site visit, you meet the design-build team that actually plans and
-          builds your yard — no sales handoff and no mystery subcontractors.
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-body-dark">
+          When you book a site visit, you meet the people who will plan and build your yard — no sales
+          handoff and no mystery subcontractors.{" "}
+          <Link href="/about" className="inline-flex items-center gap-1 text-bronze underline-offset-4 hover:underline">
+            Meet the studio <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+          </Link>
         </p>
-        <Link
-          href="/about"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-        >
-          Meet the team
-          <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-        </Link>
+
+        {showContactCards && (
+          <div className="mt-12 grid grid-cols-1 gap-6 border-t border-ivory/15 pt-8 text-sm sm:grid-cols-2">
+            <div>
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-dark">Call</p>
+              <PhoneLink location="contact_sidebar" className="font-heading text-2xl hover:text-bronze">
+                (510) 755-5616
+              </PhoneLink>
+              <p className="text-muted-dark">Mon–Fri, 7:30 AM–5 PM</p>
+            </div>
+            <div>
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-dark">Email</p>
+              <a href="mailto:info@visionablelandscaping.com" className="break-all hover:text-bronze">
+                info@visionablelandscaping.com
+              </a>
+              <p className="text-muted-dark">We reply within 24 hours</p>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -14,14 +14,6 @@ interface Post {
   featured: boolean;
 }
 
-const categoryColors: Record<string, string> = {
-  "Design Tips": "bg-primary/10 text-primary",
-  "Maintenance": "bg-primary/10 text-primary",
-  "Trends": "bg-primary/10 text-primary",
-  "Project Showcase": "bg-primary/10 text-primary",
-  "General": "bg-stone-100 text-stone-600",
-};
-
 function formatDate(dateStr: string) {
   const d = new Date(dateStr + "T00:00:00");
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -30,62 +22,25 @@ function formatDate(dateStr: string) {
 export default function BlogGrid({ posts }: { posts: Post[] }) {
   const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category)))];
   const [active, setActive] = useState("All");
-
   const featured = posts.find((p) => p.featured);
   const filtered = active === "All" ? posts : posts.filter((p) => p.category === active);
   const gridPosts = filtered.filter((p) => p.slug !== featured?.slug || active !== "All");
 
   return (
     <>
-      {/* Hero / Featured Post */}
-      {featured && active === "All" && (
-        <Link href={`/blog/${featured.slug}`} className="group block mb-12">
-          <div className="relative rounded-2xl overflow-hidden shadow-lg">
-            <div className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] relative">
-              {featured.coverImage ? (
-                <Image
-                  src={featured.coverImage}
-                  alt={featured.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 1200px"
-                />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-green-200 to-green-400" />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            </div>
-            <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
-              <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3 ${categoryColors[featured.category] || categoryColors.General}`}>
-                {featured.category}
-              </span>
-              <h2 className="text-xl md:text-4xl text-white mb-2 group-hover:text-accent transition-colors line-clamp-2">
-                {featured.title}
-              </h2>
-              <p className="text-white/80 text-sm md:text-base max-w-2xl mb-3 hidden sm:block">{featured.excerpt}</p>
-              <div className="flex items-center gap-3 text-white/60 text-sm">
-                <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white text-xs font-bold">
-                  V
-                </div>
-                <span>{featured.author}</span>
-                <span>•</span>
-                <span>{formatDate(featured.date)}</span>
-              </div>
-            </div>
-          </div>
-        </Link>
-      )}
-
-      {/* Category Filters */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div
+        role="group"
+        aria-label="Filter articles"
+        className="scrollbar-hide -mx-5 mb-12 flex gap-x-8 overflow-x-auto border-t border-ink/15 px-5 pt-4 text-[13px] font-medium tracking-[0.04em] sm:mx-0 sm:flex-wrap sm:px-0"
+      >
         {categories.map((cat) => (
           <button
             key={cat}
+            type="button"
             onClick={() => setActive(cat)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              active === cat
-                ? "bg-primary text-white"
-                : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+            aria-pressed={active === cat}
+            className={`min-h-[44px] shrink-0 border-b transition-colors ${
+              active === cat ? "border-text text-text" : "border-transparent text-muted hover:text-text"
             }`}
           >
             {cat}
@@ -93,46 +48,56 @@ export default function BlogGrid({ posts }: { posts: Post[] }) {
         ))}
       </div>
 
-      {/* Post Grid */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {gridPosts.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            className="group bg-white rounded-2xl overflow-hidden border border-stone-200 hover:shadow-lg transition-all"
-          >
-            <div className="aspect-[16/10] relative overflow-hidden">
-              {post.coverImage ? (
+      {featured && active === "All" && (
+        <Link href={`/blog/${featured.slug}`} className="group mb-20 flex flex-col bg-ink text-ivory lg:flex-row">
+          <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[560px] lg:basis-[62%]">
+            {featured.coverImage && (
+              <Image
+                src={featured.coverImage}
+                alt={featured.title}
+                fill
+                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                sizes="(max-width: 1024px) 100vw, 62vw"
+              />
+            )}
+          </div>
+          <div className="flex flex-col justify-between gap-8 p-7 sm:p-10 lg:basis-[38%] lg:p-12">
+            <div>
+              <p className="eyebrow-dark mb-5">Featured · {featured.category}</p>
+              <h2 className="font-heading text-[2.1rem] font-light leading-[1.05] lg:text-5xl">{featured.title}</h2>
+              <p className="mt-5 text-[15px] leading-relaxed text-body-dark">{featured.excerpt}</p>
+            </div>
+            <p className="text-[13px] text-muted-dark">
+              {formatDate(featured.date)} · {featured.author}
+            </p>
+          </div>
+        </Link>
+      )}
+
+      <div className="grid items-start gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        {gridPosts.map((post, i) => (
+          <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col gap-4">
+            <div className={`relative overflow-hidden bg-sand ${i % 3 === 0 ? "aspect-[4/5]" : "aspect-[4/3]"}`}>
+              {post.coverImage && (
                 <Image
                   src={post.coverImage}
                   alt={post.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-green-100 to-green-300" />
               )}
             </div>
-            <div className="p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${categoryColors[post.category] || categoryColors.General}`}>
-                  {post.category}
-                </span>
-                <span className="text-xs text-stone-500">{formatDate(post.date)}</span>
-              </div>
-              <h3 className="text-lg text-stone-900 group-hover:text-primary transition-colors mb-2 line-clamp-2">
-                {post.title}
-              </h3>
-              <p className="text-sm text-stone-500 line-clamp-2">{post.excerpt}</p>
-            </div>
+            <span className="flex justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <span>{post.category}</span>
+              <span className="font-medium normal-case tracking-normal">{formatDate(post.date)}</span>
+            </span>
+            <h3 className="font-heading text-[1.75rem] font-normal leading-[1.15]">{post.title}</h3>
+            <p className="line-clamp-3 text-[15px] leading-relaxed text-muted">{post.excerpt}</p>
           </Link>
         ))}
       </div>
-
-      {gridPosts.length === 0 && (
-        <p className="text-center text-stone-500 py-12">No posts in this category yet.</p>
-      )}
+      {gridPosts.length === 0 && <p className="py-12 text-center text-muted">No posts in this category yet.</p>}
     </>
   );
 }

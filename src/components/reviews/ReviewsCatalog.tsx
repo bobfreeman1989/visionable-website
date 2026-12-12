@@ -1,8 +1,7 @@
 "use client";
-
 import { useMemo, useState } from "react";
+import { Star } from "lucide-react";
 import type { TestimonialReview } from "@/content/testimonials";
-import { TestimonialCard } from "@/components/testimonials/TestimonialCard";
 
 type PlatformFilter = "All" | "Google" | "Yelp";
 
@@ -23,36 +22,28 @@ export function ReviewsCatalog({ reviews }: { reviews: TestimonialReview[] }) {
   const options: PlatformFilter[] = ["All", "Google", "Yelp"];
 
   return (
-    <section className="py-14 md:py-16 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-              Homeowner words
-            </p>
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">
-              Verbatim reviews, filterable by platform
+    <section className="section-y">
+      <div className="container-x">
+        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="eyebrow mb-5">Homeowner words</p>
+            <h2 className="t-h2">
+              Word <em>for word.</em>
             </h2>
-            <p className="text-stone-600 max-w-2xl">
-              Every quote below is copied verbatim from Google or Yelp, with no edits or
-              rewording. &ldquo;&hellip;&rdquo; marks a trimmed passage.
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
+              Every quote is copied verbatim from Google or Yelp, with no edits or rewording. Names
+              are shortened to first name and initial; &ldquo;&hellip;&rdquo; marks a trimmed passage.
             </p>
           </div>
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Filter reviews by platform"
-          >
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter reviews by platform">
             {options.map((opt) => (
               <button
                 key={opt}
                 type="button"
                 onClick={() => setFilter(opt)}
                 aria-pressed={filter === opt}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                  filter === opt
-                    ? "bg-primary text-white shadow-md"
-                    : "bg-white text-stone-600 border border-stone-200 hover:border-primary hover:text-primary"
+                className={`min-h-[44px] border px-5 text-sm transition-colors ${
+                  filter === opt ? "border-text bg-text text-ivory" : "border-ink/25 text-text hover:border-text"
                 }`}
               >
                 {opt} ({counts[opt]})
@@ -61,10 +52,28 @@ export function ReviewsCatalog({ reviews }: { reviews: TestimonialReview[] }) {
           </div>
         </div>
 
-        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="columns-1 gap-16 md:columns-2">
           {filtered.map((review) => (
-            <li key={`${review.name}-${review.source}`} className="h-full">
-              <TestimonialCard review={review} />
+            <li key={`${review.name}-${review.source}`} className="mb-0 break-inside-avoid border-t border-ink/15 py-10">
+              <span className="flex gap-0.5 text-bronze-ink" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="h-3.5 w-3.5 fill-current" strokeWidth={1} aria-hidden="true" />
+                ))}
+              </span>
+              <blockquote className="mt-5 font-heading text-[1.35rem] leading-[1.45] sm:text-[1.5rem]">
+                &ldquo;{review.text}&rdquo;
+              </blockquote>
+              <p className="mt-5 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[13px]">
+                <span>
+                  <span className="font-semibold">{review.name}</span>
+                  <span className="text-muted">
+                    {" "}
+                    — {review.project}
+                    {review.location ? `, ${review.location}` : ""}
+                  </span>
+                </span>
+                <span className="text-muted">{review.source}</span>
+              </p>
             </li>
           ))}
         </ul>

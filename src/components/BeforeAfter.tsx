@@ -63,26 +63,25 @@ export default function BeforeAfter({ tags }: BeforeAfterProps = {}) {
   if (!pair) return null;
 
   return (
-    <section id="before-after" className="scroll-mt-24 bg-background py-14 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 grid gap-4 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-              Before &amp; After
-            </p>
-            <h2 className="text-3xl md:text-4xl text-stone-900">
-              See the yard change before your eyes.
+    <section id="before-after" className="scroll-mt-24 bg-ink py-20 text-ivory sm:py-28 lg:py-36">
+      <div className="container-x">
+        <div className="mb-12 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <p className="eyebrow-dark mb-5">Before &amp; after</p>
+            <h2 className="t-h2">
+              Same yard, <em>new life.</em>
             </h2>
           </div>
-          <p className="text-stone-500 max-w-2xl lg:ml-auto lg:text-right">
-            Drag the slider to compare the starting point with the finished build.{shown.length > 1 && ` Switch between ${shown.length} recent projects below.`}
+          <p className="max-w-sm text-[15px] leading-relaxed text-body-dark">
+            Drag to compare the starting point with the finished build.
+            {shown.length > 1 && ` ${shown.length} recent projects.`}
           </p>
         </div>
 
         <Comparison key={pair.id} pair={pair} />
 
-        <div className="mt-6">
-          <div className={`grid gap-3 ${shown.length > 1 ? "sm:grid-cols-3" : "hidden"}`} role="tablist" aria-label="Choose a before and after project">
+        {shown.length > 1 && (
+          <div className="mt-8 grid gap-px border-t border-ivory/15 sm:grid-cols-3" role="tablist" aria-label="Choose a before and after project">
             {shown.map((p, i) => (
               <button
                 key={p.id}
@@ -97,21 +96,16 @@ export default function BeforeAfter({ tags }: BeforeAfterProps = {}) {
                 }}
                 onMouseLeave={() => clearTimeout(hoverTimer.current)}
                 aria-selected={i === activeIdx}
-                className={`rounded-xl border px-4 py-3 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                  i === activeIdx
-                    ? "border-primary bg-white ring-1 ring-primary"
-                    : "border-stone-200 bg-white text-stone-600 hover:border-primary/60"
+                className={`border-t-2 py-5 pr-4 text-left transition-colors ${
+                  i === activeIdx ? "border-bronze" : "border-transparent text-ivory/60 hover:text-ivory"
                 }`}
               >
-                <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                  Case {p.id}
-                </span>
-                <span className="mt-1 block font-semibold text-stone-900">{p.label}</span>
-                <span className="mt-1 block text-sm text-stone-500">{p.location}</span>
+                <span className="block font-heading text-[1.6rem] font-normal leading-tight">{p.label}</span>
+                <span className="mt-1 block text-[13px] text-body-dark">{p.location}</span>
               </button>
             ))}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
@@ -171,11 +165,11 @@ function Comparison({ pair }: { pair: Pair }) {
   }
 
   return (
-    <div className="relative mx-auto max-w-5xl">
+    <div className="relative">
       <div
         ref={containerRef}
         onPointerDown={onPointerDown}
-        className="relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden border border-stone-200 shadow-sm select-none touch-pan-y cursor-ew-resize bg-stone-100"
+        className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/10] overflow-hidden select-none touch-pan-y cursor-ew-resize bg-moss"
         role="group"
         aria-roledescription="Before and after comparison"
         aria-label={`Before and after: ${pair.label}`}
@@ -186,7 +180,7 @@ function Comparison({ pair }: { pair: Pair }) {
           fill
           quality={82}
           className={`object-cover ${pair.afterPosition ?? "object-center"}`}
-          sizes="(max-width: 1024px) 100vw, 1024px"
+          sizes="(max-width: 1312px) 100vw, 1312px"
           draggable={false}
         />
 
@@ -201,20 +195,20 @@ function Comparison({ pair }: { pair: Pair }) {
             fill
             quality={82}
             className="object-cover object-center"
-            sizes="(max-width: 1024px) 100vw, 1024px"
+            sizes="(max-width: 1312px) 100vw, 1312px"
             draggable={false}
           />
         </div>
 
-        <span className="absolute top-4 left-4 bg-black/60 text-white text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full">
+        <span className="absolute bottom-4 left-4 bg-ink/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory">
           {pair.beforeLabel ?? "Before"}
         </span>
-        <span className="absolute top-4 right-4 bg-primary text-white text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full">
+        <span className="absolute bottom-4 right-4 bg-ink/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory">
           After
         </span>
 
         <div
-          className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.35)] pointer-events-none"
+          className="absolute top-0 bottom-0 w-px bg-ivory pointer-events-none"
           style={{ left: `${position}%`, transform: "translateX(-50%)" }}
         />
         <button
@@ -226,19 +220,15 @@ function Comparison({ pair }: { pair: Pair }) {
           aria-valuenow={Math.round(position)}
           aria-valuetext={`${Math.round(position)} percent revealed`}
           onKeyDown={onKeyDown}
-          className="absolute top-1/2 w-10 h-10 -mt-5 -ml-5 rounded-full bg-white shadow-md border border-stone-200 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-ew-resize"
+          className="absolute top-1/2 -ml-7 -mt-7 flex h-14 w-14 cursor-ew-resize items-center justify-center rounded-full bg-ivory text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
           style={{ left: `${position}%` }}
         >
-          <ChevronsLeftRight className="w-4 h-4 text-primary" strokeWidth={2} />
+          <ChevronsLeftRight className="h-5 w-5" strokeWidth={1.5} />
         </button>
       </div>
 
-      <p className="text-center text-sm text-stone-500 mt-4">
-        <span className="font-medium text-stone-700">{pair.label}</span>
-        <span className="mx-2 text-stone-300">·</span>
-        {pair.location}
-        <span className="mx-2 text-stone-300">·</span>
-        Drag the handle, or use arrow keys.
+      <p className="mt-4 text-[13px] text-body-dark">
+        {pair.location} · Drag the handle, or use the arrow keys.
       </p>
     </div>
   );

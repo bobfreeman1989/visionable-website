@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, MapPin, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import type { Photo, PortfolioProject } from "@/content/gallery";
 
 const CATEGORIES = ["All", "Hardscaping", "Outdoor Living", "Landscaping"] as const;
@@ -30,12 +30,13 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
   );
 
   return (
-    <section className="py-14 md:py-16 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <section className="section-y">
+      <div className="container-x">
+        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Featured projects</h2>
-            <p className="text-stone-600 max-w-2xl">
+            <p className="eyebrow mb-5">Project gallery</p>
+            <h2 className="t-h2">Built, <em>and photographed.</em></h2>
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
               Completed hardscaping, outdoor living rooms, and low-maintenance landscapes. Click
               any project to view full size.
             </p>
@@ -47,10 +48,8 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
                 type="button"
                 onClick={() => setActive(cat)}
                 aria-pressed={active === cat}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                  active === cat
-                    ? "bg-primary text-white shadow-md"
-                    : "bg-white text-stone-600 border border-stone-200 hover:border-primary hover:text-primary"
+                className={`min-h-[44px] border px-5 text-sm transition-colors ${
+                  active === cat ? "border-text bg-text text-ivory" : "border-ink/25 text-text hover:border-text"
                 }`}
               >
                 {cat}
@@ -59,11 +58,11 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
           </div>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
           {filtered.map((project) => (
             <li
               key={project.id}
-              className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+              className="group"
             >
               <button
                 type="button"
@@ -76,29 +75,26 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
                   })
                 }
                 aria-label={`View larger photo: ${project.title}, ${project.location}`}
-                className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                className="block w-full cursor-zoom-in text-left"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                   <Image
                     src={project.src}
                     alt={project.alt}
                     fill
                     quality={78}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1">
-                    {project.category}
+                <div className="pt-4">
+                  <p className="mb-1.5 flex flex-wrap justify-between gap-x-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:text-[11px]">
+                    <span>{project.category}</span>
+                    <span>{project.location}</span>
                   </p>
-                  <h3 className="text-lg text-stone-900 mb-1 group-hover:text-primary transition-colors">
+                  <h3 className="font-heading text-[1.2rem] font-normal leading-tight sm:text-[1.6rem]">
                     {project.title}
                   </h3>
-                  <p className="inline-flex items-center gap-1 text-sm text-stone-500">
-                    <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    {project.location}, CA
-                  </p>
                 </div>
               </button>
             </li>
@@ -119,10 +115,10 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
   const remaining = Math.max(0, details.length - INITIAL_DETAILS);
 
   return (
-    <section className="py-14 md:py-16 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Details and finishes</h2>
-        <p className="text-stone-600 max-w-2xl mb-9">
+    <section className="bg-ink py-20 text-ivory sm:py-28 lg:py-32">
+      <div className="container-x">
+        <h2 className="t-h2">Details, <em>up close.</em></h2>
+        <p className="mb-12 mt-6 max-w-xl text-[15px] leading-relaxed text-body-dark">
           Seat walls, water features, lighting, benches and planting — the parts of a build that
           decide whether a yard reads as finished or as assembled.
         </p>
@@ -131,7 +127,7 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
           {visible.map((photo) => (
             <li
               key={photo.src}
-              className="group overflow-hidden rounded-xl border border-stone-200/80 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-md hover:border-primary/30"
+              className="group"
             >
               <button
                 type="button"
@@ -143,9 +139,9 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
                   })
                 }
                 aria-label={`View larger photo: ${photo.caption}`}
-                className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                className="block w-full cursor-zoom-in text-left"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden bg-moss">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -155,19 +151,19 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="px-3 py-2.5 text-xs text-stone-600 leading-snug">{photo.caption}</p>
+                <p className="pt-2.5 text-xs leading-snug text-muted-dark">{photo.caption}</p>
               </button>
             </li>
           ))}
         </ul>
 
         {remaining > 0 && (
-          <div className="mt-8 text-center">
+          <div className="mt-12 text-center">
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
-              className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-700 hover:border-primary hover:text-primary transition-colors"
+              className="btn-ghost"
             >
               {expanded ? "Show fewer detail photos" : `Show all ${details.length} detail photos`}
             </button>
@@ -208,11 +204,11 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
       className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8"
     >
       <div
-        className="absolute inset-0 bg-stone-950/85 backdrop-blur-sm"
+        className="absolute inset-0 bg-ink/90 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl bg-stone-900 shadow-2xl">
+      <div className="relative z-10 w-full max-w-5xl overflow-hidden bg-ink">
         <div className="relative aspect-[4/3] w-full max-h-[72vh]">
           <Image
             src={item.src}
@@ -224,17 +220,17 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
             className="object-contain"
           />
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-stone-950/90 px-5 py-4 sm:px-7">
+        <div className="flex flex-col gap-3 bg-ink px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
           <div>
-            <h3 id="portfolio-catalog-lightbox-title" className="text-white text-lg sm:text-xl">
+            <h3 id="portfolio-catalog-lightbox-title" className="font-heading text-2xl text-ivory">
               {item.title}
             </h3>
-            {item.subtitle && <p className="text-white/70 text-sm mt-0.5">{item.subtitle}</p>}
+            {item.subtitle && <p className="mt-0.5 text-sm text-ivory/70">{item.subtitle}</p>}
           </div>
           <a
-            href="#contact"
+            href="/contact"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light hover:underline shrink-0"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline"
           >
             Ask about a similar build
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -246,7 +242,7 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
         type="button"
         onClick={onClose}
         aria-label="Close photo"
-        className="fixed top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="fixed right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20"
       >
         <X className="h-5 w-5" strokeWidth={1.5} />
       </button>

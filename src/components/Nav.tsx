@@ -1,266 +1,191 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Menu, X } from "lucide-react";
 import PhoneLink from "@/components/PhoneLink";
-import { areas } from "@/lib/areas";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
-
-const areaLinks = areas.map(({ name, slug }) => ({ name, slug }));
-
-const serviceLinks = [
-  { name: "Paver Installation", slug: "paver-installation" },
-  { name: "Artificial Turf", slug: "artificial-turf" },
-  { name: "Pergola Installation", slug: "pergola-installation" },
-  { name: "Outdoor Kitchens", slug: "outdoor-kitchens" },
-  { name: "Fence & Gate Installation", slug: "fence-and-gate" },
-  { name: "Irrigation & Drainage", slug: "irrigation-drainage" },
-  { name: "Landscape Design", slug: "landscape-design" },
-  { name: "Hardscaping", slug: "hardscaping" },
-  { name: "Outdoor Lighting", slug: "outdoor-lighting" },
-  { name: "Retaining Walls", slug: "retaining-walls" },
-  { name: "Complete Backyard Remodel", slug: "complete-backyard-remodel" },
-];
 
 const links = [
-  { label: "Home", href: "/" },
-  // Real routes, not homepage anchors. The anchors sent every "portfolio" and
-  // "contact" link in the site back to / and left both pages unindexable.
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "Blog", href: "/blog" },
+  { label: "Work", href: "/portfolio" },
+  { label: "Services", href: "/services" },
+  { label: "Studio", href: "/about" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Journal", href: "/blog" },
 ];
 
-export default function Nav() {
+const leadCities = [
+  { name: "Los Altos", slug: "los-altos" },
+  { name: "Los Altos Hills", slug: "los-altos-hills" },
+  { name: "Palo Alto", slug: "palo-alto" },
+  { name: "Saratoga", slug: "saratoga" },
+];
+
+interface NavProps {
+  /** "dark" floats over a photograph and turns solid once the page scrolls;
+   *  "light" is a solid ivory bar from the start. */
+  tone?: "dark" | "light";
+}
+
+/** Fixed bar. Over a photo hero it starts transparent with the white logo and
+ *  settles into ivory once the hero is scrolled past, so the logo and links
+ *  always sit on a ground they can be read on. */
+export default function Nav({ tone = "light" }: NavProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [areasOpen, setAreasOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const onDark = tone === "dark" && !scrolled;
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-stone-100 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between py-3">
-          <a href="/" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="Visionable Landscaping" width={360} height={81} priority className="h-10 w-auto" />
-          </a>
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color] duration-300 ${
+          onDark
+            ? "bg-gradient-to-b from-ink/55 to-transparent text-ivory border-b border-transparent"
+            : "bg-ivory/95 backdrop-blur text-text border-b border-ink/10"
+        }`}
+      >
+        <nav aria-label="Main" className="container-x flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
+          <Link href="/" aria-label="Visionable Landscaping home" className="flex min-h-[44px] items-center">
+            <Image
+              src={onDark ? "/logo-white.png" : "/logo.png"}
+              alt="Visionable Landscaping"
+              width={onDark ? 520 : 360}
+              height={onDark ? 116 : 81}
+              priority
+              className="h-8 w-auto lg:h-10"
+            />
+          </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-5">
-            <a href="/" className="relative text-sm font-medium text-stone-600 hover:text-primary transition-colors">
-              Home
-            </a>
-
-            {/* Services Dropdown */}
-            <div
-              className="relative group"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOpen(false);
-              }}
-              onKeyDown={(e) => e.key === "Escape" && setServicesOpen(false)}
-            >
-              <button
-                aria-haspopup="true"
-                aria-expanded={servicesOpen}
-                onClick={() => setServicesOpen((v) => !v)}
-                className="flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-primary transition-colors"
-              >
-                Services <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </button>
-              <div className={`absolute top-full left-0 pt-2 w-56 ${servicesOpen ? "block" : "hidden"} group-hover:block`}>
-                <div className="bg-background border border-stone-200 rounded-xl shadow-lg py-2">
-                  <Link
-                    href="/services"
-                    className="block px-4 py-2 text-sm font-semibold text-stone-700 hover:text-primary hover:bg-surface transition-colors border-b border-stone-100"
-                  >
-                    All Services
-                  </Link>
-                  {serviceLinks.map((s) => (
-                    <Link
-                      key={s.slug}
-                      href={`/services/${s.slug}`}
-                      className="block px-4 py-2 text-sm text-stone-600 hover:text-primary hover:bg-surface transition-colors"
-                    >
-                      {s.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Areas Dropdown */}
-            <div
-              className="relative group"
-              onMouseEnter={() => setAreasOpen(true)}
-              onMouseLeave={() => setAreasOpen(false)}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node)) setAreasOpen(false);
-              }}
-              onKeyDown={(e) => e.key === "Escape" && setAreasOpen(false)}
-            >
-              <button
-                aria-haspopup="true"
-                aria-expanded={areasOpen}
-                onClick={() => setAreasOpen((v) => !v)}
-                className="flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-primary transition-colors"
-              >
-                Areas <ChevronDown className="w-3.5 h-3.5" strokeWidth={1.5} />
-              </button>
-              <div className={`absolute top-full left-0 pt-2 w-48 ${areasOpen ? "block" : "hidden"} group-hover:block`}>
-                <div className="bg-background border border-stone-200 rounded-xl shadow-lg py-2">
-                  <Link
-                    href="/areas"
-                    className="block px-4 py-2 text-sm font-semibold text-stone-700 hover:text-primary hover:bg-stone-50 transition-colors border-b border-stone-100"
-                  >
-                    All Areas
-                  </Link>
-                  {areaLinks.map((a) => (
-                    <Link
-                      key={a.slug}
-                      href={`/areas/${a.slug}`}
-                      className="block px-4 py-2 text-sm text-stone-600 hover:text-primary hover:bg-stone-50 transition-colors"
-                    >
-                      {a.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {links.slice(1).map((l) => (
-              <a
-                key={l.href + l.label}
-                href={l.href}
-                className="relative text-sm font-medium text-stone-600 hover:text-primary transition-colors"
-              >
-                {l.label}
-              </a>
+          <ul className="hidden items-center gap-9 text-[13px] font-medium tracking-[0.04em] lg:flex">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className={`border-b pb-1 transition-colors ${
+                    isActive(l.href)
+                      ? onDark
+                        ? "border-bronze text-bronze"
+                        : "border-bronze-ink text-bronze-ink"
+                      : `border-transparent ${onDark ? "hover:text-bronze" : "hover:text-bronze-ink"}`
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-4">
-            <PhoneLink
-              location="nav_desktop"
-              className="flex items-center gap-2 text-sm font-medium text-stone-700 hover:text-primary transition-colors"
-            >
-              <Phone className="w-4 h-4" strokeWidth={1.5} />
+          <div className="hidden items-center gap-6 text-[13px] font-medium lg:flex">
+            <PhoneLink location="nav_desktop" className="tracking-[0.04em] hover:opacity-80">
               (510) 755-5616
             </PhoneLink>
-            <a
+            <Link
               href="/contact"
-              className="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
+              className={`inline-flex min-h-[44px] items-center px-5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                onDark ? "border border-ivory/50 hover:bg-ivory/10" : "bg-text text-ivory hover:bg-black"
+              }`}
             >
-              Book Consultation
-            </a>
+              Book a consultation
+            </Link>
           </div>
 
-          {/* Mobile */}
-          <div className="flex lg:hidden items-center gap-2">
-            <PhoneLink location="nav_mobile" className="p-2 text-primary" aria-label="Call us">
-              <Phone className="w-6 h-6" strokeWidth={1.5} />
-            </PhoneLink>
-            <button className="p-2" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
-              {open ? (
-                <X className="w-6 h-6" strokeWidth={1.5} />
-              ) : (
-                <Menu className="w-6 h-6" strokeWidth={1.5} />
-              )}
+          <button
+            type="button"
+            className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center lg:hidden"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <Menu className="h-6 w-6" strokeWidth={1.5} />
+          </button>
+        </nav>
+      </header>
+
+      {tone === "light" && <div aria-hidden="true" className="h-[72px] lg:h-[84px]" />}
+
+      {open && (
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ink text-ivory lg:hidden"
+        >
+          <div className="container-x flex h-[72px] shrink-0 items-center justify-between">
+            <Link href="/" onClick={() => setOpen(false)} aria-label="Visionable Landscaping home" className="flex min-h-[44px] items-center">
+              <Image src="/logo-white.png" alt="Visionable Landscaping" width={520} height={116} className="h-8 w-auto" />
+            </Link>
+            <button
+              type="button"
+              className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+            >
+              <X className="h-6 w-6" strokeWidth={1.5} />
             </button>
           </div>
-        </div>
-      </div>
-
-      {/* Mobile menu: the list scrolls, the consultation button stays pinned
-          at the bottom of the sheet. Services and areas fold away so the
-          sheet opens on six lines, not twenty-six. */}
-      {open && (
-        <div className="lg:hidden bg-white border-t border-stone-100 shadow-lg flex flex-col max-h-[calc(100svh-4rem)]">
-          <div className="overflow-y-auto px-4 py-3">
-            {links.map((l) => (
-              <a
-                key={l.href + l.label}
-                href={l.href}
-                className="block text-sm font-medium text-stone-600 hover:text-primary py-2.5"
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
+          <ul className="container-x mt-4 border-t border-ivory/15">
+            {[...links, { label: "Contact", href: "/contact" }].map((l) => (
+              <li key={l.href} className="border-b border-ivory/15">
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-[44px] items-center justify-between py-3 font-heading text-[2.5rem] font-light leading-tight"
+                >
+                  {l.label}
+                  <ArrowRight className="h-5 w-5 text-bronze" strokeWidth={1.5} />
+                </Link>
+              </li>
             ))}
-            <Link
-              href="/reviews"
-              className="block text-sm font-medium text-stone-600 hover:text-primary py-2.5"
-              onClick={() => setOpen(false)}
-            >
-              Reviews
-            </Link>
-            <details className="group border-t border-stone-100">
-              <summary className="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-stone-600 py-2.5 [&::-webkit-details-marker]:hidden">
-                Services
-                <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" strokeWidth={1.5} />
-              </summary>
-              <div className="pb-2">
+          </ul>
+          <div className="container-x mt-8">
+            <p className="eyebrow-dark mb-3">Where we build</p>
+            <div className="flex flex-wrap gap-2">
+              {leadCities.map((c) => (
                 <Link
-                  href="/services"
-                  className="block text-sm font-semibold text-stone-700 hover:text-primary py-1.5 pl-2"
+                  key={c.slug}
+                  href={`/areas/${c.slug}`}
                   onClick={() => setOpen(false)}
+                  className="inline-flex min-h-[40px] items-center border border-ivory/25 px-4 text-sm"
                 >
-                  All Services
+                  {c.name}
                 </Link>
-                {serviceLinks.map((s) => (
-                  <Link
-                    key={s.slug}
-                    href={`/services/${s.slug}`}
-                    className="block text-sm text-stone-600 hover:text-primary py-1.5 pl-2"
-                    onClick={() => setOpen(false)}
-                  >
-                    {s.name}
-                  </Link>
-                ))}
-              </div>
-            </details>
-            <details className="group border-t border-stone-100">
-              <summary className="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-stone-600 py-2.5 [&::-webkit-details-marker]:hidden">
-                Areas We Serve
-                <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" strokeWidth={1.5} />
-              </summary>
-              <div className="pb-2">
-                <Link
-                  href="/areas"
-                  className="block text-sm font-semibold text-stone-700 hover:text-primary py-1.5 pl-2"
-                  onClick={() => setOpen(false)}
-                >
-                  All Areas
-                </Link>
-                {areaLinks.map((a) => (
-                  <Link
-                    key={a.slug}
-                    href={`/areas/${a.slug}`}
-                    className="block text-sm text-stone-600 hover:text-primary py-1.5 pl-2"
-                    onClick={() => setOpen(false)}
-                  >
-                    {a.name}
-                  </Link>
-                ))}
-              </div>
-            </details>
+              ))}
+              <Link href="/areas" onClick={() => setOpen(false)} className="inline-flex min-h-[40px] items-center px-1 text-sm underline underline-offset-4">
+                All areas
+              </Link>
+            </div>
           </div>
-          <div className="border-t border-stone-100 px-4 py-3 flex items-center gap-4">
-            <a
-              href="/contact"
-              className="flex-1 bg-primary text-white text-center px-5 py-2.5 rounded-lg text-sm font-semibold"
-              onClick={() => setOpen(false)}
-            >
-              Book Consultation
-            </a>
-            <PhoneLink location="nav_menu" className="text-sm font-medium text-stone-700">
-              (510) 755-5616
+          <div className="container-x mt-auto flex flex-col gap-2.5 pb-8 pt-10">
+            <Link href="/contact" onClick={() => setOpen(false)} className="btn-bronze w-full">
+              Book a design consultation
+            </Link>
+            <PhoneLink location="nav_menu" className="btn-ghost w-full">
+              Call (510) 755-5616
             </PhoneLink>
+            <p className="mt-2 text-center text-xs text-muted-dark">Free on-site design visit · We reply within 24 hours</p>
           </div>
         </div>
       )}
-    </nav>
+    </>
   );
 }

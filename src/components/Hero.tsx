@@ -1,97 +1,79 @@
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
+import PhoneLink from "@/components/PhoneLink";
 import { heroBadges } from "@/content/hero";
 import { ratingShort } from "@/content/reviews";
 
-/** The first screen is a Palo Alto courtyard at dusk, with the deck and path
- *  lights on. Copy sits on a warm-ink field beside the photo (below it on
- *  phones) instead of on a scrim over it, so nothing dims the lights. The one
- *  authored motion is the photo coming up from dim, like the lights turning
- *  on; everything else is still. */
+/** The first screen is a Palo Alto courtyard at dusk, deck and path lights on,
+ *  full bleed. The scrim darkens only the top (nav) and the bottom (copy), so
+ *  the lights in the middle of the frame stay untouched. The one authored
+ *  motion is the photo coming up from dim, like the lights turning on. */
 export default function Hero() {
   return (
-    <section className="relative bg-foreground text-white pt-16 lg:min-h-screen lg:grid lg:grid-cols-[minmax(0,11fr)_minmax(0,14fr)] overflow-hidden">
-      {/* Photo: right column on desktop, top band on phones. */}
-      <div className="relative h-[46svh] min-h-[300px] md:h-[52vh] lg:h-auto lg:order-2 overflow-hidden">
-        <div className="absolute inset-0 hero-drift">
-          <picture>
-            <source srcSet="/hero-dusk.webp" media="(min-width: 768px)" type="image/webp" />
-            <img
-              src="/hero-dusk-mobile.webp"
-              alt="Palo Alto courtyard at dusk: low deck with recessed lights, large stepping pavers in white gravel, and warm light from the house"
-              className="hero-lights-on h-full w-full object-cover object-[50%_42%] lg:object-[38%_60%]"
-              width={750}
-              height={1000}
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        </div>
-        {/* The photo melts into the ink field: downward on phones, leftward on
-            desktop. The far edge stays untouched. */}
-        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-foreground to-transparent lg:hidden" />
-        <div className="absolute inset-y-0 left-0 w-1/4 hidden lg:block bg-gradient-to-r from-foreground to-transparent" />
-        <p className="absolute right-4 top-4 lg:top-auto lg:bottom-6 lg:right-6 text-xs tracking-wide text-white/85 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
-          Palo Alto · Lit decking and stepping pavers
-        </p>
+    <section className="relative flex min-h-[720px] flex-col overflow-hidden bg-ink text-ivory lg:min-h-[100svh]">
+      <div className="absolute inset-0 hero-drift">
+        <picture>
+          <source srcSet="/hero-dusk.webp" media="(min-width: 768px)" type="image/webp" />
+          <img
+            src="/hero-dusk-mobile.webp"
+            alt="Palo Alto courtyard at dusk: low deck with recessed lights, large stepping pavers in white gravel, and warm light from the house"
+            className="hero-lights-on h-full w-full object-cover object-[35%_50%] md:object-[50%_60%]"
+            width={750}
+            height={1000}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
+      <div aria-hidden="true" className="absolute inset-0 bg-ink/30 sm:hidden" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(19,23,20,0.62)_0%,rgba(19,23,20,0.08)_22%,rgba(19,23,20,0.12)_45%,rgba(19,23,20,0.9)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(19,23,20,0.55)_0%,rgba(19,23,20,0.2)_45%,rgba(19,23,20,0)_70%)] md:block"
+      />
 
-      {/* Copy column. */}
-      <div className="relative lg:order-1 flex flex-col justify-end px-4 sm:px-6 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 -mt-16 lg:mt-0 pb-10 lg:py-16">
-        <h1 className="text-white">
-          <span className="block text-[clamp(3rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em]">
-            We Make It <span className="text-accent">Visionable</span>
-          </span>
-          <span className="block mt-5 font-normal text-[clamp(1.2rem,2vw,1.6rem)] leading-snug text-white/85 max-w-[30ch] text-balance">
-            Bay Area outdoor living, designed and built by one team.
-          </span>
+      <div className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-32 lg:pb-14">
+        <p className="eyebrow-dark mb-6">Outdoor living · Designed &amp; built in the Bay Area</p>
+        <h1 className="t-display max-w-[11ch]">
+          See it before <em>it&rsquo;s real.</em>
         </h1>
-
-        <p className="mt-5 text-white/75 text-base sm:text-lg leading-relaxed max-w-[46ch]">
-          See every detail in 3D before we break ground, then our own crew builds it
-          on a fixed&#8209;price contract.
-          <span className="hidden sm:inline"> Building in Los Altos, Palo Alto, Saratoga and nearby cities.</span>
-        </p>
-
-        <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
-          <a
-            href="#contact"
-            className="bg-accent text-foreground px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg text-base sm:text-lg font-semibold whitespace-nowrap transition-[transform,box-shadow] inline-flex items-center justify-center gap-2 hover:shadow-[0_20px_25px_-5px_rgba(232,150,12,0.3)] hover:-translate-y-0.5"
-          >
-            Share Your Vision
-            <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
-          </a>
-          <a
-            href="#portfolio"
-            className="hidden sm:block border border-white/30 text-white hover:bg-white/10 px-7 sm:px-8 py-3.5 sm:py-4 rounded-lg text-base sm:text-lg font-semibold whitespace-nowrap transition-colors text-center"
-          >
-            See 100+ Projects
-          </a>
-          {/* Phones skip the second button: the before/after projects are the
-              very next thing on the scroll, and dropping it keeps the rating
-              line on the first screen. */}
+        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="text-[17px] leading-relaxed text-ivory/85 lg:text-lg">
+              Gardens and outdoor rooms for Los Altos, Palo Alto, Saratoga and nearby cities. Every
+              detail drawn in 3D first, then built by our own crew on a fixed&#8209;price contract.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="btn-bronze">
+                Book a design consultation <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <Link href="/portfolio" className="btn-ghost hidden sm:inline-flex">
+                View the work
+              </Link>
+            </div>
+            <p className="mt-4 text-[13px] text-ivory/70">Free on-site design visit · We reply within 24 hours</p>
+          </div>
+          <p className="text-xs tracking-[0.06em] text-ivory/75 lg:text-right">
+            Palo Alto — lit decking and stepping pavers, at dusk
+          </p>
         </div>
-        {/* Says what the button costs and what happens next. */}
-        <p className="mt-3 text-sm text-white/70">
-          Free on-site design visit · We reply within 24 hours
-        </p>
-
-        {/* Proof, quietly: one rating line and the three credentials. */}
-        <div className="mt-6 sm:mt-8 pt-5 border-t border-white/10 flex flex-col gap-2 text-sm text-white/70">
-          <p className="flex items-center gap-2">
-            <span className="flex gap-0.5" aria-hidden="true">
+        <div className="mt-10 flex flex-col gap-2 border-t border-ivory/20 pt-5 text-xs tracking-[0.06em] text-ivory/75 sm:flex-row sm:justify-between">
+          <Link href="/reviews" className="inline-flex items-center gap-2.5 hover:text-ivory">
+            <span className="flex gap-0.5 text-bronze" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" strokeWidth={1} />
+                <Star key={i} className="h-3 w-3 fill-current" strokeWidth={1} />
               ))}
             </span>
-            <Link href="/reviews" className="hover:text-white underline-offset-4 hover:underline transition-colors">
-              {ratingShort}
-            </Link>
-          </p>
-          <p className="text-xs leading-relaxed text-white/60 text-pretty">
-            {heroBadges.map((badge) => badge.text).join(" · ")}
-          </p>
+            {ratingShort}
+          </Link>
+          <span>{heroBadges.map((b) => b.text).join(" · ")}</span>
         </div>
+        <PhoneLink location="hero" className="sr-only">
+          Call (510) 755-5616
+        </PhoneLink>
       </div>
     </section>
   );

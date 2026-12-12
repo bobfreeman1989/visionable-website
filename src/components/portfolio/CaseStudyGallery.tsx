@@ -15,27 +15,22 @@ export function CaseStudyGallery({
   const [active, setActive] = useState<CaseStudyPhoto | null>(null);
 
   return (
-    <section className="py-14 md:py-16 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-9 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <section className="pb-20 sm:pb-28 lg:pb-36">
+      <div className="container-x">
+        <div className="mb-10 flex flex-col gap-3 border-t border-ink/15 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-              Project gallery
-            </p>
-            <h2 className="text-3xl md:text-4xl text-stone-900">
-              Detail views from {title}
-            </h2>
+            <h2 className="eyebrow">Detail views · {title}</h2>
           </div>
-          <p className="text-sm text-stone-500">
+          <p className="text-[13px] text-muted">
             Click any photograph to inspect full size.
           </p>
         </div>
 
-        <ul className="grid gap-5 md:grid-cols-2">
+        <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2">
           {photos.map((photo, index) => (
             <li
               key={photo.src}
-              className={`group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30 ${
+              className={`group ${
                 index === 0 ? "md:col-span-2" : ""
               }`}
             >
@@ -43,11 +38,11 @@ export function CaseStudyGallery({
                 type="button"
                 onClick={() => setActive(photo)}
                 aria-label={`View larger photo: ${photo.caption}`}
-                className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                className="block w-full cursor-zoom-in text-left"
               >
                 <div
-                  className={`relative overflow-hidden bg-stone-100 ${
-                    index === 0 ? "aspect-[16/10]" : "aspect-[4/3]"
+                  className={`relative overflow-hidden bg-sand ${
+                    index === 0 ? "aspect-[4/3] md:aspect-[21/10]" : "aspect-[4/5]"
                   }`}
                 >
                   <Image
@@ -64,12 +59,12 @@ export function CaseStudyGallery({
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute right-3 bottom-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-stone-950/60 text-white opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute bottom-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink/60 text-ivory opacity-0 transition-opacity group-hover:opacity-100"
                   >
                     <ZoomIn className="h-4 w-4" strokeWidth={1.5} />
                   </span>
                 </div>
-                <p className="px-5 py-3.5 text-sm text-stone-600 leading-snug">
+                <p className="pt-3 text-[13px] leading-snug text-muted">
                   {photo.caption}
                 </p>
               </button>
@@ -119,11 +114,11 @@ function CaseStudyLightbox({
       className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8"
     >
       <div
-        className="absolute inset-0 bg-stone-950/85 backdrop-blur-sm"
+        className="absolute inset-0 bg-ink/90 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-5xl overflow-hidden rounded-2xl bg-stone-900 shadow-2xl">
+      <div className="relative z-10 w-full max-w-5xl overflow-hidden bg-ink">
         <div className="relative aspect-[4/3] w-full max-h-[75vh]">
           <Image
             src={photo.src}
@@ -135,14 +130,14 @@ function CaseStudyLightbox({
             className="object-contain"
           />
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-stone-950/90 px-5 py-4 sm:px-7">
-          <p id="case-study-lightbox-title" className="text-white text-base sm:text-lg">
+        <div className="flex flex-col gap-3 bg-ink px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <p id="case-study-lightbox-title" className="font-heading text-xl text-ivory">
             {photo.caption}
           </p>
           <a
             href="#contact"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light hover:underline shrink-0"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline"
           >
             Ask about a similar build
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -154,7 +149,7 @@ function CaseStudyLightbox({
         type="button"
         onClick={onClose}
         aria-label="Close photo"
-        className="fixed top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="fixed right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20"
       >
         <X className="h-5 w-5" strokeWidth={1.5} />
       </button>
