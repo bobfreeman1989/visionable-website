@@ -49,7 +49,7 @@ export default function NotFound() {
               <Link href="/portfolio" className="inline-flex min-h-[44px] items-center hover:text-ivory">See the work</Link>
               <Link href="/services" className="inline-flex min-h-[44px] items-center hover:text-ivory">Services</Link>
               <Link href="/areas" className="inline-flex min-h-[44px] items-center hover:text-ivory">Service areas</Link>
-              <Link href="/blog" className="inline-flex min-h-[44px] items-center hover:text-ivory">Journal</Link>
+              <Link href="/blog" className="inline-flex min-h-[44px] items-center hover:text-ivory">Blog</Link>
             </nav>
           </div>
         </section>

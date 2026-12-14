@@ -5,11 +5,11 @@ import { services } from "@/lib/services";
 import PhoneLink from "@/components/PhoneLink";
 
 const exploreLinks = [
-  { label: "Work", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Services", href: "/services" },
-  { label: "Studio", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Reviews", href: "/reviews" },
-  { label: "Journal", href: "/blog" },
+  { label: "Blog", href: "/blog" },
   { label: "Service areas", href: "/areas" },
   { label: "Contact", href: "/contact" },
 ];

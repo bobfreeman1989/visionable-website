@@ -113,7 +113,7 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
             <ol className="flex flex-wrap items-center justify-center gap-2">
               <li><Link href="/" className="border-b border-ink/15 hover:text-text">Home</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/blog" className="border-b border-ink/15 hover:text-text">Journal</Link></li>
+              <li><Link href="/blog" className="border-b border-ink/15 hover:text-text">Blog</Link></li>
               <li aria-hidden="true">/</li>
               <li>{post.category}</li>
             </ol>

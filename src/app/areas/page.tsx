@@ -66,7 +66,6 @@ export default function AreasIndexPage() {
       <main id="main-content">
         <PageHeader
           eyebrow="Service areas"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Service areas" }]}
           title={
             <>
               Landscaping across <em>the Bay&nbsp;Area.</em>

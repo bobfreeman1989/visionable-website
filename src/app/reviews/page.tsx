@@ -55,7 +55,6 @@ export default function ReviewsPage() {
       <main id="main-content">
         <PageHeader
           eyebrow="Public reviews & credentials"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Reviews" }]}
           title={
             <>
               Our reputation <em>lives in public.</em>

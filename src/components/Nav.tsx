@@ -7,11 +7,11 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import PhoneLink from "@/components/PhoneLink";
 
 const links = [
-  { label: "Work", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Services", href: "/services" },
-  { label: "Studio", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Reviews", href: "/reviews" },
-  { label: "Journal", href: "/blog" },
+  { label: "Blog", href: "/blog" },
 ];
 
 const leadCities = [
@@ -144,7 +144,7 @@ export default function Nav({ tone = "light" }: NavProps) {
             </button>
           </div>
           <ul className="container-x mt-4 border-t border-ivory/15">
-            {[...links, { label: "Contact", href: "/contact" }].map((l) => (
+            {[{ label: "Home", href: "/" }, ...links, { label: "Contact", href: "/contact" }].map((l) => (
               <li key={l.href} className="border-b border-ivory/15">
                 <Link
                   href={l.href}

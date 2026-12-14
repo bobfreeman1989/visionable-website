@@ -79,7 +79,6 @@ export default function ServicesIndexPage() {
       <main id="main-content">
         <PageHeader
           eyebrow="Services"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
           title={
             <>
               Design-build landscaping, <em>end to end.</em>

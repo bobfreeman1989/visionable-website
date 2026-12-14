@@ -53,8 +53,7 @@ export default function BlogIndex() {
       <Nav />
       <main id="main-content">
         <PageHeader
-          eyebrow="Journal"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Journal" }]}
+          eyebrow="Blog"
           title={
             <>
               Landscape insights for <em>Bay Area homeowners.</em>

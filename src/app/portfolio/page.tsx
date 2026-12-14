@@ -11,8 +11,6 @@ import {
 } from "@/components/portfolio/PortfolioCatalog";
 import { portfolioProjects, highResPhotos, heroForService } from "@/content/gallery";
 import { caseStudies } from "@/content/case-studies";
-import { areas } from "@/lib/areas";
-import { services } from "@/lib/services";
 import { ratingShort } from "@/content/reviews";
 import PageHeader from "@/components/sections/PageHeader";
 import { CtaImage, SectionHead } from "@/components/sections/CtaSections";
@@ -103,7 +101,6 @@ export default function PortfolioPage() {
       <main id="main-content">
         <PageHeader
           eyebrow="Portfolio"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Portfolio" }]}
           title={
             <>
               100+ Bay Area yards, <em>built&nbsp;and photographed.</em>
@@ -221,37 +218,6 @@ export default function PortfolioPage() {
         <PortfolioFeaturedGrid projects={portfolioProjects} />
 
         <PortfolioDetailsGrid details={detailPhotos} />
-
-        <section className="section-y">
-          <div className="container-x grid gap-14 lg:grid-cols-2 lg:gap-20">
-            <div>
-              <p className="eyebrow mb-5">Browse by service</p>
-              <ul className="border-t border-ink/15">
-                {services.map((service) => (
-                  <li key={service.slug} className="border-b border-ink/15">
-                    <Link href={`/services/${service.slug}`} className="group flex min-h-[44px] items-center justify-between gap-4 py-3.5">
-                      <span className="font-heading text-[1.5rem] leading-tight">{service.title}</span>
-                      <ArrowRight className="h-4 w-4 text-bronze-ink transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="eyebrow mb-5">Browse by city</p>
-              <ul className="border-t border-ink/15">
-                {areas.map((area) => (
-                  <li key={area.slug} className="border-b border-ink/15">
-                    <Link href={`/areas/${area.slug}`} className="group flex min-h-[44px] items-center justify-between gap-4 py-3.5">
-                      <span className="font-heading text-[1.5rem] leading-tight">Landscaping in {area.name}</span>
-                      <ArrowRight className="h-4 w-4 text-bronze-ink transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
 
         <CtaImage
           image={{
