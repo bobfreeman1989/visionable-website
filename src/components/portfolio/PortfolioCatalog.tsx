@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Photo, PortfolioProject } from "@/content/gallery";
 
 const CATEGORIES = ["All", "Hardscaping", "Outdoor Living", "Landscaping"] as const;
@@ -22,11 +22,21 @@ interface PortfolioCatalogProps {
 
 export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject[] }) {
   const [active, setActive] = useState<(typeof CATEGORIES)[number]>("All");
-  const [lightbox, setLightbox] = useState<LightboxItem | null>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const filtered = useMemo(
     () => (active === "All" ? projects : projects.filter((p) => p.category === active)),
     [active, projects]
+  );
+  const items = useMemo<LightboxItem[]>(
+    () =>
+      filtered.map((p) => ({
+        src: p.src,
+        alt: p.alt,
+        title: p.title,
+        subtitle: `${p.location}, CA · ${p.category}`,
+      })),
+    [filtered]
   );
 
   return (
@@ -38,7 +48,7 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
             <h2 className="t-h2">Built, <em>and photographed.</em></h2>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
               Completed hardscaping, outdoor living rooms, and low-maintenance landscapes. Click
-              any project to view full size.
+              any project to view it full size, then keep browsing from there.
             </p>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
@@ -59,21 +69,14 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
         </div>
 
         <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
-          {filtered.map((project) => (
+          {filtered.map((project, i) => (
             <li
               key={project.id}
               className="group"
             >
               <button
                 type="button"
-                onClick={() =>
-                  setLightbox({
-                    src: project.src,
-                    alt: project.alt,
-                    title: project.title,
-                    subtitle: `${project.location}, CA · ${project.category}`,
-                  })
-                }
+                onClick={() => setLightbox(i)}
                 aria-label={`View larger photo: ${project.title}, ${project.location}`}
                 className="block w-full cursor-zoom-in text-left"
               >
@@ -102,16 +105,23 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
         </ul>
       </div>
 
-      {lightbox && <SimpleLightbox item={lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox !== null && items[lightbox] && (
+        <Lightbox items={items} index={lightbox} onIndex={setLightbox} onClose={() => setLightbox(null)} />
+      )}
     </section>
   );
 }
 
 export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "details">) {
   const [expanded, setExpanded] = useState(false);
-  const [lightbox, setLightbox] = useState<LightboxItem | null>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const visible = expanded ? details : details.slice(0, INITIAL_DETAILS);
+  // The viewer walks every detail photo, including the ones still behind "Show all".
+  const items = useMemo<LightboxItem[]>(
+    () => details.map((d) => ({ src: d.src, alt: d.alt, title: d.caption })),
+    [details]
+  );
   const remaining = Math.max(0, details.length - INITIAL_DETAILS);
 
   return (
@@ -124,22 +134,16 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
         </p>
 
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {visible.map((photo) => (
+          {visible.map((photo, i) => (
             <li
               key={photo.src}
               className="group"
             >
               <button
                 type="button"
-                onClick={() =>
-                  setLightbox({
-                    src: photo.src,
-                    alt: photo.alt,
-                    title: photo.caption,
-                  })
-                }
+                onClick={() => setLightbox(i)}
                 aria-label={`View larger photo: ${photo.caption}`}
-                className="block w-full cursor-zoom-in text-left"
+                className="block w-full cursor-zoom-in"
               >
                 <div className="relative aspect-[4/5] overflow-hidden bg-moss">
                   <Image
@@ -151,7 +155,6 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="pt-2.5 text-xs leading-snug text-muted-dark">{photo.caption}</p>
               </button>
             </li>
           ))}
@@ -171,30 +174,58 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
         )}
       </div>
 
-      {lightbox && <SimpleLightbox item={lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox !== null && items[lightbox] && (
+        <Lightbox items={items} index={lightbox} onIndex={setLightbox} onClose={() => setLightbox(null)} />
+      )}
     </section>
   );
 }
 
-function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => void }) {
+function Lightbox({
+  items,
+  index,
+  onIndex,
+  onClose,
+}: {
+  items: LightboxItem[];
+  index: number;
+  onIndex: (i: number) => void;
+  onClose: () => void;
+}) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const touchX = useRef<number | null>(null);
+  const item = items[index];
+  const many = items.length > 1;
 
+  const step = useCallback(
+    (delta: number) => onIndex((index + delta + items.length) % items.length),
+    [index, items.length, onIndex]
+  );
+
+  // Lock scroll and hand focus back to the thumbnail once, not on every slide.
   useEffect(() => {
     const trigger = document.activeElement as HTMLElement | null;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
-
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
       trigger?.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+      else if (many && e.key === "ArrowRight") step(1);
+      else if (many && e.key === "ArrowLeft") step(-1);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [many, onClose, step]);
+
+  const navButton =
+    "flex h-11 w-11 items-center justify-center rounded-full bg-ink/60 text-ivory hover:bg-ink/85";
 
   return (
     <div
@@ -209,8 +240,20 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
         aria-hidden="true"
       />
       <div className="relative z-10 w-full max-w-5xl overflow-hidden bg-ink">
-        <div className="relative aspect-[4/3] w-full max-h-[72vh]">
+        <div
+          className="relative aspect-[4/3] max-h-[72vh] w-full"
+          onTouchStart={(e) => {
+            touchX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null || !many) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+          }}
+        >
           <Image
+            key={item.src}
             src={item.src}
             alt={item.alt}
             fill
@@ -219,9 +262,34 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-contain"
           />
+          {many && (
+            <>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+                className={`absolute left-3 top-1/2 -translate-y-1/2 ${navButton}`}
+              >
+                <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+                className={`absolute right-3 top-1/2 -translate-y-1/2 ${navButton}`}
+              >
+                <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+            </>
+          )}
         </div>
         <div className="flex flex-col gap-3 bg-ink px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-          <div>
+          <div aria-live="polite">
+            {many && (
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/60">
+                {index + 1} / {items.length}
+              </p>
+            )}
             <h3 id="portfolio-catalog-lightbox-title" className="font-heading text-2xl text-ivory">
               {item.title}
             </h3>
