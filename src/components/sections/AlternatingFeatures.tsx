@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { CheckCircle } from "lucide-react";
 
 export type Feature = {
   title: string;
@@ -12,62 +11,38 @@ interface AlternatingFeaturesProps {
   features: Feature[];
   title?: string;
   intro?: string;
-  className?: string;
 }
 
 /**
  * Image/text rows that flip sides down the page. Used where a service or place
  * needs explaining next to evidence of it, rather than as a wall of prose.
  */
-export default function AlternatingFeatures({
-  features,
-  title,
-  intro,
-  className = "bg-background",
-}: AlternatingFeaturesProps) {
+export default function AlternatingFeatures({ features, title, intro }: AlternatingFeaturesProps) {
   if (features.length === 0) return null;
-
   return (
-    <section className={`py-14 md:py-16 ${className}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="section-y">
+      <div className="container-x">
         {title && (
-          <div className="mb-10 max-w-2xl">
-            <h2 className="text-3xl md:text-4xl text-stone-900">{title}</h2>
-            {intro && <p className="text-stone-600 mt-3 leading-relaxed">{intro}</p>}
+          <div className="mb-14 max-w-3xl lg:mb-20">
+            <h2 className="t-h2">{title}</h2>
+            {intro && <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">{intro}</p>}
           </div>
         )}
-
-        <div className="space-y-12 lg:space-y-20">
+        <div className="flex flex-col gap-16 lg:gap-28">
           {features.map((f, i) => (
-            <div key={f.title} className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
-              <div
-                className={`relative aspect-[4/3] rounded-2xl overflow-hidden shadow-sm ${
-                  i % 2 === 1 ? "lg:order-2" : ""
-                }`}
-              >
-                <Image
-                  src={f.image.src}
-                  alt={f.image.alt}
-                  fill
-                  quality={82}
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 540px, 100vw"
-                />
+            <div key={f.title} className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-20">
+              <div className={`relative aspect-[4/3] overflow-hidden bg-sand lg:aspect-[5/4] lg:basis-[54%] ${i % 2 ? "lg:order-2" : ""}`}>
+                <Image src={f.image.src} alt={f.image.alt} fill sizes="(max-width: 1024px) 100vw, 54vw" className="object-cover" />
               </div>
-              <div className={i % 2 === 1 ? "lg:order-1" : ""}>
-                <h3 className="font-heading text-2xl md:text-3xl text-stone-900 mb-4 leading-snug">
-                  {f.title}
-                </h3>
-                <p className="text-stone-600 text-lg leading-relaxed">{f.body}</p>
+              <div className="lg:basis-[46%]">
+                <p className="mb-4 font-heading text-xl text-bronze-ink">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="t-h3">{f.title}</h3>
+                <p className="mt-6 text-[16px] leading-relaxed text-muted">{f.body}</p>
                 {f.bullets && f.bullets.length > 0 && (
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-8 border-t border-ink/15 text-[15px]">
                     {f.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5 text-stone-600">
-                        <CheckCircle
-                          className="w-5 h-5 text-primary flex-shrink-0 mt-0.5"
-                          strokeWidth={1.5}
-                        />
-                        <span>{b}</span>
+                      <li key={b} className="border-b border-ink/15 py-3.5">
+                        {b}
                       </li>
                     ))}
                   </ul>

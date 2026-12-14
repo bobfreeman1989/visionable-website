@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PhoneLink from "@/components/PhoneLink";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export type HeroFact = { label: string; value: string };
 
@@ -9,22 +9,24 @@ interface PageHeroProps {
   eyebrow: string;
   title: React.ReactNode;
   lede: string;
-  /** Project photograph behind the scrim. Sub-pages always lead with real work. */
-  image: { src: string; alt: string };
+  /** Project photograph. Sub-pages always lead with real work. */
+  image: { src: string; alt: string; position?: string };
   facts?: HeroFact[];
   /** Rendered above the eyebrow, e.g. a breadcrumb trail. */
   above?: React.ReactNode;
+  /** Short line on the photo naming what it shows. */
+  caption?: string;
   priority?: boolean;
   /** Pages that carry their own contact section pass "#contact" so the hero
-   *  CTA converts in place instead of bouncing to the homepage. */
+   *  CTA converts in place. */
   ctaHref?: string;
 }
 
 /**
- * Photo-backed hero for every sub-page. The homepage hero is its own component;
- * this one is shorter, carries a fact strip instead of a badge row, and drops
- * the scrim to a lighter mix so the project photograph stays legible — these
- * pages are where a visitor has come to look at the work.
+ * Full-bleed photo hero for sub-pages, paired with `<Nav tone="dark" />`.
+ * The scrim is darkest where the copy sits (top for the nav, bottom for the
+ * headline) and lightest through the middle, so the photograph still reads as
+ * a place rather than a colour field.
  */
 export default function PageHero({
   eyebrow,
@@ -33,64 +35,51 @@ export default function PageHero({
   image,
   facts,
   above,
+  caption,
   priority = true,
   ctaHref = "/contact",
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-primary">
-      <div className="absolute inset-0">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          priority={priority}
-          quality={82}
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-      {/* Two-part scrim. A flat base handles the worst case — bright sky or pale
-          pavers directly behind a headline, which a gradient alone leaves at
-          about 1:1 — and the left-weighted gradient on top carries the text
-          column. The right side keeps the lighter base so the photograph still
-          reads as a photograph rather than a colour field. */}
-      <div className="absolute inset-0 bg-green-950/55" />
-      <div className="absolute inset-0 bg-gradient-to-r from-green-950/90 via-green-950/75 to-transparent" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 md:pt-20 md:pb-16">
-        {above}
-        <p className="text-accent-light text-sm font-semibold uppercase tracking-[0.18em] mb-4">
-          {eyebrow}
-        </p>
-        <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-white mb-5 max-w-3xl leading-[1.08]">
-          {title}
-        </h1>
-        <p className="text-green-100 text-lg leading-relaxed max-w-2xl mb-8">{lede}</p>
-
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href={ctaHref}
-            className="bg-accent text-foreground px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2 shadow-lg transition-[transform,box-shadow] hover:shadow-xl hover:-translate-y-0.5"
-          >
-            Share Your Vision <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </Link>
-          <PhoneLink
-            location="page_hero"
-            className="border-2 border-white/30 text-white hover:bg-white/10 px-6 py-3 rounded-lg font-semibold inline-flex items-center gap-2 transition-colors"
-          >
-            <Phone className="w-4 h-4" strokeWidth={1.5} />
-            (510) 755-5616
-          </PhoneLink>
+    <section className="relative flex min-h-[640px] flex-col overflow-hidden bg-ink text-ivory lg:min-h-[86svh]">
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        priority={priority}
+        quality={82}
+        sizes="100vw"
+        className="object-cover"
+        style={{ objectPosition: image.position ?? "50% 55%" }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-ink/30 sm:hidden" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(19,23,20,0.7)_0%,rgba(19,23,20,0.25)_26%,rgba(19,23,20,0.35)_48%,rgba(19,23,20,0.92)_100%)]"
+      />
+      <div className="container-x relative flex flex-1 flex-col justify-end pb-12 pt-32 lg:pb-16">
+        {above && <div className="mb-6 [&_nav]:mb-0">{above}</div>}
+        <p className="eyebrow-dark mb-5">{eyebrow}</p>
+        <h1 className="t-h1 max-w-[14ch]">{title}</h1>
+        <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="text-[17px] leading-relaxed text-ivory/85 lg:text-lg">{lede}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href={ctaHref} className="btn-bronze">
+                Book a design consultation <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <PhoneLink location="page_hero" className="btn-ghost hidden sm:inline-flex">
+                Call (510) 755-5616
+              </PhoneLink>
+            </div>
+          </div>
+          {caption && <p className="text-xs tracking-[0.06em] text-ivory/75 lg:text-right">{caption}</p>}
         </div>
-
         {facts && facts.length > 0 && (
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-t border-white/15 pt-7 sm:grid-cols-4 max-w-3xl">
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
             {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="text-white/60 text-xs uppercase tracking-[0.14em] mb-1.5">
-                  {f.label}
-                </dt>
-                <dd className="text-white text-lg font-medium leading-snug">{f.value}</dd>
+              <div key={f.label} className="border-t border-ivory/25 pt-4">
+                <dt className="mb-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/70">{f.label}</dt>
+                <dd className="font-heading text-xl leading-snug lg:text-2xl">{f.value}</dd>
               </div>
             ))}
           </dl>

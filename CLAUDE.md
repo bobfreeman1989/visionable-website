@@ -7,7 +7,7 @@ Visionable Landscaping 的营销站，线上地址 visionablelandscaping.com。N
 | 要做的事 | 先读 |
 |---|---|
 | 写或改任何文案 | [PRODUCT.md](PRODUCT.md)（定位、买家、语气）和 `site-context.md` §7（不能写的说法） |
-| 改页面、组件、样式、动效 | [DESIGN.md](DESIGN.md)，尤其是 §5 Components、§6 Do's and Don'ts 和 Mobile 一节 |
+| 改页面、组件、样式、动效 | [DESIGN.md](DESIGN.md)，尤其是 §2 Colour 的 Bronze Rule、§5 Components、§6 Photography 和 §8 Mobile |
 | SEO | `site-context.md`（竞品、赚钱页面、数据来源） |
 
 `site-context.md` 是本机文件，只在主目录 `~/Projects/visionable-website/` 下，不进仓库。worktree 里没有它，到主目录去读。

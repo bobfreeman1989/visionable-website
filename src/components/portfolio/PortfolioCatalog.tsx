@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, MapPin, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import type { Photo, PortfolioProject } from "@/content/gallery";
 
 const CATEGORIES = ["All", "Hardscaping", "Outdoor Living", "Landscaping"] as const;
@@ -22,22 +22,33 @@ interface PortfolioCatalogProps {
 
 export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject[] }) {
   const [active, setActive] = useState<(typeof CATEGORIES)[number]>("All");
-  const [lightbox, setLightbox] = useState<LightboxItem | null>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const filtered = useMemo(
     () => (active === "All" ? projects : projects.filter((p) => p.category === active)),
     [active, projects]
   );
+  const items = useMemo<LightboxItem[]>(
+    () =>
+      filtered.map((p) => ({
+        src: p.src,
+        alt: p.alt,
+        title: p.title,
+        subtitle: `${p.location}, CA · ${p.category}`,
+      })),
+    [filtered]
+  );
 
   return (
-    <section className="py-14 md:py-16 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <section className="section-y">
+      <div className="container-x">
+        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Featured projects</h2>
-            <p className="text-stone-600 max-w-2xl">
+            <p className="eyebrow mb-5">Project gallery</p>
+            <h2 className="t-h2">Built, <em>and photographed.</em></h2>
+            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted">
               Completed hardscaping, outdoor living rooms, and low-maintenance landscapes. Click
-              any project to view full size.
+              any project to view it full size, then keep browsing from there.
             </p>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
@@ -47,10 +58,8 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
                 type="button"
                 onClick={() => setActive(cat)}
                 aria-pressed={active === cat}
-                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-colors ${
-                  active === cat
-                    ? "bg-primary text-white shadow-md"
-                    : "bg-white text-stone-600 border border-stone-200 hover:border-primary hover:text-primary"
+                className={`min-h-[44px] border px-5 text-sm transition-colors ${
+                  active === cat ? "border-text bg-text text-ivory" : "border-ink/25 text-text hover:border-text"
                 }`}
               >
                 {cat}
@@ -59,46 +68,36 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
           </div>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => (
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
+          {filtered.map((project, i) => (
             <li
               key={project.id}
-              className="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-1 hover:shadow-lg hover:border-primary/30"
+              className="group"
             >
               <button
                 type="button"
-                onClick={() =>
-                  setLightbox({
-                    src: project.src,
-                    alt: project.alt,
-                    title: project.title,
-                    subtitle: `${project.location}, CA · ${project.category}`,
-                  })
-                }
+                onClick={() => setLightbox(i)}
                 aria-label={`View larger photo: ${project.title}, ${project.location}`}
-                className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                className="block w-full cursor-zoom-in text-left"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden bg-sand">
                   <Image
                     src={project.src}
                     alt={project.alt}
                     fill
                     quality={78}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary mb-1">
-                    {project.category}
+                <div className="pt-4">
+                  <p className="mb-1.5 flex flex-wrap justify-between gap-x-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:text-[11px]">
+                    <span>{project.category}</span>
+                    <span>{project.location}</span>
                   </p>
-                  <h3 className="text-lg text-stone-900 mb-1 group-hover:text-primary transition-colors">
+                  <h3 className="font-heading text-[1.2rem] font-normal leading-tight sm:text-[1.6rem]">
                     {project.title}
                   </h3>
-                  <p className="inline-flex items-center gap-1 text-sm text-stone-500">
-                    <MapPin className="w-3.5 h-3.5" strokeWidth={1.5} />
-                    {project.location}, CA
-                  </p>
                 </div>
               </button>
             </li>
@@ -106,46 +105,47 @@ export function PortfolioFeaturedGrid({ projects }: { projects: PortfolioProject
         </ul>
       </div>
 
-      {lightbox && <SimpleLightbox item={lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox !== null && items[lightbox] && (
+        <Lightbox items={items} index={lightbox} onIndex={setLightbox} onClose={() => setLightbox(null)} />
+      )}
     </section>
   );
 }
 
 export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "details">) {
   const [expanded, setExpanded] = useState(false);
-  const [lightbox, setLightbox] = useState<LightboxItem | null>(null);
+  const [lightbox, setLightbox] = useState<number | null>(null);
 
   const visible = expanded ? details : details.slice(0, INITIAL_DETAILS);
+  // The viewer walks every detail photo, including the ones still behind "Show all".
+  const items = useMemo<LightboxItem[]>(
+    () => details.map((d) => ({ src: d.src, alt: d.alt, title: d.caption })),
+    [details]
+  );
   const remaining = Math.max(0, details.length - INITIAL_DETAILS);
 
   return (
-    <section className="py-14 md:py-16 bg-surface">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Details and finishes</h2>
-        <p className="text-stone-600 max-w-2xl mb-9">
+    <section className="bg-ink py-20 text-ivory sm:py-28 lg:py-32">
+      <div className="container-x">
+        <h2 className="t-h2">Details, <em>up close.</em></h2>
+        <p className="mb-12 mt-6 max-w-xl text-[15px] leading-relaxed text-body-dark">
           Seat walls, water features, lighting, benches and planting — the parts of a build that
           decide whether a yard reads as finished or as assembled.
         </p>
 
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {visible.map((photo) => (
+          {visible.map((photo, i) => (
             <li
               key={photo.src}
-              className="group overflow-hidden rounded-xl border border-stone-200/80 bg-white transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-md hover:border-primary/30"
+              className="group"
             >
               <button
                 type="button"
-                onClick={() =>
-                  setLightbox({
-                    src: photo.src,
-                    alt: photo.alt,
-                    title: photo.caption,
-                  })
-                }
+                onClick={() => setLightbox(i)}
                 aria-label={`View larger photo: ${photo.caption}`}
-                className="block w-full text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                className="block w-full cursor-zoom-in"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden bg-moss">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -155,19 +155,18 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="px-3 py-2.5 text-xs text-stone-600 leading-snug">{photo.caption}</p>
               </button>
             </li>
           ))}
         </ul>
 
         {remaining > 0 && (
-          <div className="mt-8 text-center">
+          <div className="mt-12 text-center">
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
-              className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-700 hover:border-primary hover:text-primary transition-colors"
+              className="btn-ghost"
             >
               {expanded ? "Show fewer detail photos" : `Show all ${details.length} detail photos`}
             </button>
@@ -175,30 +174,58 @@ export function PortfolioDetailsGrid({ details }: Pick<PortfolioCatalogProps, "d
         )}
       </div>
 
-      {lightbox && <SimpleLightbox item={lightbox} onClose={() => setLightbox(null)} />}
+      {lightbox !== null && items[lightbox] && (
+        <Lightbox items={items} index={lightbox} onIndex={setLightbox} onClose={() => setLightbox(null)} />
+      )}
     </section>
   );
 }
 
-function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => void }) {
+function Lightbox({
+  items,
+  index,
+  onIndex,
+  onClose,
+}: {
+  items: LightboxItem[];
+  index: number;
+  onIndex: (i: number) => void;
+  onClose: () => void;
+}) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const touchX = useRef<number | null>(null);
+  const item = items[index];
+  const many = items.length > 1;
 
+  const step = useCallback(
+    (delta: number) => onIndex((index + delta + items.length) % items.length),
+    [index, items.length, onIndex]
+  );
+
+  // Lock scroll and hand focus back to the thumbnail once, not on every slide.
   useEffect(() => {
     const trigger = document.activeElement as HTMLElement | null;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
-
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
       trigger?.focus({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onClose();
+      else if (many && e.key === "ArrowRight") step(1);
+      else if (many && e.key === "ArrowLeft") step(-1);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [many, onClose, step]);
+
+  const navButton =
+    "flex h-11 w-11 items-center justify-center rounded-full bg-ink/60 text-ivory hover:bg-ink/85";
 
   return (
     <div
@@ -208,13 +235,25 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
       className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8"
     >
       <div
-        className="absolute inset-0 bg-stone-950/85 backdrop-blur-sm"
+        className="absolute inset-0 bg-ink/90 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl bg-stone-900 shadow-2xl">
-        <div className="relative aspect-[4/3] w-full max-h-[72vh]">
+      <div className="relative z-10 w-full max-w-5xl overflow-hidden bg-ink">
+        <div
+          className="relative aspect-[4/3] max-h-[72vh] w-full"
+          onTouchStart={(e) => {
+            touchX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null || !many) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+          }}
+        >
           <Image
+            key={item.src}
             src={item.src}
             alt={item.alt}
             fill
@@ -223,18 +262,43 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
             sizes="(max-width: 1024px) 100vw, 1024px"
             className="object-contain"
           />
+          {many && (
+            <>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous photo"
+                className={`absolute left-3 top-1/2 -translate-y-1/2 ${navButton}`}
+              >
+                <ArrowLeft className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next photo"
+                className={`absolute right-3 top-1/2 -translate-y-1/2 ${navButton}`}
+              >
+                <ArrowRight className="h-5 w-5" strokeWidth={1.5} />
+              </button>
+            </>
+          )}
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-stone-950/90 px-5 py-4 sm:px-7">
-          <div>
-            <h3 id="portfolio-catalog-lightbox-title" className="text-white text-lg sm:text-xl">
+        <div className="flex flex-col gap-3 bg-ink px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div aria-live="polite">
+            {many && (
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/60">
+                {index + 1} / {items.length}
+              </p>
+            )}
+            <h3 id="portfolio-catalog-lightbox-title" className="font-heading text-2xl text-ivory">
               {item.title}
             </h3>
-            {item.subtitle && <p className="text-white/70 text-sm mt-0.5">{item.subtitle}</p>}
+            {item.subtitle && <p className="mt-0.5 text-sm text-ivory/70">{item.subtitle}</p>}
           </div>
           <a
-            href="#contact"
+            href="/contact"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-light hover:underline shrink-0"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-bronze hover:underline"
           >
             Ask about a similar build
             <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
@@ -246,7 +310,7 @@ function SimpleLightbox({ item, onClose }: { item: LightboxItem; onClose: () => 
         type="button"
         onClick={onClose}
         aria-label="Close photo"
-        className="fixed top-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="fixed right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-ivory/10 text-ivory hover:bg-ivory/20"
       >
         <X className="h-5 w-5" strokeWidth={1.5} />
       </button>

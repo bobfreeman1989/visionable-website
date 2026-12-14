@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Phone, Mail, MapPin, Clock } from "lucide-react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PhoneLink from "@/components/PhoneLink";
-import PageHero from "@/components/sections/PageHero";
 import ContactCTA from "@/components/ContactCTA";
 import Accordion from "@/components/sections/Accordion";
 import { areas } from "@/lib/areas";
 import { services } from "@/lib/services";
 import { heroForService } from "@/content/gallery";
+import { SectionHead } from "@/components/sections/CtaSections";
 
 const BASE_URL = "https://visionablelandscaping.com";
 
@@ -90,28 +89,24 @@ const contactFaqSchema = {
 
 const DETAILS = [
   {
-    Icon: Phone,
     label: "Phone",
     value: "(510) 755-5616",
     href: "tel:+15107555616",
     sub: "Mon–Fri, 7:30 AM – 5:00 PM",
   },
   {
-    Icon: Mail,
     label: "Email",
     value: "info@visionablelandscaping.com",
     href: "mailto:info@visionablelandscaping.com",
     sub: "We reply within 24 hours",
   },
   {
-    Icon: MapPin,
     label: "Office",
     value: "581 Emerson St, Fremont, CA 94539",
     href: "https://www.google.com/maps/search/?api=1&query=581+Emerson+St+Fremont+CA+94539",
     sub: "Alameda County",
   },
   {
-    Icon: Clock,
     label: "Site visits",
     value: "7 days a week",
     sub: "Evenings by appointment",
@@ -119,8 +114,6 @@ const DETAILS = [
 ];
 
 export default function ContactPage() {
-  const heroPhoto = heroForService("landscape-design");
-
   return (
     <>
       <script
@@ -136,131 +129,98 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactFaqSchema) }}
       />
       <Nav />
-      <main id="main-content" className="pt-16">
-        <PageHero
-          eyebrow="Serving the Bay Area"
-          title="Contact Visionable Landscaping"
-          lede="Tell us about the yard. The site visit is free: we visit, measure, and talk through what you want. 3D renderings come in the paid design phase, before anything is built."
-          image={{ src: heroPhoto.src, alt: heroPhoto.alt }}
-          ctaHref="#contact"
-          above={
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-1.5 text-sm text-green-100/80 mb-5"
-            >
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.5} />
-              <span className="text-white font-medium">Contact</span>
-            </nav>
-          }
-          facts={[
-            { label: "Phone", value: "(510) 755-5616" },
-            { label: "Response time", value: "Within 24 hours" },
-            { label: "Design consultation", value: "Free site visit" },
-            { label: "Licensed", value: "CSLB #1101860" },
-          ]}
-        />
-
-        {/* The form comes first, straight after the hero — same component the rest of the site uses */}
+      <main id="main-content">
+        <h1 className="sr-only">Contact Visionable Landscaping</h1>
+        {/* The form is the page: no hero in front of it. */}
         <ContactCTA
-          title="Book your free design consultation"
-          subtitle="Tell us what you're imagining. The design consultation is free; in the paid design phase we show you what's possible on your property, in 3D, before anything gets built."
+          title="Begin with a conversation."
+          subtitle="The on-site visit is free. We walk your property, talk through how you want to live outdoors, and take measurements. 3D renderings come in the paid design phase, before anything is built."
           showContactCards={false}
         />
 
-        {/* Contact details, after the form: the hero already carries the phone */}
-        <section className="py-14 md:py-16 bg-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">How to reach us</h2>
-            <p className="text-stone-600 max-w-2xl mb-9">
-              Our own crew, based in Fremont. The fastest route is the phone during business
-              hours; everything else we answer the same or next day.
-            </p>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {DETAILS.map(({ Icon, label, value, href, sub }) => {
+        <section className="bg-sand">
+          <div className="container-x py-20 sm:py-28 lg:py-32">
+            <SectionHead
+              eyebrow="How to reach us"
+              title={
+                <>
+                  Our own crew, <em>based in Fremont.</em>
+                </>
+              }
+              note="The fastest route is the phone during business hours; everything else we answer the same or next day."
+            />
+            <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {DETAILS.map(({ label, value, href, sub }) => {
                 const body = (
                   <>
-                    <Icon className="w-6 h-6 text-primary mb-3" strokeWidth={1.5} />
-                    <p className="text-xs uppercase tracking-[0.14em] text-stone-500 mb-1.5">
-                      {label}
-                    </p>
-                    <p className="text-stone-900 font-medium leading-snug break-words">{value}</p>
-                    <p className="text-sm text-stone-500 mt-1">{sub}</p>
+                    <span className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">{label}</span>
+                    <span className="block break-words font-heading text-[1.6rem] leading-tight">{value}</span>
+                    <span className="mt-1 block text-[13px] text-muted">{sub}</span>
                   </>
                 );
-                return href?.startsWith("tel:") ? (
-                  <PhoneLink key={label} location="contact_details" className="rounded-2xl border border-stone-200 bg-white p-6 transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-md hover:border-primary/30">
-                    {body}
-                  </PhoneLink>
-                ) : href ? (
-                  <a
-                    key={label}
-                    href={href}
-                    className="rounded-2xl border border-stone-200 bg-white p-6 transition-[transform,box-shadow,border-color] hover:-translate-y-0.5 hover:shadow-md hover:border-primary/30"
-                  >
-                    {body}
-                  </a>
-                ) : (
-                  <div
-                    key={label}
-                    className="rounded-2xl border border-stone-200 bg-white p-6"
-                  >
-                    {body}
-                  </div>
+                return (
+                  <li key={label} className="border-t border-ink/15 pt-6">
+                    {href?.startsWith("tel:") ? (
+                      <PhoneLink location="contact_details" className="block hover:text-bronze-ink">
+                        {body}
+                      </PhoneLink>
+                    ) : href ? (
+                      <a href={href} className="block hover:text-bronze-ink">
+                        {body}
+                      </a>
+                    ) : (
+                      <div>{body}</div>
+                    )}
+                  </li>
                 );
               })}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section-y">
+          <div className="container-x flex flex-col gap-12 lg:flex-row lg:gap-20">
+            <div className="lg:w-[34%] lg:shrink-0">
+              <p className="eyebrow mb-5">Questions</p>
+              <h2 className="t-h2">
+                Before you <em>get in touch.</em>
+              </h2>
+            </div>
+            <div className="min-w-0 flex-1">
+              <Accordion items={contactFaqs.map((f) => ({ q: f.q, a: f.a }))} idPrefix="contact-faq" />
             </div>
           </div>
         </section>
 
-
-        {/* Service area — real internal links, not a paragraph of city names */}
-        <section className="py-14 md:py-16 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">Where we work</h2>
-            <p className="text-stone-600 max-w-2xl mb-8">
-              Based at 581 Emerson St in Fremont, building across the Bay Area. Not listed? Call anyway — we cover more
-              of the greater Bay Area than we have pages for.
-            </p>
-            <div className="flex flex-wrap gap-2.5 mb-10">
-              {areas.map((area) => (
-                <Link
-                  key={area.slug}
-                  href={`/areas/${area.slug}`}
-                  className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:text-primary hover:border-primary/40 transition-colors"
-                >
-                  Landscaping in {area.name}
-                </Link>
-              ))}
+        <section className="container-x pb-20 sm:pb-28">
+          <div className="grid gap-12 border-t border-ink/15 pt-10 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <p className="eyebrow mb-5">Where we work</p>
+              <p className="font-heading text-2xl font-light leading-[1.5] lg:text-[1.9rem]">
+                {areas.map((area, i) => (
+                  <span key={area.slug}>
+                    <Link href={`/areas/${area.slug}`} className="hover:text-bronze-ink">
+                      {area.name}
+                    </Link>
+                    {i < areas.length - 1 && <span className="mx-2.5 text-ink/25" aria-hidden="true">/</span>}
+                  </span>
+                ))}
+              </p>
+              <p className="mt-4 text-[13px] text-muted">Not listed? Call anyway — we cover more of the Bay Area than we have pages for.</p>
             </div>
-
-            <h3 className="text-xl text-stone-900 mb-4">What we can quote</h3>
-            <div className="flex flex-wrap gap-2.5">
-              {services.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="bg-white border border-stone-200 rounded-full px-4 py-2 text-sm text-stone-700 hover:text-primary hover:border-primary/40 transition-colors"
-                >
-                  {service.title}
-                </Link>
-              ))}
+            <div>
+              <p className="eyebrow mb-5">What we can quote</p>
+              <p className="font-heading text-2xl font-light leading-[1.5] lg:text-[1.9rem]">
+                {services.map((service, i) => (
+                  <span key={service.slug}>
+                    <Link href={`/services/${service.slug}`} className="hover:text-bronze-ink">
+                      {service.title}
+                    </Link>
+                    {i < services.length - 1 && <span className="mx-2.5 text-ink/25" aria-hidden="true">/</span>}
+                  </span>
+                ))}
+              </p>
             </div>
-          </div>
-        </section>
-
-        <section className="py-14 md:py-16 bg-surface">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl md:text-4xl text-stone-900 mb-3">
-              Before you get in touch
-            </h2>
-            <p className="text-stone-600 max-w-2xl mb-9">
-              The things people usually want to know first.
-            </p>
-            <Accordion items={contactFaqs.map((f) => ({ q: f.q, a: f.a }))} />
           </div>
         </section>
       </main>

@@ -130,8 +130,8 @@ export const photos: Photo[] = [
   },
   {
     src: "/photos/services/patios03.webp",
-    alt: "Large-format cream porcelain paver patio along the back of a white two-storey home",
-    caption: "Cream porcelain paver patio",
+    alt: "Large-format cream Techo-Bloc Para paver patio along the back of a white two-storey home",
+    caption: "Techo-Bloc Para paver patio",
     tags: ["pavers", "hardscape"],
   },
   {
