@@ -16,8 +16,9 @@ export type TestimonialReview = {
 export const featuredReviewNames = ["Yang G.", "Wen S.", "Ning L.", "Jing M.", "Yu Z.", "JQ T."];
 
 /** Reviews are quoted verbatim from the Visionable Landscaping Google Business
- *  Profile (5.0, 26 reviews) and Yelp page (5.0, 6 reviews), both re-read on
- *  2026-10-23; "…" marks a trimmed passage. Names are shortened to first name +
+ *  Profile (5.0, 26 reviews; re-read 2026-12-13) and Yelp page (5.0, 6 reviews;
+ *  re-read 2026-10-23); "…" marks a trimmed passage. Reviewers' own spelling
+ *  is kept as written. Names are shortened to first name +
  *  initial. `source` must name the platform the quote was copied from. */
 export const testimonialReviews: TestimonialReview[] = [
   {
@@ -96,6 +97,55 @@ export const testimonialReviews: TestimonialReview[] = [
     name: "Way G.",
     project: "Landscaping Project",
     text: "This landscaping company demonstrated exceptional control across all key areas: cost management, project scheduling, work quality, post-completion service, and communication. They are highly recommended.",
+    source: "Google review",
+  },
+  {
+    name: "Gigi J.",
+    location: "Newark",
+    project: "Backyard Project",
+    text: "We had Bob help us with our backyard project in Newark last October, and we couldn’t be happier with the results. From the very beginning, Bob was professional, responsive, and easy to communicate with. He really took the time to understand what we wanted and offered helpful suggestions along the way. … The quality of the work is excellent — everything was done with great attention to detail, and the final result completely transformed our yard.",
+    source: "Google review",
+  },
+  {
+    name: "Jiaming L.",
+    project: "Pathway, Outdoor Flooring & Sunroom",
+    text: "Bob and team helped with two projects in my backyard. He established the landscape with path way, outdoor flooring, including an installation of my sunroom. The team not only care about the project itself, also took care of the adjacent areas to make sure they are aligned with this new installment. When there are issues he is always fast to respond and willing to help us with resolving the issues.",
+    source: "Google review",
+  },
+  {
+    name: "Sól S.",
+    project: "Paving",
+    text: "Throughout the construction process, communication was smooth and efficient. He uses highly specialized equipment, which allows him to accurately calculate the exact amount of materials needed—there was no excess waste at all. … Additionally, his patience and guidance during the paving process were truly impressive. Thanks to his meticulous work and dedication, the final result exceeded expectations.",
+    source: "Google review",
+  },
+  {
+    name: "Lulu W.",
+    project: "Front & Backyard",
+    text: "Bob worked on my landscaping project, which included both the backyard and front yard, during the winter of last year. He was communicative and consistently responsive—qualities that are essential when selecting a contractor. The quality of the completed work was commendable. I am glad I chose to hire Bob for this project.",
+    source: "Google review",
+  },
+  {
+    name: "Yisha W.",
+    project: "Backyard Rebuild",
+    text: "Bob completely transformed our backyard, rebuilding it from the ground up with incredible attention to detail. His expertise, professionalism, and creativity turned our vision into reality. Bob was reliable, communicative, and went above and beyond to make sure everything was perfect.",
+    source: "Google review",
+  },
+  {
+    name: "Gary J.",
+    project: "Landscape Redesign & Remodel",
+    text: "We recently hired Visionable Landscaping for a complete landscape redesign and remodel, and we couldn't be happier. Bob was professional, knowledgeable, and truly listened to our needs. The final result is beautiful and functional. Highly recommend Visionable Landscaping!",
+    source: "Google review",
+  },
+  {
+    name: "Alex H.",
+    project: "Backyard",
+    text: "Bob, the owner, is professional, detail-oriented, and truly passionate about his craft. He transformed my backyard into a stunning oasis, exceeding all expectations. Highly recommend for anyone looking for top-notch landscaping with excellent service!",
+    source: "Google review",
+  },
+  {
+    name: "Belinda Z.",
+    project: "Landscape Design & Build",
+    text: "Visionable Landscaping team did fatastic work for me! Kun is a great designer, gave me right suggestions. Fair on cost and completed the work on time, as described, Will definitely work with them in the future, highly recommend!",
     source: "Google review",
   },
   {
