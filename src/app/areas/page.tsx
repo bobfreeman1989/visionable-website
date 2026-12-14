@@ -69,7 +69,7 @@ export default function AreasIndexPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Service areas" }]}
           title={
             <>
-              Across the <em>Bay Area.</em>
+              Landscaping across <em>the Bay&nbsp;Area.</em>
             </>
           }
           lede={
@@ -93,6 +93,7 @@ export default function AreasIndexPage() {
                         {area.name}
                       </span>
                       <span className="mt-2 block text-[13px] text-muted">{area.county} County</span>
+                      <span className="mt-3 block max-w-xl text-[15px] leading-relaxed text-muted">{area.heroText}</span>
                     </span>
                     <ArrowRight className="h-6 w-6 text-bronze-ink transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} />
                   </Link>
@@ -131,9 +132,12 @@ export default function AreasIndexPage() {
             <ul className="grid min-w-0 flex-1 gap-x-12 border-t border-ink/15 sm:grid-cols-2">
               {rest.map((area) => (
                 <li key={area.slug} className="border-b border-ink/15">
-                  <Link href={`/areas/${area.slug}`} className="group flex min-h-[44px] items-baseline justify-between gap-4 py-5">
-                    <span className="font-heading text-[1.9rem] leading-tight">{area.name}</span>
-                    <span className="text-[13px] text-muted">{area.county} County</span>
+                  <Link href={`/areas/${area.slug}`} className="group block py-5">
+                    <span className="flex min-h-[44px] items-baseline justify-between gap-4">
+                      <span className="font-heading text-[1.9rem] leading-tight">{area.name}</span>
+                      <span className="text-[13px] text-muted">{area.county} County</span>
+                    </span>
+                    <span className="block text-[14px] leading-relaxed text-muted">{area.heroText}</span>
                   </Link>
                 </li>
               ))}

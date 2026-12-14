@@ -67,9 +67,9 @@ export default function BeforeAfter({ tags }: BeforeAfterProps = {}) {
       <div className="container-x">
         <div className="mb-12 flex flex-col gap-6 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="eyebrow-dark mb-5">Before &amp; after</p>
+            <p className="eyebrow-dark mb-5">Recent projects</p>
             <h2 className="t-h2">
-              Same yard, <em>new life.</em>
+              The same yard, <em>before and after.</em>
             </h2>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-body-dark">

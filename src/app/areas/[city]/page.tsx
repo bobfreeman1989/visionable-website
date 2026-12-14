@@ -181,7 +181,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             </div>
             <aside className="flex flex-col gap-12 lg:w-[34%] lg:shrink-0">
               <div>
-                <p className="eyebrow mb-4">What we build in {city.name}</p>
+                <h2 className="eyebrow mb-4 font-sans">Landscaping services in {city.name}</h2>
                 <ul className="border-t border-ink/15">
                   {services.map((s) => (
                     <li key={s.slug} className="border-b border-ink/15">
@@ -280,7 +280,7 @@ export default function CityPage({ params }: { params: { city: string } }) {
             <div className="lg:w-[34%] lg:shrink-0">
               <p className="eyebrow mb-5">Local questions</p>
               <h2 className="t-h2">
-                Planned around <em>{city.name}.</em>
+                Working with us <em>in {city.name}.</em>
               </h2>
               <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
                 What {city.name} homeowners ask before they book a consultation.

@@ -106,14 +106,14 @@ export default function PortfolioPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Portfolio" }]}
           title={
             <>
-              Selected <em>work.</em>
+              100+ Bay Area yards, <em>built&nbsp;and photographed.</em>
             </>
           }
           lede={
             <>
               Every photograph here is a yard we designed and built with our own crew — no stock
               imagery, and the locations are the real ones.
-              <span className="mt-4 block text-[13px] tracking-[0.04em]">100+ projects · {ratingShort}</span>
+              <span className="mt-4 block text-[13px] tracking-[0.04em]">{ratingShort}</span>
             </>
           }
         />
@@ -154,12 +154,36 @@ export default function PortfolioPage() {
           </section>
         )}
 
-        <section className="container-x pb-20 lg:pb-32">
+        <section className="bg-sand">
+          <div className="container-x flex flex-col gap-10 py-16 sm:py-20 lg:flex-row lg:gap-20 lg:py-24">
+            <div className="lg:w-[34%] lg:shrink-0">
+              <p className="eyebrow mb-5">Design-build archive</p>
+              <h2 className="t-h3">
+                How these yards <em>came together.</em>
+              </h2>
+            </div>
+            <div className="min-w-0 max-w-[68ch] flex-1 space-y-5 text-[16px] leading-relaxed text-muted">
+              <p>
+                Every project in this portfolio started the same way: a free site walk, followed by
+                a 3D design phase so the homeowner could see the patios, grade changes, shade
+                structures and evening lighting before a single shovel hit the ground.
+              </p>
+              <p>
+                Because our own crew builds the work under California C-27 license #1101860 — and
+                holds Techo-Pro paving and NDS drainage certifications — the base prep, drainage
+                slopes and finish stonework match what was drawn. Read the full breakdowns below,
+                then compare before-and-after transformations from Los Altos and San Jose.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="container-x pb-20 pt-16 sm:pt-20 lg:pb-32 lg:pt-24">
           <SectionHead
             eyebrow="Case studies"
             title={
               <>
-                The whole story, <em>start to finish.</em>
+                Full project <em>breakdowns.</em>
               </>
             }
             note="The brief, the material decisions and a full photo walkthrough of each build."

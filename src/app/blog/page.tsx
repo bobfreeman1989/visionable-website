@@ -57,7 +57,7 @@ export default function BlogIndex() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Journal" }]}
           title={
             <>
-              Notes from <em>the field.</em>
+              Landscape insights for <em>Bay Area homeowners.</em>
             </>
           }
           lede="Project stories, planning guides and local rules from the team that builds the work: materials that hold up, layouts that get used, and the questions worth asking before you break ground."

@@ -183,10 +183,10 @@ export default function ServicePage({ params }: { params: { service: string } })
           <section className="section-y">
             <div className="container-x">
               <SectionHead
-                eyebrow="Case studies"
+                eyebrow="Start to finish"
                 title={
                   <>
-                    The whole story, <em>start to finish.</em>
+                    {service.title} <em>case studies.</em>
                   </>
                 }
                 action={
@@ -258,7 +258,7 @@ export default function ServicePage({ params }: { params: { service: string } })
 
         <section className="container-x pb-20 sm:pb-28">
           <div className="flex flex-col gap-6 border-t border-ink/15 pt-8 lg:flex-row lg:gap-16">
-            <p className="eyebrow lg:w-64 lg:shrink-0 lg:pt-2">{service.title} near you</p>
+            <h2 className="eyebrow font-sans lg:w-64 lg:shrink-0 lg:pt-2">{service.title} near you</h2>
             <p className="font-heading text-2xl font-light leading-[1.5] lg:text-[2rem]">
               {areas.map((area, i) => (
                 <span key={area.slug}>

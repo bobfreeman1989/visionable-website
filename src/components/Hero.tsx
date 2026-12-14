@@ -36,9 +36,13 @@ export default function Hero() {
       />
 
       <div className="container-x relative flex flex-1 flex-col justify-end pb-10 pt-32 lg:pb-14">
-        <p className="eyebrow-dark mb-6">Outdoor living · Designed &amp; built in the Bay Area</p>
-        <h1 className="t-display max-w-[11ch]">
-          See it before <em>it&rsquo;s real.</em>
+        <h1>
+          <span className="eyebrow-dark mb-6 block font-sans">
+            Bay Area outdoor living, designed and built by one team
+          </span>{" "}
+          <span className="t-display block max-w-[11ch]">
+            See it before <em>it&rsquo;s real.</em>
+          </span>
         </h1>
         <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">

@@ -82,7 +82,7 @@ export default function ServicesIndexPage() {
           crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
           title={
             <>
-              Design-build, <em>end to end.</em>
+              Design-build landscaping, <em>end to end.</em>
             </>
           }
           lede={

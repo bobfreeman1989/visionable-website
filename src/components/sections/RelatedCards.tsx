@@ -24,7 +24,7 @@ export default function RelatedCards({ cards, title, intro, columns = 3 }: Relat
   return (
     <section className="container-x pb-20 sm:pb-28 lg:pb-32">
       <div className="mb-10 flex flex-col gap-3 border-t border-ink/15 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
-        <p className="eyebrow">{title}</p>
+        <h2 className="eyebrow font-sans">{title}</h2>
         {intro && <p className="max-w-md text-[13px] text-muted sm:text-right">{intro}</p>}
       </div>
       <ul className={`grid gap-12 sm:gap-8 ${cols}`}>

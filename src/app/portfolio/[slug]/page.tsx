@@ -174,9 +174,9 @@ export default function CaseStudyPage({
         <section className="bg-ink py-20 text-ivory sm:py-28 lg:py-32">
           <div className="container-x flex flex-col gap-14 lg:flex-row lg:gap-20">
             <div className="lg:w-[34%] lg:shrink-0">
-              <p className="eyebrow-dark mb-5">Craft details</p>
+              <p className="eyebrow-dark mb-5">{cs.shortTitle}</p>
               <h2 className="t-h2">
-                What sits <em>beneath the calm.</em>
+                Craft and <em>material details.</em>
               </h2>
               <ul className="mt-10 flex flex-wrap gap-2">
                 {cs.scopeTags.map((tag) => (
@@ -215,9 +215,11 @@ export default function CaseStudyPage({
               </div>
             )}
             <div>
-              <p className="eyebrow mb-5">
-                {projectArea ? `Built in ${projectArea.name} · nearby cities` : "Where we build projects like this"}
-              </p>
+              <h2 className="eyebrow mb-5 font-sans">
+                {projectArea
+                  ? `Built in ${projectArea.name} · serving nearby Bay Area cities`
+                  : "Bay Area cities where we build projects like this"}
+              </h2>
               <div className="flex flex-wrap gap-2">
                 {orderedAreas.map((area) => (
                   <Link
