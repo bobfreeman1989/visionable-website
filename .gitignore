@@ -23,3 +23,11 @@ build
 
 # local-only business context (this repo is public)
 site-context.md
+
+# local-only reports with traffic and competitor data (this repo is public)
+AI-VISIBILITY-BASELINE-*.md
+SEO-QUICK-WINS-*.md
+
+# local tool state and working files
+.impeccable/
+Claude outputs/
