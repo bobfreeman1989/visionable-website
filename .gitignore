@@ -24,9 +24,14 @@ build
 # local-only business context (this repo is public)
 site-context.md
 
-# local-only reports with traffic and competitor data (this repo is public)
+# local-only reports and drafts: competitor notes, traffic data, internal
+# reviews and unapproved copy (this repo is public)
 AI-VISIBILITY-BASELINE-*.md
 SEO-QUICK-WINS-*.md
+SEO-AUDIT-*.md
+SITE-REVIEW-*.md
+PLAYBOOK-*.md
+COPY-*.md
 
 # local tool state and working files
 .impeccable/
