@@ -1,4 +1,4 @@
-# Visionable website — Codex entry point
+# Visionable website — agent entry point
 
 Visionable Landscaping 的营销站，线上地址 visionablelandscaping.com。Next.js 14 App Router + Tailwind 3 + Motion，没有 CMS，页面内容都写在代码里。这个站的目标是让高预算业主预约免费设计咨询，不是冲流量。
 
@@ -35,7 +35,7 @@ Visionable Landscaping 的营销站，线上地址 visionablelandscaping.com。N
 
 ## 检查
 
-用 npm（仓库里是 `package-lock.json`）。仓库没有测试。
+用 npm（仓库里是 `package-lock.json`）。仓库没有测试。下面两条命令 CI（`.github/workflows/ci.yml`）在每个 PR 和 `main` 上也会跑。
 
 ```bash
 npm run lint
