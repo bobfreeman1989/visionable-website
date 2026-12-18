@@ -8,6 +8,7 @@ import { areas } from "@/lib/areas";
 import { photosForService, heroForService, tagsForService } from "@/content/gallery";
 import { caseStudiesForService } from "@/content/case-studies";
 import { serviceFacts } from "@/content/service-facts";
+import { serviceCities } from "@/content/contact";
 import PageHero from "@/components/sections/PageHero";
 import PhotoGallery from "@/components/sections/PhotoGallery";
 import AlternatingFeatures from "@/components/sections/AlternatingFeatures";
@@ -107,7 +108,7 @@ export default function ServicePage({ params }: { params: { service: string } })
     image: `${BASE_URL}${hero.src}`,
     // The business itself is declared once, in the root layout.
     provider: { "@id": `${BASE_URL}/#business` },
-    areaServed: areas.map((a) => ({ "@type": "City", name: `${a.name}, CA` })),
+    areaServed: serviceCities.map((city) => ({ "@type": "City", name: `${city}, CA` })),
   };
 
   const breadcrumbSchema = {

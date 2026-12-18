@@ -28,6 +28,31 @@ export const whyChooseItems = [
   "NDS certified professional drainage contractor",
 ] as const;
 
+/** The cities the site says we serve, in the order we name them: the four we
+ *  most want first, home base last. The homepage FAQ, the business schema's
+ *  areaServed and every service page's schema read from this list, so change it
+ *  here and nowhere else. Keep public/llms.txt in step by hand. Only some of
+ *  these have a city page; those live in src/lib/areas.ts. */
+export const serviceCities = [
+  "Los Altos",
+  "Los Altos Hills",
+  "Palo Alto",
+  "Saratoga",
+  "Los Gatos",
+  "Cupertino",
+  "Mountain View",
+  "Sunnyvale",
+  "San Jose",
+  "Santa Clara",
+  "San Carlos",
+  "San Mateo",
+  "Atherton",
+  "Fremont",
+] as const;
+
+/** Used only to pick a city name out of a typed address for analytics (see
+ *  ContactForm). It is wider than serviceCities on purpose and is not a public
+ *  claim about where we work. */
 export const serviceAreas: Record<string, string[]> = {
   "Bay Area": ["Los Altos", "Los Altos Hills", "Palo Alto", "Saratoga", "Los Gatos", "Monte Sereno", "Cupertino", "Mountain View", "Sunnyvale", "San Jose", "Santa Clara", "Menlo Park", "Atherton", "San Carlos", "San Mateo"],
   "Home base": ["Fremont"],
