@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { areas } from "@/lib/areas";
+import { serviceCities } from "@/content/contact";
 import { services } from "@/lib/services";
 import FirstTouch from "@/components/FirstTouch";
 import StickyContact from "@/components/StickyContact";
@@ -31,6 +31,8 @@ const localBusinessSchema = {
     jobTitle: "Founder and C-27 Qualifying Individual",
     url: `${BASE_URL}/about`,
   },
+  // Matches the About page: the LLC was founded in 2022 (CSLB license issued 2023).
+  foundingDate: "2022",
   url: BASE_URL,
   telephone: "+1-510-755-5616",
   email: "info@visionablelandscaping.com",
@@ -47,9 +49,9 @@ const localBusinessSchema = {
     latitude: 37.5485,
     longitude: -121.9886,
   },
-  areaServed: areas.map((city) => ({
+  areaServed: serviceCities.map((city) => ({
     "@type": "City",
-    name: `${city.name}, CA`,
+    name: `${city}, CA`,
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -107,6 +109,7 @@ const localBusinessSchema = {
     "https://www.facebook.com/p/Visionable-Landscaping-100089900322769",
     "https://www.instagram.com/visionablelandscaping/",
     "https://www.techo-bloc.com/landscape-contractor/usa/california/fremont/visionable-landscaping",
+    "https://www.cslb.ca.gov/1101860",
   ],
 };
 

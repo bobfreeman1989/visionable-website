@@ -1,3 +1,5 @@
+import { serviceCities } from "@/content/contact";
+
 export type FaqItem = {
   q: string;
   a: string;
@@ -32,7 +34,7 @@ export const homepageFaqs: FaqItem[] = [
   },
   {
     q: "What areas do you serve?",
-    a: "The Bay Area: Los Altos, Los Altos Hills, Palo Alto, Saratoga, Los Gatos, Cupertino, Mountain View, Sunnyvale, San Jose, Santa Clara, San Carlos, San Mateo, Atherton, and our home base of Fremont.",
+    a: `The Bay Area: ${serviceCities.slice(0, -1).join(", ")}, and our home base of ${serviceCities[serviceCities.length - 1]}.`,
   },
   {
     q: "Do you offer warranties?",
